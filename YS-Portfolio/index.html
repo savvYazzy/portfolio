@@ -1,1212 +1,625 @@
 <!DOCTYPE html>
-<html lang="zxx">
-
+<html lang="en">
 <head>
-
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Yasmine Salim - Personal Portfolio</title>
-    <meta name="robots" content="noindex, follow" />
-    <meta name="description" content="Welcome to my Portfolio! I am using this opportunity to showcase my skills, projects and capabilities as a developer. If you have any questions please feel free to contact me whichever method works best for you.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="assets/images/YS-favicon.ico" />
-
-    <!-- CSS
-    ============================================ -->
-
-    <!-- Vendor CSS (Contain Bootstrap, Icon Fonts) -->
-    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
-    <link rel="stylesheet" href="assets/css/vendor/icofont.min.css" />
-
-    <!-- Plugin CSS (Global Plugins Files) -->
-    <link rel="stylesheet" href="assets/css/plugins/animate.css">
-    <link rel="stylesheet" href="assets/css/plugins/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/css/plugins/venobox.min.css" />
-
-    <!-- Style CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
-    <!-- Minify Version -->
-    <!-- <link rel="stylesheet" href="assets/css/vendor/vendor.min.css">
-    <link rel="stylesheet" href="assets/css/plugins/plugins.min.css">
-    <link rel="stylesheet" href="assets/css/style.min.css"> -->
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmine Salim | Brand & Web Designer</title>
+<meta name="description" content="Yasmine Salim is a brand and web designer for small businesses in Canada and the UAE, creating logos, brand kits, websites and online stores, plus SEO and Google Ads.">
+<link rel="canonical" href="https://www.yasminesalim.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yasmine Salim | Brand & Web Designer">
+<meta property="og:description" content="Logos, brand kits and websites for small businesses, plus SEO and Google Ads to help customers find them.">
+<meta property="og:url" content="https://www.yasminesalim.com/">
+<meta name="theme-color" content="#252734">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" type="image/png" href="favicon.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yasmine Salim","jobTitle":"Brand & Web Designer","url":"https://www.yasminesalim.com/","email":"mailto:ysalim@uwo.ca","sameAs":["https://www.linkedin.com/in/yasminesalim","https://github.com/savvYazzy","https://dribbble.com/savvYazzy"],"knowsAbout":["Logo design","Branding","Web design","WordPress","E-commerce","SEO","Google Ads"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Western University"},{"@type":"EducationalOrganization","name":"triOS College"}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/*
+VOICE: warm and light-handed but professional: a small studio, not a dev agency
+IDEA: a designer's sticker sheet: the work as soft, rounded stickers that lift when touched
+PICTURE: hero sticker scene: a website, brand colours, a YS badge and a search bar, floating
+COLOUR and TYPE: her own charcoal-indigo #252734/#2a2c39, white titles, blush #f5b9c9 accent, lilac and peach support; Fraunces Light (soft serifs) + Quicksand, thin and rounded
+LAYOUT: sticky header, name + scene, packages, filterable work, about, timeline, contact, footer
+*/
+@font-face{font-family:'Fraunces';src:url(assets/fonts/fraunces.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:'Quicksand';src:url(assets/fonts/quicksand.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#252734;--bg2:#2a2c39;--card:#2e303d;--card2:#343646;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--dark:#252734;--r:26px;--serif:'Fraunces',Georgia,serif;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif;--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--ink);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,52px)}
+h3{font-size:27px;line-height:1.15;font-weight:300}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,112px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(32px,4vw,52px)}
+.head p{margin:0;color:var(--muted)}
+/* header */
+.top{position:sticky;top:0;z-index:20;padding:12px max(5vw,18px);transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(37,39,52,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:300 24px var(--serif)}
+.mark{display:block;height:46px;width:auto;transition:transform .5s var(--spring)}
+.logo:hover .mark{transform:rotate(-8deg) scale(1.08)}
+.nav{display:flex;align-items:center;gap:4px 28px;margin-left:auto}
+.nav a:not(.btn){position:relative;text-decoration:none;color:var(--text);font-size:15px;padding:10px 0;transition:color .25s}
+.nav a:not(.btn)::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:2px;border-radius:2px;background:var(--blush);transition:left .3s,right .3s}
+.nav a:not(.btn):hover{color:var(--ink)}
+.nav a:not(.btn):hover::after{left:0;right:0}
+.menu{display:none;margin-left:auto;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+@media(max-width:880px){.menu{display:inline-flex;align-items:center}.nav{display:none;position:absolute;top:calc(100% + 4px);left:max(5vw,18px);right:max(5vw,18px);flex-direction:column;align-items:stretch;gap:2px;padding:14px;background:var(--card);border-radius:22px;box-shadow:0 24px 40px -20px #000a}.nav.open{display:flex}.nav a:not(.btn){padding:12px 10px}.nav a:not(.btn)::after{display:none}.nav .btn{margin-top:8px;justify-content:center}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--blush);color:var(--dark);font:600 15px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--spring),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -10px rgba(245,185,201,.6)}
+.btn.small{min-height:44px;padding:0 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--blush)}
+.arr{display:inline-block;transition:transform .3s var(--spring)}
+.btn:hover .arr,.more:hover .arr{transform:translateX(4px)}
+/* hero */
+.hero{padding-top:clamp(32px,5vw,72px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"t a" "r a";column-gap:clamp(24px,4vw,64px);align-items:center}
+.hero-t{grid-area:t;align-self:end}.hero-r{grid-area:r;align-self:start}.hero-a{grid-area:a}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "a" "r"}.hero-a{margin:20px 0 8px}}
+.where{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:var(--card);font-size:14px;margin:0 0 22px}
+.where i{width:8px;height:8px;border-radius:50%;background:var(--blush);box-shadow:0 0 0 4px rgba(245,185,201,.2);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45;box-shadow:0 0 0 8px rgba(245,185,201,0)}}
+h1{font-size:clamp(56px,8.4vw,106px);line-height:.95}
+.role{font:400 clamp(21px,2.4vw,27px)/1.3 var(--sans);color:var(--blush);margin:16px 0 0}
+.lede{font-size:18px;margin:22px 0 30px;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:14px 40px}
+.stats li{font-size:14px;color:var(--muted);line-height:1.3}
+.stats b{display:block;font:300 44px/1 var(--serif);color:var(--ink);margin-bottom:4px}
+.scene{width:100%;height:auto;overflow:visible}
+.fl{animation:fl 6s ease-in-out infinite}.f2{animation-duration:7s;animation-delay:-2s}.f3{animation-duration:8s;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.hero{--mx:0;--my:0}
+.scene .fl{translate:calc(var(--mx) * var(--z,20) * 1px) calc(var(--my) * var(--z,20) * 1px);transition:translate .8s cubic-bezier(.2,.7,.2,1)}
+.stk{transition:transform .4s var(--spring);transform-box:fill-box;transform-origin:center;cursor:default}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block;transition:transform .45s var(--spring),color .3s}
+h1 .ch:hover{transform:translateY(-12px) rotate(-6deg);color:var(--blush)}
+.stats b{transition:transform .4s var(--spring),color .3s}
+.stats li:hover b{transform:translateY(-4px) scale(1.06);color:var(--blush)}
+.btn{transition:transform .3s var(--spring),box-shadow .3s,translate .25s ease-out}
+.tl h3{transition:color .3s}
+.tl li:hover h3{color:var(--blush)}
+.cursor{position:fixed;left:0;top:0;z-index:60;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--blush);pointer-events:none;opacity:0;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background .3s,opacity .3s}
+.cursor.on{opacity:1}
+.cursor.big{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(245,185,201,.14);border-color:transparent}
+.stk:hover{transform:translateY(-8px) rotate(-3deg) scale(1.03)}
+/* cards + packages */
+.card{background:var(--card);border-radius:var(--r);padding:clamp(24px,3vw,34px)}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1180px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pk{grid-template-columns:minmax(0,1fr)}}
+.pack{--c:var(--blush);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:var(--card);background:color-mix(in srgb,var(--c) 13%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .4s var(--spring),box-shadow .4s}
+.pack::before{content:"";position:absolute;z-index:-1;top:-70px;right:-60px;width:220px;height:200px;border-radius:58% 42% 55% 45%/50% 55% 45% 50%;background:var(--c);opacity:.2;transition:transform .7s var(--spring),opacity .4s}
+.pack::after{content:"";position:absolute;z-index:-1;bottom:-30px;left:-24px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.08}
+.pack:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1.5px var(--c),0 26px 40px -26px #000b;background-image:radial-gradient(320px circle at var(--gx,50%) var(--gy,0%),color-mix(in srgb,var(--c) 24%,transparent),transparent 70%)}
+.pack .ticks li{transition:transform .35s var(--spring)}
+.pack .ticks li:hover{transform:translateX(5px)}
+.pack:hover::before{transform:scale(1.15) rotate(12deg);opacity:.3}
+.pack.feat{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.pack-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+.flag{font-size:13px;background:var(--c);color:var(--dark);border-radius:999px;padding:4px 13px;font-weight:400;white-space:nowrap}
+.ico{width:58px;height:58px;border-radius:20px;background:var(--c);color:var(--dark);display:grid;place-items:center;box-shadow:0 10px 22px -10px var(--c);transition:transform .45s var(--spring)}
+.pack:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.ico svg{width:28px;height:28px}
+.pack h3{margin-bottom:8px}
+.pack>p{margin:0}
+.ticks{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:30px}
+.ticks li::before{content:"";position:absolute;left:0;top:.32em;width:20px;height:20px;border-radius:50%;background:var(--c,var(--blush)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2 2 4.4-4.4' fill='none' stroke='%23252734' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.more{margin-top:auto;display:inline-flex;gap:8px;align-items:center;align-self:flex-start;color:var(--c,var(--blush));font-weight:400;text-decoration:none;min-height:44px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 17px;border-radius:999px;background:var(--bg);font-size:15px;transition:transform .35s var(--spring),background .3s,color .3s}
+.chips li:hover{transform:translateY(-3px) rotate(-2deg);background:var(--blush);color:var(--dark)}
+.steps{margin-top:64px;padding:clamp(28px,4vw,52px) clamp(20px,3vw,44px);border-radius:34px;background:var(--bg);text-align:center}
+.steps h3{font-size:clamp(28px,3vw,34px);margin-bottom:clamp(28px,3vw,42px)}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;counter-reset:step}
+.flow::before{content:"";position:absolute;top:38px;left:10%;right:10%;border-top:2px dashed rgba(255,255,255,.16)}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;counter-increment:step}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:33px;right:-17px;width:9px;height:9px;border-top:2px solid rgba(255,255,255,.35);border-right:2px solid rgba(255,255,255,.35);transform:rotate(45deg)}
+.flow li:nth-child(1){--c:#f5b9c9}.flow li:nth-child(2){--c:#f3e1a1}.flow li:nth-child(3){--c:#bdb8f2}.flow li:nth-child(4){--c:#a9cdf2}.flow li:nth-child(5){--c:#f8cba6}
+.bub{width:76px;height:76px;display:grid;place-items:center;border-radius:58% 42% 55% 45%/50% 55% 45% 50%;background:var(--c);color:var(--dark);box-shadow:0 0 0 8px var(--bg),0 16px 28px -14px var(--c);margin-bottom:16px;transition:transform .5s var(--spring),border-radius .6s}
+.bub::before{content:counter(step);font:400 34px/1 var(--serif);color:var(--dark)}
+.flow b::before{content:"Step " counter(step);display:block;font:500 13px/1 var(--sans);color:var(--c);margin-bottom:8px}
+.flow li:hover .bub{transform:translateY(-6px) rotate(-8deg) scale(1.08);border-radius:45% 55% 42% 58%/55% 45% 55% 45%}
+.flow b{display:block;font:300 25px/1.1 var(--serif);color:var(--ink);margin-bottom:6px}
+.flow .txt{font-size:15px;line-height:1.6;max-width:24ch}
+@media(max-width:900px){.steps{text-align:left}.flow{grid-template-columns:minmax(0,1fr);gap:22px}.flow::before{top:12px;bottom:12px;left:37px;right:auto;border-top:0;border-left:2px dashed rgba(255,255,255,.16)}.flow li{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:18px;align-items:start}.bub{grid-row:1/3;margin:0}.flow b{margin-top:10px}.flow .txt{max-width:none}.flow li:not(:last-child)::after{display:none}}
+.alacarte{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.alacarte .chips li{background:var(--card)}
+.alacarte .chips li:nth-child(3n+2):hover{background:#bdb8f2}
+.alacarte .chips li:nth-child(3n):hover{background:#f8cba6}
+/* work */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--card);color:var(--text);font:500 15px var(--sans);cursor:pointer;transition:background .25s,color .25s,transform .3s var(--spring)}
+.filters button:hover{transform:translateY(-2px);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--blush);color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.wk.feat{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.wk.feat .thumb{flex:0 0 62%;aspect-ratio:8/5}
+.wk.feat .wk-b{padding:clamp(24px,3vw,44px);justify-content:center}
+.wk.feat h3{font-size:clamp(30px,3vw,40px)}
+.thumb .hov{opacity:0;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .thumb .hov{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.wk.feat{flex-direction:column}.wk.feat .thumb{flex:none}}
+.wk{position:relative;background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .45s;animation:pop .55s cubic-bezier(.2,.8,.3,1.15) backwards}
+.wk:hover{--ty:-6px;box-shadow:0 30px 50px -28px #000d}
+.wk::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .35s}
+.wk:hover::after{opacity:1}
+a.thumb{display:block}
+.peek{position:absolute;right:14px;bottom:14px;padding:6px 14px;border-radius:999px;background:#fff;color:var(--dark);font-size:13px;font-weight:400;opacity:0;transform:translateY(10px) scale(.9);transition:opacity .3s,transform .4s var(--spring)}
+.wk:hover .peek{opacity:1;transform:none}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.thumb{position:relative;aspect-ratio:8/5;overflow:hidden}
+.thumb svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .thumb svg{transform:scale(1.06) rotate(-1deg)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .thumb img{transform:scale(1.04)}
+.soon{position:absolute;top:14px;left:14px;font-size:13px;font-weight:400;padding:4px 12px;border-radius:999px;background:var(--dark);color:var(--ink)}
+.wk-b{padding:22px 24px 16px;display:flex;flex-direction:column;flex:1}
+.sub{font-size:14px;color:var(--muted);margin:0 0 4px}
+.wk h3{margin-bottom:10px}
+.wk-b>p:not(.sub){font-size:15.5px}
+.tags{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:13px;padding:3px 11px;border-radius:999px;background:var(--bg)}
+.note{margin:32px 0 0;color:var(--muted)}
+.note a{color:var(--blush)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
+.me{margin:0 16px 16px 0;position:relative}
+.me::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);border:1.5px solid rgba(245,185,201,.5);border-radius:999px 999px 36px 36px;transition:transform .6s var(--spring)}
+.me .arch{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:12%;border-radius:999px 999px 36px 36px;background:linear-gradient(180deg,#f9e1e6 0%,#f0bfcb 100%);overflow:hidden;box-shadow:0 30px 60px -30px #000c}
+.me img{position:relative;z-index:1;display:block;width:90%;height:auto;transition:transform .6s var(--spring)}
+.me:hover::before{transform:translate(24px,24px)}
+.me:hover img{transform:translateY(-8px) scale(1.02)}
+.about h2{margin-bottom:22px}
+.side{margin-top:36px}
+.side h3{font-size:24px;margin-bottom:14px}
+.edu{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.edu b{display:block;font-weight:400;color:var(--ink);line-height:1.45}
+.edu span{font-size:14px;color:var(--muted)}
+/* experience */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.yr{font:300 24px/1.2 var(--serif);color:var(--blush);white-space:nowrap;transition:transform .35s var(--spring)}
+.tl li:hover .yr{transform:translateX(6px)}
+.tl h3{font-size:25px}
+.org{color:var(--ink);font-weight:400;margin:6px 0 8px}
+.tl p:last-child{margin-bottom:0}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{margin-bottom:18px}
+.ways{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px}
+.ways li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:baseline}
+.ways span{font-size:14px;color:var(--muted)}
+.ways a,.ways b{color:var(--ink);font-weight:400;text-decoration:none;overflow-wrap:anywhere}
+.ways a{background:linear-gradient(var(--blush),var(--blush)) 0 100%/0 1.5px no-repeat;transition:background-size .35s}
+.ways a:hover{background-size:100% 1.5px}
+.social{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);text-decoration:none;transition:transform .35s var(--spring),background .3s,color .3s}
+.social a:hover{transform:translateY(-3px) rotate(-2deg);background:var(--blush);color:var(--dark)}
+.form{display:grid;gap:6px}
+.form h3{margin-bottom:4px}
+.form label{font-size:14px;margin-top:12px}
+input,select,textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;min-height:50px;transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 4px rgba(245,185,201,.15)}
+textarea{resize:vertical;min-height:130px}
+select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23f5b9c9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") right 16px center/14px no-repeat}
+.form .btn{margin-top:18px;justify-self:start}
+.status{margin:6px 0 0;font-size:15px;color:var(--blush);min-height:1.6em}
+.hp{display:none}
+/* footer */
+.foot{padding:40px max(5vw,18px);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+.foot nav a{text-decoration:none;font-size:15px;transition:color .25s}
+.foot nav a:hover{color:var(--blush)}
+.foot p{margin:0;font-size:14px;color:var(--muted)}
+.wk{background:var(--card);background:color-mix(in srgb,var(--c,#888) 11%,var(--card))}
+.wk .sub{color:var(--c)}
+.wk .aside{font:italic 300 17px/1.45 var(--serif);color:var(--c);margin:-4px 0 14px}
+.stats li:nth-child(1) b{color:#f5b9c9}.stats li:nth-child(2) b{color:#bdb8f2}.stats li:nth-child(3) b{color:#f8cba6}
+.side .chips li{display:inline-flex;align-items:center;gap:9px}
+.side .chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#f5b9c9)}
+.side .chips li:nth-child(5n+1){--c:#f5b9c9}.side .chips li:nth-child(5n+2){--c:#bdb8f2}.side .chips li:nth-child(5n+3){--c:#a9cdf2}.side .chips li:nth-child(5n+4){--c:#f8cba6}.side .chips li:nth-child(5n){--c:#f3e1a1}
+.side .chips li:hover{background:var(--card2);color:var(--ink)}
+.tl li:nth-child(5n+1) .yr{color:#f5b9c9}.tl li:nth-child(5n+2) .yr{color:#bdb8f2}.tl li:nth-child(5n+3) .yr{color:#a9cdf2}.tl li:nth-child(5n+4) .yr{color:#f8cba6}.tl li:nth-child(5n) .yr{color:#f3e1a1}
+.tl .org{margin-bottom:0}
+.pink{background:var(--blush);color:#4a3a44}
+.pink h2,.pink h3{color:var(--dark)}
+.pink p{color:#4a3a44}
+.pink .ways span{color:#5e4250}
+.pink .ways a,.pink .ways b{color:var(--dark)}
+.pink .ways a{background-image:linear-gradient(var(--dark),var(--dark))}
+.pink .social a{background:rgba(255,255,255,.55);color:var(--dark)}
+.pink .social a:hover{background:#fff;color:var(--dark)}
+.pink .form{background:#fff}
+.pink .form label{color:#4a3a44}
+.pink input,.pink select,.pink textarea{background-color:#fbf3f6;border-color:#efd9e1;color:var(--dark)}
+.pink input:focus,.pink select:focus,.pink textarea:focus{border-color:var(--dark);box-shadow:0 0 0 4px rgba(37,39,52,.08)}
+.pink .btn{background:var(--dark);color:#fff}
+.pink .btn:hover{box-shadow:0 12px 26px -10px rgba(37,39,52,.55)}
+.pink .status{color:var(--dark)}
+.pink :focus-visible{outline-color:var(--dark)}
+.cursor.dk{border-color:var(--dark)}
+.cursor.dk.big{background:rgba(37,39,52,.1)}
+.pack{padding:0;background:var(--card);box-shadow:none}
+.pack::before,.pack::after{display:none}
+.pack.feat{background:var(--card)}
+.pack:hover{box-shadow:0 0 0 1.5px var(--c),0 26px 40px -26px #000b;background-image:none}
+.pack .art{position:relative;height:156px;display:grid;place-items:center;background:var(--c);overflow:hidden}
+.pack .art::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#fff;opacity:.18;right:-50px;top:-60px}
+.pack .art svg{width:220px;height:128px;position:relative;z-index:1;transition:transform .55s var(--spring)}
+.pack:hover .art svg{transform:translateY(-5px) rotate(-2deg) scale(1.05)}
+.pack .flag{position:absolute;top:14px;right:14px;z-index:2;background:#fff;color:var(--dark)}
+.pbody{display:flex;flex-direction:column;flex:1;padding:24px 26px 14px}
+.pbody h3{margin-bottom:4px}
+.pbody .for{font:italic 300 17px/1.35 var(--serif);color:var(--c);margin:0 0 12px}
+.pbody>p:not(.for){margin:0}
+.dots{list-style:none;padding:0;margin:16px 0 18px;display:grid;gap:8px;font-size:15px}
+.dots li{position:relative;padding-left:20px;transition:transform .35s var(--spring)}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.dots li:hover{transform:translateX(4px)}
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.about,.contact{grid-template-columns:minmax(0,1fr)}.me{max-width:340px;width:100%;justify-self:center}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}.ways li{grid-template-columns:minmax(0,1fr);gap:0}.btn{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl,.wk,.where i{animation:none}.cursor{display:none}.js .reveal{opacity:1;transform:none}*,*::after{transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Yasmine Salim, home"><img class="mark" src="assets/images/logo/logo.svg" alt="Yasmine Salim" width="55" height="46"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a>
+      <a class="btn small" href="#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
 
-    <main class="main-wrapper">
-        <!-- .....:::::: Start Header Section :::::.... -->
-        <header class="header-section sticky-header d-none d-lg-block">
-            <div class="header-wrapper">
-                <div class="container">
-                    <div class="row justify-content-between align-items-center">
-                        <div class="col">
-                            <!-- Start Header Logo -->
-                            <a href="index.html" class="header-logo">
-                                <img src="assets/images/logo/logo.png" alt="">
-                            </a>
-                            <!-- End Header Logo -->
-                        </div>
-                        <div class="col-auto">
-                            <!-- Start Header Menu -->
-                            <ul class="header-nav">
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="#serv-section">Services</a></li>
-                                <li><a href="#skills-section-1">Skills</a></li>
-                                <li><a href="#projects-section-1">Projects</a></li>
-                                <li><a href="#edu"><span>Experience</span></a></li>
-                                <li><a href="#contact-us-heading">Contact</a></li>
-                            </ul>
-                            <!-- End Header Menu -->
-                        </div>
-                        <div class="col">
-                            <div class="header-btn-link text-end">
-                               <a href="#contact-us-heading" class="btn btn-sm btn-outline-one icon-space-left">Hire Me <i class="icofont-double-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
-        <!-- .....:::::: End Header Section :::::.... -->
+<main>
+<section class="band hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-t reveal">
+      <p class="where"><i aria-hidden="true"></i>Based in Canada &amp; Dubai, UAE</p>
+      <h1>Yasmine Salim</h1>
+      <p class="role">Brand &amp; Web Designer</p>
+    </div>
+    <div class="hero-a reveal" style="--d:.15s">
+      <svg class="scene" viewBox="0 0 560 480" role="img" aria-labelledby="scene-t">
+        <title id="scene-t">Illustration of a website, brand colours, a YS logo badge and a search bar floating like stickers</title>
+        <defs>
+          <filter id="sh" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#14151d" flood-opacity=".55"/></filter>
+          <path id="ys-mark" fill-rule="evenodd" d="M21.41 62.00C20.00 61.71 18.65 60.71 18.06 59.54C16.96 57.32 17.24 54.79 18.80 52.97C20.42 51.08 23.27 49.90 28.28 49.04C30.18 48.71 30.50 48.62 31.05 48.25C31.62 47.85 31.76 47.57 32.71 44.83C33.20 43.44 33.65 42.16 33.71 42.00C33.88 41.58 33.86 41.22 33.67 41.04C33.43 40.83 33.20 40.95 32.01 41.95C29.31 44.20 25.71 45.01 22.88 44.01C20.07 43.01 18.51 39.41 19.13 35.31C19.30 34.20 20.24 29.96 20.66 28.42C20.84 27.75 21.12 26.74 21.27 26.17C21.82 24.16 22.18 22.95 22.43 22.21C22.57 21.80 22.83 20.95 23.00 20.33C23.18 19.71 23.44 18.94 23.57 18.60C23.71 18.27 23.91 17.70 24.01 17.35C24.10 17.00 24.33 16.35 24.50 15.91C24.68 15.47 24.88 14.87 24.96 14.58C25.03 14.29 25.22 13.75 25.38 13.37C25.73 12.53 25.74 12.23 25.45 11.95C25.25 11.75 25.20 11.74 24.60 11.77C23.69 11.82 21.12 12.21 19.46 12.54C18.68 12.69 17.52 12.92 16.88 13.03C15.30 13.32 12.55 14.12 11.14 14.69C8.66 15.70 6.69 17.38 6.06 19.03C5.39 20.81 5.61 23.30 6.55 24.48C7.51 25.69 7.97 26.00 9.30 26.34C10.65 26.68 11.08 27.01 11.08 27.68C11.08 28.64 10.11 29.04 8.66 28.68C7.45 28.37 6.37 27.78 5.56 26.98C3.98 25.42 3.25 23.60 3.25 21.19C3.25 17.43 5.46 14.54 9.75 12.71C11.24 12.07 13.64 11.30 15.06 11.00C15.69 10.87 16.71 10.65 17.33 10.51C17.95 10.37 19.00 10.18 19.67 10.09C21.53 9.82 25.48 9.17 26.05 9.03C26.82 8.84 27.20 8.40 27.95 6.82C28.89 4.85 30.61 2.99 32.14 2.27C32.58 2.06 32.71 2.04 33.62 2.04C34.85 2.04 35.19 2.18 35.97 2.98C36.66 3.69 36.86 4.12 36.86 4.92C36.86 5.68 36.69 6.11 36.04 6.97C35.16 8.14 33.14 9.42 31.12 10.08C30.04 10.44 29.41 10.76 28.94 11.19C28.49 11.61 28.37 11.83 27.83 13.30C26.67 16.44 24.92 21.82 24.11 24.75C23.96 25.32 23.70 26.20 23.54 26.71C23.39 27.21 23.15 28.09 23.01 28.67C22.87 29.24 22.65 30.12 22.50 30.62C22.18 31.75 21.53 35.22 21.43 36.29C21.30 37.67 21.55 39.28 22.03 40.23C22.27 40.69 23.07 41.49 23.55 41.73C24.30 42.11 25.85 42.17 27.14 41.87C27.86 41.71 29.40 40.92 30.26 40.28C32.49 38.63 35.44 34.58 37.19 30.79C37.89 29.26 38.73 27.30 38.95 26.66C39.06 26.36 39.28 25.80 39.46 25.41C39.63 25.03 39.91 24.33 40.08 23.87C40.25 23.41 40.47 22.89 40.56 22.71C40.66 22.52 40.85 22.04 40.99 21.62C41.14 21.21 41.37 20.63 41.50 20.33C41.78 19.72 42.43 17.96 44.04 13.50C44.33 12.70 44.78 11.46 45.04 10.75C45.30 10.04 45.73 8.86 45.99 8.12C46.75 6.03 47.24 4.81 47.40 4.58C47.89 3.92 48.67 3.82 49.22 4.34C49.38 4.50 49.68 4.98 49.88 5.41C50.69 7.09 52.25 9.10 53.61 10.20C56.42 12.49 59.53 13.50 63.78 13.50C65.79 13.50 65.90 13.38 66.01 11.35C66.14 8.55 67.10 6.45 68.95 4.90C69.86 4.13 70.93 3.75 72.14 3.75C74.45 3.76 75.93 5.84 75.50 8.49C75.21 10.25 74.45 11.67 73.13 12.89C72.29 13.66 71.86 13.95 70.52 14.63C69.94 14.93 69.37 15.27 69.27 15.38C69.00 15.68 69.02 16.38 69.30 17.04C69.42 17.32 69.65 17.88 69.80 18.29C69.96 18.70 70.27 19.44 70.50 19.92C70.73 20.40 70.99 20.99 71.08 21.23C71.17 21.47 71.38 21.93 71.54 22.25C71.70 22.57 71.95 23.11 72.08 23.46C72.22 23.81 72.44 24.30 72.57 24.57C72.70 24.83 72.88 25.25 72.96 25.50C73.04 25.75 73.27 26.37 73.47 26.88C73.90 27.99 74.55 30.46 74.71 31.62C75.30 35.97 74.36 40.01 72.04 43.12C70.23 45.54 67.74 47.29 64.73 48.24C63.18 48.74 62.12 48.92 60.37 48.98C58.18 49.05 56.84 48.87 55.03 48.25C51.85 47.16 49.03 44.63 47.87 41.84C47.28 40.40 46.56 40.28 45.87 41.48C45.24 42.57 42.98 45.01 41.57 46.10C39.45 47.76 37.09 49.04 34.55 49.92C33.94 50.14 33.33 50.60 33.12 51.02C32.98 51.28 32.47 52.49 32.08 53.46C31.76 54.28 30.82 56.05 30.18 57.04C27.61 61.04 24.69 62.70 21.41 62.00ZM23.86 59.71C25.05 59.40 26.31 58.55 27.30 57.39C27.85 56.74 28.84 55.18 29.11 54.54C29.22 54.26 29.47 53.76 29.66 53.41C30.22 52.37 30.28 51.57 29.83 51.33C29.61 51.21 28.90 51.23 28.53 51.37C28.35 51.43 27.41 51.64 26.45 51.83C24.07 52.31 22.57 52.89 21.45 53.78C20.38 54.63 19.91 55.45 19.85 56.55C19.80 57.50 19.96 58.02 20.51 58.62C21.52 59.73 22.53 60.05 23.86 59.71ZM36.38 46.65C36.60 46.50 37.09 46.22 37.46 46.02C38.80 45.30 40.57 43.93 41.75 42.70C44.22 40.11 46.54 36.34 47.04 34.10C47.57 31.72 49.19 28.93 50.94 27.40C53.98 24.72 57.65 23.85 61.04 24.99C63.09 25.68 65.13 27.88 65.79 30.08C65.99 30.77 66.19 32.46 66.12 32.95C65.98 34.06 65.13 34.61 64.35 34.10C64.00 33.87 63.83 33.39 63.75 32.39C63.55 30.00 62.46 28.32 60.43 27.30C59.48 26.82 57.68 26.71 56.33 27.05C54.81 27.43 52.93 28.64 51.80 29.97C50.58 31.39 50.12 32.28 49.95 33.52C49.86 34.20 49.73 34.66 49.52 35.17C48.62 37.31 49.48 40.85 51.45 43.07C52.92 44.73 54.82 45.80 57.17 46.28C59.48 46.75 60.44 46.76 62.59 46.33C64.21 46.00 64.61 45.87 65.82 45.23C67.16 44.53 67.95 43.96 68.89 43.01C71.30 40.61 72.53 37.58 72.52 34.08C72.52 32.43 72.03 29.75 71.50 28.42C71.40 28.16 71.19 27.60 71.04 27.17C70.89 26.73 70.60 25.99 70.39 25.52C70.17 25.05 70.00 24.64 70.00 24.60C70.00 24.57 69.82 24.15 69.59 23.67C68.74 21.87 67.17 18.03 66.95 17.24C66.79 16.65 66.54 16.27 66.17 16.05C65.90 15.89 65.72 15.87 64.12 15.86C61.59 15.84 60.36 15.70 58.23 15.17C54.91 14.33 51.76 12.28 49.84 9.71C49.35 9.05 49.07 8.83 48.69 8.83C48.34 8.83 48.13 9.11 47.90 9.87C47.80 10.19 47.63 10.66 47.52 10.92C47.41 11.17 47.14 11.88 46.92 12.50C46.70 13.12 46.29 14.25 46.01 15.02C44.72 18.55 43.56 21.75 43.00 23.33C42.78 23.95 42.52 24.66 42.42 24.92C42.32 25.17 42.07 25.84 41.87 26.42C41.68 26.99 41.28 28.10 41.00 28.88C40.72 29.65 40.27 30.91 40.00 31.67C39.01 34.47 38.50 35.91 37.96 37.42C37.65 38.26 37.22 39.46 37.00 40.08C36.78 40.70 36.53 41.38 36.44 41.58C36.35 41.79 36.15 42.33 36.00 42.79C35.85 43.25 35.53 44.12 35.28 44.72C34.81 45.91 34.70 46.30 34.78 46.61C34.90 47.07 35.68 47.09 36.38 46.65ZM69.88 12.29C71.99 11.16 73.20 9.60 73.19 8.00C73.18 6.85 72.61 6.17 71.67 6.17C70.06 6.17 68.41 8.75 68.38 11.31C68.38 12.01 68.39 12.09 68.58 12.28C68.85 12.58 69.33 12.58 69.88 12.29ZM32.00 7.27C33.10 6.69 34.03 5.82 34.13 5.30C34.26 4.61 33.74 4.13 33.07 4.33C32.56 4.48 31.09 5.95 30.79 6.61C30.54 7.15 30.56 7.46 30.86 7.58C31.11 7.68 31.37 7.61 32.00 7.27Z"/>
+          <filter id="ysh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#9b4a6e" flood-opacity=".55"/></filter>
+          <clipPath id="pic"><rect x="292" y="192" width="122" height="130" rx="18"/></clipPath>
+        </defs>
+        <path d="M284 30c98-8 218 44 234 154s-50 234-180 262S70 430 44 316 186 38 284 30z" fill="#2e303d"/>
+        <circle cx="472" cy="44" r="15" fill="#bdb8f2" class="fl f3" style="--z:46"/>
+        <circle cx="58" cy="150" r="10" fill="#f5b9c9" class="fl f2" style="--z:40"/>
+        <circle cx="520" cy="330" r="8" fill="#f8cba6" class="fl" style="--z:50"/>
+        <circle cx="70" cy="252" r="20" fill="none" stroke="#bdb8f2" stroke-width="2" class="fl f3" style="--z:30"/>
+        <path d="M60 60l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f8cba6" class="fl f2" style="--z:38"/>
+        <g class="fl" style="--z:10"><g class="stk" filter="url(#sh)">
+          <rect x="96" y="94" width="342" height="254" rx="24" fill="#f7f3f6"/>
+          <path d="M120 94h294a24 24 0 0 1 24 24v18H96v-18a24 24 0 0 1 24-24z" fill="#ebe4ec"/>
+          <circle cx="122" cy="115" r="6" fill="#f5b9c9"/><circle cx="142" cy="115" r="6" fill="#f8cba6"/><circle cx="162" cy="115" r="6" fill="#bdb8f2"/>
+          <rect x="196" y="107" width="172" height="16" rx="8" fill="#fff"/>
+          <circle cx="132" cy="166" r="12" fill="#252734"/>
+          <rect x="300" y="162" width="32" height="8" rx="4" fill="#cdc6d2"/><rect x="340" y="162" width="32" height="8" rx="4" fill="#cdc6d2"/><rect x="380" y="162" width="32" height="8" rx="4" fill="#cdc6d2"/>
+          <rect x="122" y="200" width="150" height="16" rx="8" fill="#252734"/>
+          <rect x="122" y="226" width="116" height="16" rx="8" fill="#252734"/>
+          <rect x="122" y="256" width="134" height="8" rx="4" fill="#b9b2c0"/>
+          <rect x="122" y="272" width="104" height="8" rx="4" fill="#b9b2c0"/>
+          <rect x="122" y="296" width="80" height="28" rx="14" fill="#f5b9c9"/>
+          <path d="M186 310l0 26 7-7 6 12 6-3-6-12h10z" fill="#252734" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <g clip-path="url(#pic)"><rect x="292" y="192" width="122" height="130" fill="#bdb8f2"/><circle cx="382" cy="226" r="14" fill="#f8cba6"/><path d="M292 300l36-40 30 28 22-18 40 34v30H292z" fill="#9c97dc"/></g>
+        </g></g>
+        <g class="fl f2" style="--z:28"><g class="stk" filter="url(#sh)"><g transform="rotate(6 455 112)">
+          <rect x="382" y="58" width="150" height="104" rx="22" fill="#383a4d"/>
+          <circle cx="412" cy="92" r="14" fill="#f5b9c9"/><circle cx="446" cy="92" r="14" fill="#bdb8f2"/><circle cx="480" cy="92" r="14" fill="#f8cba6"/><circle cx="512" cy="92" r="12" fill="#fff"/>
+          <text x="398" y="140" font-family="Quicksand,sans-serif" font-weight="500" font-size="14" fill="#fff">Brand colours</text>
+        </g></g></g>
+        <g class="fl f3" style="--z:24"><g class="stk" filter="url(#sh)"><g transform="translate(-34 38) rotate(-8 118 360)">
+          <path d="M120 300c34 0 58 24 58 58s-26 62-60 62-58-26-58-60 26-60 60-60z" fill="#f5b9c9"/>
+          <use href="#ys-mark" transform="translate(74 326) scale(1.1)" fill="#252734"/>
+        </g></g></g>
+        <g class="fl f2" style="--z:18"><g class="stk" filter="url(#sh)">
+          <rect x="268" y="378" width="262" height="58" rx="29" fill="#fff"/>
+          <circle cx="300" cy="405" r="9" fill="none" stroke="#252734" stroke-width="3"/><path d="M307 412l8 8" stroke="#252734" stroke-width="3" stroke-linecap="round"/>
+          <text x="326" y="412" font-family="Quicksand,sans-serif" font-weight="500" font-size="16" fill="#252734">café near me</text>
+          <circle cx="500" cy="407" r="17" fill="#f5b9c9"/><path d="M493 411l7-8 7 8" stroke="#252734" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g></g>
+      </svg>
+    </div>
+    <div class="hero-r reveal" style="--d:.25s">
+      <p class="lede">I design brands, websites and online stores for small businesses, then help the right customers find them with SEO and Google Ads.</p>
+      <div class="ctas"><a class="btn" href="#contact">Start a project <span class="arr">→</span></a><a class="btn ghost" href="#work">See my work</a></div>
+      <ul class="stats"><li><b>50+</b>happy clients</li><li><b>50+</b>projects launched</li><li><b>6+</b>years of experience</li></ul>
+    </div>
+  </div>
+</section>
 
-        <!-- .....:::::: Start Mobile Header Section :::::.... -->
-        <div class="mobile-header d-block d-lg-none">
-            <div class="container">
-                <div class="row align-items-center justify-content-between">
-                    <div class="col">
-                        <div class="mobile-logo">
-                            <a href="index.html"><img src="assets/images/logo/logo.png" alt=""></a>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="mobile-action-link text-end">
-                            <a href="#mobile-menu-offcanvas" class="offcanvas-toggle offside-menu"><i class="icofont-navigation-menu"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="band alt" id="services">
+  <div class="wrap">
+    <div class="head reveal"><h2>Packages for <em>small businesses</em></h2><p>Pick a package, or mix and match what you need. Every project gets its own quote.</p></div>
+    <div class="pk">
+      <article class="card pack reveal" style="--c:#f5b9c9">
+        <div class="art"><svg viewBox="0 0 240 140" aria-hidden="true"><defs><filter id="psh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#252734" flood-opacity=".25"/></filter></defs><g filter="url(#psh)"><g transform="rotate(-34 92 118)"><rect x="78" y="30" width="28" height="94" rx="8" fill="#fff"/><rect x="82" y="34" width="20" height="56" rx="5" fill="#e98aa8"/><rect x="83" y="97" width="13" height="3.5" rx="1.75" fill="#cfc8d4"/><rect x="83" y="104" width="8" height="3.5" rx="1.75" fill="#cfc8d4"/></g><g transform="rotate(-12 92 118)"><rect x="78" y="30" width="28" height="94" rx="8" fill="#fff"/><rect x="82" y="34" width="20" height="56" rx="5" fill="#bdb8f2"/><rect x="83" y="97" width="13" height="3.5" rx="1.75" fill="#cfc8d4"/><rect x="83" y="104" width="8" height="3.5" rx="1.75" fill="#cfc8d4"/></g><g transform="rotate(10 92 118)"><rect x="78" y="30" width="28" height="94" rx="8" fill="#fff"/><rect x="82" y="34" width="20" height="56" rx="5" fill="#a9cdf2"/><rect x="83" y="97" width="13" height="3.5" rx="1.75" fill="#cfc8d4"/><rect x="83" y="104" width="8" height="3.5" rx="1.75" fill="#cfc8d4"/></g><g transform="rotate(32 92 118)"><rect x="78" y="30" width="28" height="94" rx="8" fill="#fff"/><rect x="82" y="34" width="20" height="56" rx="5" fill="#f8cba6"/><rect x="83" y="97" width="13" height="3.5" rx="1.75" fill="#cfc8d4"/><rect x="83" y="104" width="8" height="3.5" rx="1.75" fill="#cfc8d4"/></g><circle cx="92" cy="116" r="5.5" fill="#252734"/><circle cx="92" cy="116" r="2.2" fill="#fff"/><g transform="translate(176 66) rotate(28)"><rect x="-15" y="-52" width="30" height="16" rx="5" fill="#fff"/><path d="M-15 -34h30l-3 26c-2 14-7 26-12 40-5-14-10-26-12-40z" fill="#252734"/><path d="M0 32V-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-10" r="4.5" fill="#fff"/><path d="M-9 -30l-1.6 14" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/></g></g><path d="M214 24l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#fff"/><circle cx="36" cy="36" r="4.5" fill="#fff" opacity=".8"/></svg></div>
+        <div class="pbody">
+          <h3>Brand kit</h3>
+          <p class="for">Best for new businesses and rebrands</p>
+          <p>A look people remember, ready to use everywhere.</p>
+          <ul class="dots"><li>A logo in every version you need</li><li>Colour palette and fonts</li><li>A simple brand guide</li><li>Social media profile setup</li></ul>
+          <a class="more" href="#contact" data-need="Brand kit" aria-label="Ask about the brand kit">Ask about this <span class="arr">→</span></a>
         </div>
-        <!-- .....:::::: Start MobileHeader Section :::::.... -->
-
-        <!--  Start Offcanvas Mobile Menu Section -->
-        <div id="mobile-menu-offcanvas" class="offcanvas offcanvas-rightside offcanvas-mobile-menu-section">
-            <!-- Start Offcanvas Header -->
-            <div class="offcanvas-header text-end">
-                <button class="offcanvas-close"><i class="icofont-close-line"></i></button>
-            </div> <!-- End Offcanvas Header -->
-            <!-- Start Offcanvas Mobile Menu Wrapper -->
-            <div class="offcanvas-mobile-menu-wrapper">
-                <!-- Start Mobile Menu  -->
-                <div class="mobile-menu-bottom">
-                    <!-- Start Mobile Menu Nav -->
-                    <div class="offcanvas-menu">
-                        <ul>
-                            <li>
-                                <a href="index.html"><span>Home</span></a>
-                            </li>
-                            <li>
-                                <a href="#serv-section"><span>Services</span></a>
-                            </li>
-                            <li>
-                                <a href="#skills-section-1"><span>Skills</span></a>
-                            </li>
-                            <li>
-                                <a href="#projects-section-1"><span>Projects</span></a>
-                            </li>
-                            <li>
-                                <a href="#edu"><span>Experience</span></a>
-                            </li>
-
-                            <li>
-                                <a href="#contact-us-heading"><span>Contact</span></a>
-                            </li>
-                        </ul>
-                    </div> <!-- End Mobile Menu Nav -->
-                </div> <!-- End Mobile Menu -->
-
-                <!-- Start Mobile contact Info -->
-                <div class="mobile-contact-info text-center">
-                    <ul class="social-link">
-                        <li><a href="tel:+0123456789" target="_blank"><i class="icofont-phone"></i></a>
-                        <li><a href="mailto:ysalim@uwo.ca" target="_blank"><i class="icofont-email"></i></a>
-                        </li>
-                    </ul>
-                </div>
-                <!-- End Mobile contact Info -->
-
-            </div> <!-- End Offcanvas Mobile Menu Wrapper -->
+      </article>
+      <article class="card pack reveal" style="--c:#bdb8f2;--d:0.1s">
+        <div class="art"><svg viewBox="0 0 240 140" aria-hidden="true"><g filter="url(#psh)"><rect x="44" y="20" width="152" height="104" rx="14" fill="#fff"/>
+<circle cx="60" cy="34" r="4" fill="#f5b9c9"/><circle cx="72" cy="34" r="4" fill="#f3e1a1"/><circle cx="84" cy="34" r="4" fill="#a9cdf2"/>
+<rect x="58" y="52" width="72" height="9" rx="4.5" fill="#252734"/><rect x="58" y="67" width="54" height="9" rx="4.5" fill="#252734"/>
+<rect x="58" y="84" width="62" height="6" rx="3" fill="#c9c3cf"/><rect x="58" y="100" width="40" height="14" rx="7" fill="#bdb8f2"/>
+<rect x="140" y="52" width="42" height="58" rx="10" fill="#bdb8f2" opacity=".55"/><circle cx="166" cy="68" r="7" fill="#fff"/></g>
+<path d="M92 104l0 22 6-6 5 10 5-2-5-10h8z" fill="#252734" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="pbody">
+          <h3>Website</h3>
+          <p class="for">Best for service businesses that want to be found</p>
+          <p>A site that looks good, loads fast and shows up in search.</p>
+          <ul class="dots"><li>Built in WordPress or custom code</li><li>Pages for your services, your story and contact</li><li>Mobile-friendly and fast</li><li>SEO basics, plus privacy and terms pages</li></ul>
+          <a class="more" href="#contact" data-need="Website" aria-label="Ask about a website">Ask about this <span class="arr">→</span></a>
         </div>
-        <!-- ...:::: End Offcanvas Mobile Menu Section:::... -->
-
-        <!-- Offcanvas Overlay -->
-        <div class="offcanvas-overlay"></div>
-
-        <!-- ...::: Start Hero Section :::... -->
-        <div class="hero-section section-dark-blue-bg">
-            <div class="hero-wrapper">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xxl-7">
-                            <div class="hero-content">
-                                <h3 class="title-big" id="title">Hello! I’m</h3>
-                                <h2 class="title-large" id="title2">Yasmine <span class="shape-mark">Salim</span></h2>
-                                <p>Web Developer | Designer & More!</p>
-
-                                <a href="resume.pdf" target="_blank" class="btn btn-xl btn-outline-one icon-space-left">Get Resume <i class="icofont-download"></i></a>
-
-                                <div class="video-link">
-                                    <a class="wave-btn" href="https://youtu.be/jAqP8e-6IfM" data-autoplay="true" data-vbtype="video">
-                                        
-                                       
-                                        <div class="ripple"><i class="icofont-ui-play"></i></div>
-                                    </a>
-
-                                    <span class="video-text"> Watch Video</span>
-                                </div>
-
-                               
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-shape hero-top-shape">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="hero-shape hero-bottom-shape">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-                <div class="hero-portrait">
-                    <div class="image">
-                        <img class="img-fluid" src="assets/images/portrait/portrait.png" alt="">
-
-                        <div class="image-half-round-shape"></div>
-                        <div class="social-link">
-                            <a href="tel:+9710565240852" target="_blank"><i class="icofont-phone"></i></a>
-                            <a href="https://dribbble.com/savvYazzy" target="_blank"><i class="icofont-dribbble"></i></a>
-                            <a href="https://github.com/savvYazzy" target="_blank"><i class="icofont-github"></i></a>
-                            <a href="https://www.linkedin.com/in/yasminesalim/" target="_blank"><i class="icofont-linkedin"></i></a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+      </article>
+      <article class="card pack reveal" style="--c:#a9cdf2;--d:0.2s">
+        <div class="art"><svg viewBox="0 0 240 140" aria-hidden="true"><g filter="url(#psh)"><path d="M84 44h72l8 80H76z" fill="#fff"/>
+<path d="M104 52V40a16 16 0 0 1 32 0v12" fill="none" stroke="#252734" stroke-width="5" stroke-linecap="round"/>
+<circle cx="104" cy="54" r="4" fill="#252734"/><circle cx="136" cy="54" r="4" fill="#252734"/>
+<g transform="rotate(16 170 86)"><path d="M150 70h32a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-32l-12-16z" fill="#f5b9c9"/><circle cx="152" cy="86" r="3.5" fill="#fff"/><rect x="160" y="82" width="20" height="8" rx="4" fill="#fff"/></g></g>
+<path d="M64 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></svg></div>
+        <div class="pbody">
+          <h3>Online store</h3>
+          <p class="for">Best for brands ready to sell online</p>
+          <p>A shop that's easy to browse and easy to buy from.</p>
+          <ul class="dots"><li>Built in WooCommerce or Shopify</li><li>Product pages and categories set up</li><li>Secure checkout and payments</li><li>Mobile-friendly, with SEO basics</li></ul>
+          <a class="more" href="#contact" data-need="Online store" aria-label="Ask about an online store">Ask about this <span class="arr">→</span></a>
         </div>
-        <!-- ...::: End Hero Section :::... -->
-
-        <!-- ...::: Start Service Display Section :::... -->
-        <div class="service-display-section section-gap-tb-165 pos-relative" id="serv-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <!-- Start Section Content -->
-                        <div class="section-content">
-                            <span class="section-tag">Looking to Create a New Business Identity or Re-Brand an Existing one?</span>
-                            <h2 class="section-title">Elevate Your Online Presence With My Service</h2>
-                        </div>
-                        <!-- End Section Content -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Start Service Section Wrapper -->
-            <div class="service-display-wrapper">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="service-display-slider">
-                                <!-- Slider main container -->
-                                <div class="swiper-container">
-                                    <!-- Additional required wrapper -->
-                                    <div class="swiper-wrapper">
-                                        <!-- Slides -->
-                                        <!-- Start Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-1.png" alt=""></div>
-                                            <h4 class="title"><a href="">Web Development</a></h4>
-                                            <ul class="list-item">
-              
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- End Service Box Single Item -->
-                                        <!-- Start Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-2.png" alt=""></div>
-                                            <h4 class="title"><a href="">WordPress Expert</a></h4>
-                                            <ul class="list-item">
-
-                                            </ul>
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- End Service Box Single Item -->
-                                        <!-- Start Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-3.png" alt=""></div>
-                                            <h4 class="title"><a href="">UI/UX <br>Design</a></h4>
-                                            <ul class="list-item">
-
-                                            </ul>
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- End Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-4.png" alt=""></div>
-                                            <h4 class="title"><a href="">Search Engine Optimization (SEO) </a></h4>
-                                            <ul class="list-item">
-
-                                            </ul>
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- Start Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-2.png" alt=""></div>
-                                            <h4 class="title"><a href="">Social Media Marketing</a></h4>
-                                            <ul class="list-item">
-
-                                            </ul>
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- End Service Box Single Item -->
-                                        <!-- Start Service Box Single Item -->
-                                        <div class="service-box-single-item swiper-slide">
-                                            <div class="inner-shape inner-shape-top-right"></div>
-                                            <div class="icon"><img src="assets/images/icon/service-icon-6.png" alt=""></div>
-                                            <h4 class="title"><a href="">Google Ads</a></h4>
-                                            <ul class="list-item">
-
-                                            </ul>
-                                            <div class="inner-shape inner-shape-bottom-right"></div>
-                                        </div>
-                                        <!-- End Service Box Single Item -->
-                                                                      <!-- Start Service Box Single Item -->
-                                                                      <!-- <div class="service-box-single-item swiper-slide">
-                                                                        <div class="inner-shape inner-shape-top-right"></div>
-                                                                        <div class="icon"><img src="assets/images/icon/service-icon-7.png" alt=""></div>
-                                                                        <h4 class="title"><a href="">Social Media Marketing</a></h4>
-                                                                        <ul class="list-item">
-                            
-                                                                        </ul>
-                                                                        <div class="inner-shape inner-shape-bottom-right"></div>
-                                                                    </div> -->
-                                                                    <!-- End Service Box Single Item -->
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- If we need pagination -->
-                <div class="service-display-dots">
-                    <div class="swiper-pagination"></div>
-                </div>
-            </div>
-            <!-- End Service Section Wrapper -->
+      </article>
+      <article class="card pack feat reveal" style="--c:#f8cba6;--d:0.3s">
+        <div class="art"><svg viewBox="0 0 240 140" aria-hidden="true"><g filter="url(#psh)"><rect x="70" y="84" width="26" height="40" rx="8" fill="#fff"/><rect x="106" y="64" width="26" height="60" rx="8" fill="#fff"/><rect x="142" y="40" width="26" height="84" rx="8" fill="#252734"/>
+<path d="M66 70c24-4 50-18 74-40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M126 28h16v16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M188 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></svg><span class="flag">Most complete</span></div>
+        <div class="pbody">
+          <h3>Launch &amp; grow</h3>
+          <p class="for">Best for starting from scratch</p>
+          <p>Everything a new business needs to open its doors online.</p>
+          <ul class="dots"><li>Your brand kit and website, together</li><li>Keyword research and on-page SEO</li><li>Google Ads campaign setup</li><li>Social media setup and ad designs</li></ul>
+          <a class="more" href="#contact" data-need="Launch & grow" aria-label="Ask about launch and grow">Ask about this <span class="arr">→</span></a>
         </div>
-        <!-- ...::: End Service Display Section :::... -->
+      </article>
+    </div>
+    <div class="steps reveal">
+      <h3>How a project <em>works</em></h3>
+      <ol class="flow">
+        <li><span class="bub" aria-hidden="true"></span><b>Chat</b><span class="txt">Tell me about your business, your customers and what you need.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Your brief</b><span class="txt">I send you a simple doc listing everything I need, like your logo, photos and wording. Once you send it back, I get started.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Design</b><span class="txt">I share designs and fine-tune them with your feedback.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Build</b><span class="txt">I build it and test it on phones, tablets and computers.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Launch</b><span class="txt">We go live, and I show you how to make simple updates.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-        <!-- ...::: Start Skill Display Section :::... -->
-        <div class="skill-display-section section-gap-tb-165 section-bg pos-relative">
-            <div class="skill-display-section-box" id="skills-section-1">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-xl-6 col-xxl-5">
-                            <!-- Start Section Content -->
-                            <div class="section-content">
-                                <span class="section-tag">Technical Proficiencies</span>
-                                <h2 class="section-title">Skills</h2>
-                            </div>
-                            <!-- End Section Content -->
-                        </div>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Recent <em>work</em></h2>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note reveal">More of my design work is on <a href="https://dribbble.com/savvYazzy" target="_blank" rel="noopener">Dribbble</a>.</p>
+  </div>
+</section>
 
-                        <div class="offset-xxl-1">
-                            <!-- Start Skill Display Wrapper -->
-                            <div class="skill-display-wrapper">
-                                <!-- Start Skill Progress Single Item -->
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">HTML5</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="99">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- ENd Skill Progress Single Item -->
-                                <!-- Start Skill Progress Single Item -->
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">CSS3</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="99">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- ENd Skill Progress Single Item -->
-                                <!-- Start Skill Progress Single Item -->
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">JavaScript</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="90">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- ENd Skill Progress Single Item -->
-                                <!-- Start Skill Progress Single Item -->
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">Wordpress</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="97">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">PHP</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="95">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">Digital Marketing</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="99">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">Adobe Creative Suite</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="90">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">Figma</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="97">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">SEO</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="97">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="skill-progress-single-item">
-                                    <span class="tag">Google Ads</span>
-                                    <div class="skill-box">
-                                        <div class="progress-line" data-width="89">
-                                            <span class="skill-percentage"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- ENd Skill Progress Single Item -->
-                            </div>
-                            <!-- End Skill Display Wrapper -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-display-shape"></div>
-        </div>
-        <!-- ...::: End Skill Display Section :::... -->
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <figure class="me reveal"><div class="arch"><img src="assets/images/portrait/portrait.webp" alt="Illustrated portrait of Yasmine Salim" width="685" height="823" loading="lazy"></div></figure>
+    <div class="reveal" style="--d:.1s">
+      <h2>Hi, I'm <em>Yasmine</em></h2>
+      <p>I'm a brand and web designer who helps small businesses feel confident online.</p>
+      <p>I studied people before I studied code, with a double major in Criminology and Sociology from Western University and an honours diploma in Enterprise Web and Mobile App Development from triOS College. That mix still shapes how I work: I start with your customers and design around them.</p>
+      <p>Over the past six years, I've worked with contractors, heating and cooling companies, a psychology practice, startups and more. I build in WordPress, Shopify and custom code, design in Figma and Adobe, and take care of the SEO and Google Ads that bring people in.</p>
+      <div class="ctas" style="margin-top:28px"><a class="btn" href="#contact">Start a project <span class="arr">→</span></a><a class="btn ghost" href="https://youtu.be/jAqP8e-6IfM" target="_blank" rel="noopener">Watch my intro</a></div>
+      <div class="side"><h3>My toolkit</h3>
+        <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Figma</li><li>Adobe Creative Cloud</li><li>SEO</li><li>Google Ads</li></ul></div>
+    </div>
+  </div>
+</section>
 
-        <!-- ...::: Start Counter Display Section :::... -->
-        <div class="counter-display-section section-gap-tb-165 section-bg-2">
-            <div class="counter-display-wrapper">
-                <div class="container">
-                    <div class="row justify-content-center justify-content-sm-start">
-                        <div class="d-block d-md-flex justify-content-md-start col-12 col-sm-4 col-md-4">
-                            <!-- Start Counterup Single Item -->
-                            <div class="counterup-single-item">
-                                <div class="icon">
-                                    <img src="assets/images/icon/counterup-icon-1.png" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2  class="number"><span class="counter">50</span>+</h2>
-                                    <span class="text">Satisfied Clients</span>
-                                </div>
-                            </div>
-                            <!-- End Counterup Single Item -->
-                        </div>
-                        <div class="d-block d-md-flex justify-content-md-center col-12 col-sm-4 col-md-4">
-                            <!-- Start Counterup Single Item -->
-                            <div class="counterup-single-item">
-                                <div class="icon">
-                                    <img src="assets/images/icon/counterup-icon-2.png" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2 class="number"><span class="counter">50</span>+</h2>
-                                    <span class="text">Successful Projects</span>
-                                </div>
-                            </div>
-                            <!-- End Counterup Single Item -->
-                        </div>
-                        <div class="d-block d-md-flex justify-content-md-end col-12 col-sm-4 col-md-4">
-                            <!-- Start Counterup Single Item -->
-                            <div class="counterup-single-item">
-                                <div class="icon">
-                                    <img src="assets/images/icon/counterup-icon-3.png" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2 class="number"><span class="counter">6</span>+</h2>
-                                    <span class="text">Years of Experience</span>
-                                </div>
-                            </div>
-                            <!-- End Counterup Single Item -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head reveal"><h2>Where I've <em>worked</em></h2><p>Agency, in-house and freelance work since 2019.</p></div>
+    <ol class="tl">
+      <li class="reveal"><span class="yr">2020 – now</span><div><h3>Freelance Web Designer &amp; Developer</h3><p class="org">Self-employed</p></div></li>
+      <li class="reveal"><span class="yr">2024</span><div><h3>Web Developer &amp; Google Ads Specialist</h3><p class="org">IntegriMark Inc. (contract)</p></div></li>
+      <li class="reveal"><span class="yr">2024</span><div><h3>Brand Strategist &amp; Web Developer</h3><p class="org">Zainer Details</p></div></li>
+      <li class="reveal"><span class="yr">2022 – 2024</span><div><h3>Web Developer</h3><p class="org">SmartWebPros</p></div></li>
+      <li class="reveal"><span class="yr">2020 – 2023</span><div><h3>Content Specialist &amp; Web Developer</h3><p class="org">Epsy Digital Agency (on call)</p></div></li>
+      <li class="reveal"><span class="yr">2019</span><div><h3>WordPress Developer</h3><p class="org">HCH Inc. (contract)</p></div></li>
+    </ol>
+  </div>
+</section>
 
-        <!-- ...::: Start Breadcrumb Section :::... -->
-        <div class="breadcrumb-section section-bg overflow-hidden pos-relative" id="projects-section-1">
-            <div class="breadcrumb-shape-top-left"></div>
-            <div class="breadcrumb-shape-bottom-right"></div>
-            <div class="breadcrumb-box">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="breadcrumb-content">
-                                <h2 class="title">Projects</h2>
-                                <ul class="breadcrumb-link">
-                                    <li><a href="">Home</a></li>
-                                    <li class="active" aria-current="page">Projects List</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- ...::: End Breadcrumb Section :::... -->
+<section class="band alt" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2>Tell me about your <em>project</em></h2>
+      <p>Starting a business or giving yours a fresh look? Send a few details and I'll get back to you.</p>
+      <ul class="ways">
+        <li><span>Email</span><a href="mailto:ysalim@uwo.ca">ysalim@uwo.ca</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/15199339957" target="_blank" rel="noopener">+1 519 933 9957</a></li>
+        <li><span>Based in</span><b>Canada &amp; Dubai, UAE</b></li>
+      </ul>
+      <div class="social"><a href="https://www.linkedin.com/in/yasminesalim" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/savvYazzy" target="_blank" rel="noopener">GitHub</a><a href="https://dribbble.com/savvYazzy" target="_blank" rel="noopener">Dribbble</a></div>
+    </div>
+    <form class="card form reveal" style="--d:.1s" id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <h3>Send a message</h3>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name">
+      <label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email">
+      <label for="f-need">What do you need?</label>
+      <select id="f-need" name="need"><option>Brand kit</option><option>Website</option><option>Online store</option><option>Launch &amp; grow</option><option>Something else</option></select>
+      <label for="f-msg">Tell me about your business</label><textarea id="f-msg" name="message" rows="5" required></textarea>
+      <button class="btn" type="submit">Send message <span class="arr">→</span></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-        <!-- .....:::::: Start Project Section :::::.... -->
-        <div class="project-section section-gap-tb-165">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="projects-gallery-filter-nav">
-                            <button class="btn btn-outline-secondary active" data-filter="*">All</button>
-                            <button class="btn btn-outline-secondary" data-filter=".web">Websites</button>
-                            <button class="btn btn-outline-secondary" data-filter=".wordpress">WordPress</button>
-                            <button class="btn btn-outline-secondary" data-filter=".mobile">Mobile Apps</button>
-                            <button class="btn btn-outline-secondary" data-filter=".design">Design</button>
-                        </div>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Back to top"><img class="mark" src="assets/images/logo/logo.svg" alt="Yasmine Salim" width="55" height="46"></a>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="resume.pdf">Résumé</a></nav>
+    <p>© <span id="yr">2026</span> Yasmine Salim · Brand &amp; Web Designer</p>
+  </div>
+</footer>
 
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12">
-                        <div class="projects-wrapper-gallery-content">
-                            <div class="row">
-                                <div class="col-md-6 filter-item web wordpress">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/integrimark-portfolio.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="https://integrimark.ca" target="_blank">IntegriMark | General Contractor</a></h4>
+<script>
+{
+const d=document;
+// Projects: add img:'path/to/screenshot.png' to show a real screenshot over the drawn thumbnail
+const P=[
+  {t:'Luma Psychology',s:'Psychology practice, Calgary',d:'A calming brand built around a lamp-and-chair logo, and a custom WordPress site where clients can book online through Jane.',tags:['Brand identity','Logo','Custom WordPress'],cat:'brand web',k:'luma',c:'#efd5d8',img:'assets/images/project/luma-psychology.webp',feat:1},
+  {t:'IntegriMark',s:'Home renovation contractor, Hamilton',d:'A new website and marketing refresh through the Canada Digital Adoption Program, with faster pages and stronger SEO.',note:'I also ran their Google Ads, and the campaign did really well.',tags:['Website redesign','Google Ads','SEO'],cat:'web',k:'web',c:'#a9cdf2',u:'https://integrimark.ca',img:'assets/images/project/integrimark.webp'},
+  {t:"Dad's Home Comfort",s:'Heating and cooling company',d:'A WordPress website built to be found on Google.',note:'I also ran their Facebook and Instagram ads for seasonal deals, and they did really well.',tags:['WordPress','SEO','Social ads'],cat:'web',k:'web',c:'#f8cba6',u:'https://dadshomecomfort.com',img:'assets/images/project/dads-home-comfort.webp'},
+  {t:'Logo design',s:'Logos and brand marks',d:'Logos for Luma Psychology, Lumi Cosmetics, Intellectuals.co and Brick Brothers, each made to feel like the business behind it.',tags:['Illustrator','Figma','Procreate'],cat:'brand',k:'brand',ini:'Aa',c:'#f9d3dd',u:'https://dribbble.com/savvYazzy',img:'assets/images/project/logo-design.webp'},
+  {t:'Lumi Cosmetics',s:'Mobile web design',d:'A mobile shopping experience for a cosmetics brand, from the first product page to checkout, designed in Adobe XD.',tags:['UI/UX','Adobe XD','E-commerce'],cat:'design',k:'app',c:'#e9c8ee',img:'assets/images/project/lumi-app.webp'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const K='#252734',W='#fff',SERIF='Fraunces,Georgia,serif';
+const thumb=p=>{
+  const c=p.c;let a;
+  if(p.k==='web'){
+    const fs=Math.min(30,430/p.t.length).toFixed(1);
+    a=`<rect x="58" y="36" width="284" height="200" rx="18" fill="${W}"/><circle cx="80" cy="56" r="5" fill="${c}"/><circle cx="96" cy="56" r="5" fill="${K}" opacity=".15"/><circle cx="112" cy="56" r="5" fill="${K}" opacity=".15"/><text x="80" y="110" font-family="${SERIF}" font-size="${fs}" font-weight="600" fill="${K}">${esc(p.t)}</text><rect x="80" y="128" width="148" height="8" rx="4" fill="${K}" opacity=".18"/><rect x="80" y="144" width="116" height="8" rx="4" fill="${K}" opacity=".18"/><rect x="80" y="170" width="78" height="26" rx="13" fill="${c}"/><rect x="246" y="128" width="74" height="86" rx="14" fill="${c}" opacity=".6"/><circle cx="296" cy="150" r="9" fill="${W}" opacity=".9"/>`;
+  }else if(p.k==='app'){
+    const ph=(x,y,r)=>`<g transform="rotate(${r} ${x+55} ${y+95})"><rect x="${x}" y="${y}" width="110" height="190" rx="22" fill="${W}"/><rect x="${x+10}" y="${y+14}" width="90" height="58" rx="12" fill="${c}"/><circle cx="${x+30}" cy="${y+43}" r="10" fill="${W}" opacity=".85"/><rect x="${x+12}" y="${y+86}" width="70" height="8" rx="4" fill="${K}" opacity=".2"/><rect x="${x+12}" y="${y+104}" width="86" height="22" rx="8" fill="${K}" opacity=".07"/><rect x="${x+12}" y="${y+132}" width="86" height="22" rx="8" fill="${K}" opacity=".07"/><rect x="${x+38}" y="${y+172}" width="34" height="5" rx="2.5" fill="${K}" opacity=".2"/></g>`;
+    a=ph(116,36,-6)+ph(178,28,5);
+  }else if(p.k==='brand'){
+    const ini=p.ini||p.t.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
+    a=`<path d="M200 36c52 0 94 34 94 88s-40 92-96 92-92-40-92-90 42-90 94-90z" fill="${W}"/><text x="200" y="146" text-anchor="middle" font-family="${SERIF}" font-size="64" font-weight="600" fill="${K}">${esc(ini)}</text><circle cx="322" cy="66" r="18" fill="${K}"/><circle cx="340" cy="112" r="13" fill="${W}" opacity=".7"/><circle cx="74" cy="192" r="14" fill="${K}" opacity=".85"/>`;
+  }else if(p.k==='luma'){
+    a=`<path d="M142 236V122a58 58 0 0 1 116 0v114z" fill="${W}"/><path d="M200 112l-26 34h52z" fill="${K}"/><path d="M200 146l-46 82h92z" fill="#f3e1a1" opacity=".7"/><circle cx="200" cy="150" r="7" fill="#f3e1a1"/><path d="M200 74v38" stroke="${K}" stroke-width="3" stroke-linecap="round"/><circle cx="306" cy="76" r="20" fill="${K}" opacity=".85"/><circle cx="92" cy="96" r="12" fill="${W}" opacity=".7"/>`;
+  }else{
+    const t=(x,y,r)=>`<g transform="rotate(${r} ${x+60} ${y+60})"><rect x="${x}" y="${y}" width="120" height="120" rx="18" fill="${W}"/><circle cx="${x+60}" cy="${y+50}" r="22" fill="${c}"/><rect x="${x+24}" y="${y+86}" width="72" height="8" rx="4" fill="${K}" opacity=".25"/></g>`;
+    a=t(68,72,-8)+t(140,52,0)+t(212,78,8);
+  }
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${c}"/><circle cx="364" cy="26" r="48" fill="${W}" opacity=".2"/><circle cx="28" cy="238" r="36" fill="${K}" opacity=".07"/>${a}</svg>`;
+};
+const linkLabel=u=>u.includes('github.com')?'View on GitHub':u.includes('dribbble.com')?'See on Dribbble':'Visit site';
+const card=(p,i)=>{
+  const inner=`${thumb(p)}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} project preview" width="1600" height="1000" loading="lazy">`:''}${p.img2?`<img class="hov" src="${esc(p.img2)}" alt="" width="1600" height="1000" loading="lazy">`:''}${p.u?`<span class="peek">${linkLabel(p.u)} ↗</span>`:''}`;
+  const th=p.u?`<a class="thumb" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${inner}</a>`:`<div class="thumb">${inner}</div>`;
+  return `<article class="wk tilt${p.feat?' feat':''}" style="animation-delay:${i*70}ms;--c:${p.c}">${th}<div class="wk-b"><p class="sub">${esc(p.s)}</p><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.note?`<p class="aside">${esc(p.note)}</p>`:''}${p.u?`<a class="more" href="${esc(p.u)}" target="_blank" rel="noopener">${linkLabel(p.u)} <span class="arr">↗</span></a>`:''}</div></article>`;
+};
+const grid=d.getElementById('grid');
+const show=f=>{
+  grid.innerHTML=P.filter(p=>f==='all'||p.cat.split(' ').includes(f)).map(card).join('');
+  grid.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>im.remove()));
+};
+show('all');
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Website Redesign</a></li>
-                                                <li><a href="">Google Ads</a></li>
-                                                <li><a href="">SEO</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item web wordpress">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/dads-home-project.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="https://dadshomecomfort.com" target="_blank">Dad's Home Comfort | HVAC</a></h4>
+const top=d.querySelector('.top');
+const onScroll=()=>top.classList.toggle('scrolled',scrollY>10);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">WordPress</a></li>
-                                                <li><a href="">SEO</a></li>
-                                                <li><a href="">Digital Marketing</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item industwordpressrial">
-                                    <!-- Start Project Box Single Item -->
-                                    <!-- <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <img src="assets/images/project/project-slider-img-2.jpg" alt="">
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/project-slider-img-2.jpg" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="">Musion – Gardening HTML Template</a></h4>
+const menu=d.querySelector('.menu'),nav=d.getElementById('nav');
+const setMenu=o=>{menu.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o)};
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Chairty</a></li>
-                                                <li><a href="">Fund Rising</a></li>
-                                                <li><a href="">Non Profit</a></li>
-                                            </ul>
-                                        </div>
-                                    </div> -->
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item design">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/lumi.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="https://xd.adobe.com/view/20ea4fa6-fccf-440b-b49d-af269ef14205-75b9/" target="_blank">Lumi Cosmetics App Design</a></h4>
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  d.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else d.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="lumi-logo-small.png" target="_blank">App Design</a><a href="https://xd.adobe.com/view/20ea4fa6-fccf-440b-b49d-af269ef14205-75b9/" target="_blank"></a></li>
-                                                <li><a href="">Adobe XD</a><a href="https://xd.adobe.com/view/20ea4fa6-fccf-440b-b49d-af269ef14205-75b9/" target="_blank"></a></li>
-                                                <li><a href="">E-Commerce</a><a href="https://xd.adobe.com/view/20ea4fa6-fccf-440b-b49d-af269ef14205-75b9/" target="_blank"></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item design">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/facebook-ads-creative.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="">Ad Creatives</a></h4>
+const need=d.getElementById('f-need');
+d.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>{need.value=a.dataset.need}));
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Canva</a></li>
-                                                <li><a href="">Figma</a></li>
-                                                <li><a href="">FaceBook Ads</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item mobile">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/weather-app.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="">Weather App</a></h4>
+const form=d.getElementById('form'),st=d.getElementById('status');
+const live=/(^|\.)yasminesalim\.com$|\.netlify\.app$/.test(location.hostname);
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!live){st.textContent='This is a preview, so nothing was sent. The form starts working once the site is live on Netlify.';return}
+  st.textContent='Sending…';
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    form.reset();st.textContent="Thanks! Your message was sent. I'll get back to you soon.";
+  }catch(err){st.textContent="Sorry, that didn't send. Please email me at ysalim@uwo.ca."}
+});
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Swift UI</a></li>
-                                                <li><a href="">Weather Forecast App</a></li>
-                                                <li><a href="https://github.com/savvYazzy/WeatherApp-SwiftUI" target="_blank">Source Code</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item web">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <!-- <div class="bg-image">
-                                                <img src="assets/images/project/project-slider-img-1.jpg" alt="">
-                                            </div> -->
-                                            <div class="image">
-                                                <img src="assets/images/project/lumi-ecom-site.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="https://github.com/savvYazzy/https---github.com-savvYazzy-LumiCosmetics">Lumi Cosmetics E-Commerce Site</a></h4>
+d.getElementById('yr').textContent=new Date().getFullYear();
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">ASP.NET</a></li>
-                                                <li><a href="">PHP </a></li>
-                                                <li><a href="">MySQL</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item mobile">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <!-- <img src="assets/images/project/project-slider-img-4.png" alt=""> -->
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/MH-app.png" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="">Cope Relief MH App</a></h4>
+// hover and motion extras: only for a mouse, and never when reduced motion is on
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine){
+  const h1=d.querySelector('h1'),name=h1.textContent;
+  h1.setAttribute('aria-label',name);
+  h1.innerHTML=name.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Java | Android Studio</a></li>
-                                                <li><a href="">Mental Health Quotes Generator App</a></li>
-                                                <li><a href="https://github.com/savvYazzy/MentalHealthQuotesApp" target="_blank">Source Code</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <!-- <div class="col-md-6 filter-item mobile">
-                                    Start Project Box Single Item 
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <img src="assets/images/project/project-slider-img-4.png" alt="">
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/" alt="Kotlin Weather">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="">Kotlin Weather App</a></h4>
+  const hero=d.querySelector('.hero');
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Kotlin</a></li>
-                                                <li><a href="">Android Studio</a></li>
-                                                <li><a href="">Source Code</a></li>
-                                            </ul>
-                                        </div>
-                                    </div> -->
-                                    <!-- End Project Box Single Item -->
-                                </div>
-                                <div class="col-md-6 filter-item design">
-                                    <!-- Start Project Box Single Item -->
-                                    <div class="project-box-single-item">
-                                        <div class="img-box">
-                                            <div class="bg-overlay"></div>
-                                            <div class="bg-image">
-                                                <img src="" alt="">
-                                            </div>
-                                            <div class="image">
-                                                <img src="assets/images/project/logos-ys.png" alt="Logo Box">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <h4 class="title"><a href="lumi-logo.png" target="_blank">Logo Design</a></h4>
+  let cur=null;
+  const reset=el=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')};
+  d.addEventListener('pointermove',e=>{
+    const el=e.target.closest('.tilt,.pack');
+    if(cur&&cur!==el)reset(cur);
+    cur=el;if(!el)return;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--gx',(x*100).toFixed(1)+'%');el.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    if(el.classList.contains('tilt')){el.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg')}
+  },{passive:true});
 
-                                            <ul class="catagory-nav-item">
-                                                <li><a href="">Adobe Illustrator / Photoshop</a></li>
-                                                <li><a href="">Figma</a></li>
-                                                <li><a href="">Adobe XD</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- End Project Box Single Item -->
-                          
-                                   
+  d.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}px ${(((e.clientY-r.top)/r.height-.5)*10).toFixed(1)}px`});
+    b.addEventListener('pointerleave',()=>{b.style.translate=''});
+  });
 
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        <!-- .....:::::: End Project Section :::::.... -->
-    
-
-        <!-- ...::: Start Resume Info Display Section :::... -->
-        <div class="resume-info-display-section  section-gap-tb-165 section-bg" id="edu">
-            <div class="resume-info-display-box">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <ul class="resume-tab nav">
-                                <li class="nav-item">
-                                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#education-tab">Education</button>
-                                </li>
-                                <li class="nav-item">
-                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab">Experience</button>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="resume-info-display-wrapper">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="tab-content" id="myTabContent">
-                                    <div class="tab-pane fade show active" id="education-tab" role="tabpanel">
-                                        <ul class="resume-list">
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <!-- End Resume Tab List Single Item -->
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2021 - 2023</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Enterprise Web & Mobile App Development Honours Diploma</h3>
-                                                        <span class="institute-name">triOs College | Business | Technology | Healthcare - London Campus</span>
-                                                        <p>
-                                                            I proudly graduated from triOs College in July 2023, with a strong foundation in software development. My journey began in 2019 when I self-taught the fundamentals through Cole Steele's Web Developer Bootcamp on Udemy, sparking my passion.
-                                                            
-                                                            TriOs College's program was a remarkable experience. Throughout my studies, I gained expertise in HTML5, CSS3, JavaScript, SQL, C#, Java, Python, React.js, Swift UI, Kotlin, and more.
-                                                            
-                                                            Now, armed with this knowledge and experience, I'm poised to make a significant impact in the software development industry. My journey has not only honed my technical skills but also instilled resilience and a commitment to excellence, ready to drive innovation in the field. </p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2016 - 2020</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Double BA Criminology & Sociology</h3>
-                                                        <span class="institute-name">University of Western Ontario</span>
-                                                        <p> I completed my degree at Western University amidst the challenges posed by the COVID-19 pandemic. Following my graduation, I took a year to explore various career paths and discover my true strengths. During this period, I stumbled upon the world of programming, which I quickly recognized as the missing piece in my educational journey. Fueled by my newfound passion, I committed myself wholeheartedly to this field.
-
-                                                            My time at Western University not only awarded me a degree but also honed my critical thinking and communication skills. These abilities have significantly contributed to my development as a proficient and versatile developer, allowing me to excel in various professional settings.</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <!-- <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2012 - 2016</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Ontario Secondary School Diploma</h3>
-                                                        <span class="institute-name">Westminster Secondary School</span>
-                                                        <p>Completed my high school years at Westminster S.S. I was part of many teams and clubs which enhanced my leadership skills.</p>
-                                                    </div>
-                                                </div>
-                                            </li> -->
-                                            <!-- End Resume Tab List Single Item -->
-                                        </ul>
-                                    </div>
-                                    <div class="tab-pane fade" id="experience-tab" role="tabpanel">
-                                        <ul class="resume-list">
-                                             <!-- Start Resume Tab List Single Item -->
-                                             <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2024 - Present</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Web Developer + Google Ads specialist | 6 Week Contract + Ongoing                                                                                                    </h3>
-                                                        <span class="institute-name">IntegriMark Inc.</span>
-                                                        <p> Led the Canada Digital Adoption Program (CDAP) implementation, redesigning the website and marketing strategy. Launched a successful Google Ads campaign that boosted traffic and conversions. Optimized website speed, scalability, and SEO for better performance and responsiveness.</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-                                             <!-- Start Resume Tab List Single Item -->
-                                             <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2024</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Brand Strategist + Web Developer                                                                                                    </h3>
-                                                        <span class="institute-name">Zainer Details</span>
-                                                        <p>  Created a distinctive logo and developed a cohesive brand identity. Designed and launched the company website to establish an online presence. Developed a comprehensive startup package to support brand positioning and marketing efforts.</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2022 - 2024</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title"> Web Developer</h3>
-                                                        <span class="institute-name">Smart Web Pros.</span>
-                                                        <p>Responsible for create designs and transforming them into front-end code. I maintained/created websites through WordPress, Shopify, and HTML5. I  utilize software design tools, such as Figma & Adobe XD to enhance elements of a website.</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                                                                    
-                                                                                       
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2020 - 2023</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">On-Call Content Specialist & Web Developer</h3>
-                                                        <span class="institute-name">Epsy Digital Marketing Agency</span>
-                                                        <p>I take pride in my role of elevating the brand's social media presence, ensuring it maintains a professional yet visually captivating image. Over time, I've cultivated expertise in content creation and management while continuously improving my design skills. My responsibilities encompass curating engaging content that keeps the brand aligned with the latest social trends. Additionally, I play a key role in website management and maintenance to ensure a seamless online presence for the company..</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <!-- <div class="left">
-                                                        <span class="year">2020 - Present</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Freelance Web Developer</h3>
-                                                        <span class="institute-name">Self-Employed</span>
-                                                        <p>I have been taking on individual projects from several small businesses. I conduct 1 on 1 meetings with business owners to discuss their goals. I continue to proudly succeed in accomplishing their vision for their brand.</p>
-                                                    </div> -->
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-                                            <!-- Start Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2020 - Present</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Web Developer</h3>
-                                                        <span class="institute-name">Freelance</span>
-                                                        <p>Elevate clients' online presence with custom websites, SEO, logos, ad creatives, and designs.Collaborate directly with business owners to define goals and development plans. Adapt and utilize various software tools to meet specific client needs.Develop clear and detailed flow charts to outline project plans. </p>
-                                                    </div>
-                                                </div>
-                                            </li>
-            
-                                            <!-- End Resume Tab List Single Item -->
-                                            <li class="resume-tab-list-single-item">
-                                                <div class="content">
-                                                    <div class="left">
-                                                        <span class="year">2019</span>
-                                                    </div>
-                                                    <div class="right">
-                                                        <h3 class="title">Front-End Web Developer</h3>
-                                                        <span class="institute-name"> HCH Inc.</span>
-                                                        <p>Contracted by a startup to build and optimize a responsive website using a CMS. Transformed the client's vision into a sleek, user-friendly digital platform, exceeding contract expectations</p>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <!-- End Resume Tab List Single Item -->
-
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>  
-        <!-- ...::: End Testimonial Display Section :::... -->
-
-        <!-- ...::: Start Footer Section :::... -->
-        <!-- ...::: Start Breadcrumb Section :::... -->
-        <div class="breadcrumb-section section-bg overflow-hidden pos-relative">
-            <div class="breadcrumb-shape-top-left"></div>
-            <div class="breadcrumb-shape-bottom-right"></div>
-            <div class="breadcrumb-box" id="contact-us-heading">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="breadcrumb-content">
-                                <h2 class="title">Contact Me</h2>
-                                <ul class="breadcrumb-link">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li class="active" aria-current="page">Contact</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- ...::: End Breadcrumb Section :::... -->
-
-        <!-- ...::: Start Contact Section :::... -->
-        <div class="contact-section section-gap-tb-165">
-            <div class="contact-box pos-relative">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <!-- Start Map Area-->
-                            <div class="map">
-                                <div class="gmap-box">
-                                    <iframe id="gmap_canvas" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6828224227!2d54.89782127013775!3d25.076280447764585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084295162!2sDubai!5e0!3m2!1sen!2sae!4v1746196387257!5m2!1sen!2sae"></iframe>
-                                </div>
-                            </div>
-                            <!-- End Map Area -->
-                        </div>
-                    </div>
-                    <div class="row flex-lg-row flex-column-reverse">
-                        <div class="col-lg-4">
-                            <div class="contact-sidebar-wapper">
-                                <div class="contact-sidebar">
-                                    <!-- Start Project Sidebar Item -->
-                                    <ul class="contact-sidebar-list-item">
-                                        <!-- Start contact Single Box -->
-                                        <li class="contact-sidebar-single-box">
-                                            <h6 class="title-text">WhatsApp:</h6>
-                                            <a href="tel:+15199339957" class="link">(519)-933-9957</a>
-                                        </li>
-                                        <!-- End contact Single Box -->
-                                        <!-- Start contact Single Box -->
-                                        <li class="contact-sidebar-single-box">
-                                            <h6 class="title-text">Call:</h6>
-                                            <a href="tel:+9710565240852" class="link">+971 056 524 0852</a>
-                                        </li>
-                                        <!-- End contact Single Box -->
-                                        <!-- Start contact Single Box -->
-                                        <li class="contact-sidebar-single-box">
-                                            <h6 class="title-text">Email:</h6>
-                                            <a href="mailto:ysalim@uwo.ca" class="link">ysalim@uwo.ca</a>
-                                        </li>
-                                        <!-- End contact Single Box -->
-                                        <!-- Start contact Single Box -->
-                                        <li class="contact-sidebar-single-box">
-                                            <h6 class="title-text">Website:</h6>
-                                            <a href="https://www.example.com" class="link">www.yasminesalim.com</a>
-                                        </li>
-                                        <!-- End contact Single Box -->
-                                        <!-- Start contact Single Box -->
-                                        <li class="contact-sidebar-single-box">
-                                            <h6 class="title-text">Address:</h6>
-                                            <span class="text"> Dubai, UAE</span>
-                                        </li>
-                                        <!-- End contact Single Box -->
-                                    </ul>
-                                    <!-- End Project Sidebar Item -->
-                                </div>
-                                <!-- Start Sidebar Widget Single Item - Social Widgets -->
-                                <div class="sidebar-widget-single-area ">
-                                    <h3 class="title">Work With Me</h3>
-                                    <ul class="social-link">
-                                        <li><a href="tel:+15199339957" target="_blank"><i class="icofont-phone"></i></a></li>
-                                        <li><a href="mailto:ysalim@uwo.ca" target="_blank"><i class="icofont-envelope-open"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/in/yasminesalim/" target="_blank"><i class="icofont-linkedin"></i></a></li>
-                                    </ul>
-                                </div>
-                                <!-- End Sidebar Widget Single Item - Social Widgets -->
-                            </div>
-                        </div>
-                        <div class="col-lg-7 offset-lg-1">
-                            <div class="contact-form-wrapper section-mt-165">
-                                <!-- Start Section Content -->
-                                <div class="content">
-                                    <span class="section-tag">Get In Touch</span>
-                                    <h2 class="title">Interested in working together or have a question?</h2>
-                                    <p>I’ll get back to you as soon as possible!</p>
-                                </div>
-                                <!-- End Section Content -->
-
-                                <!-- Start Contact Form Box -->
-                                <div class="contact-form-box">
-                                    <!-- <form id="contact-form" class="default-form contact-form" action="mail.php" method="post" data-netlify="true"> -->
-                                    <!-- <form id="contact-form" class="default-form contact-form" method="post" data-netlify="true"> -->
-                                    <form method="post" data-netlify="true">
-                                        <div class="row mb-n6">
-                                            <div class="col-xl-6 mb-6">
-                                                <div class="default-form-group">
-                                                    <input name="name" type="text" placeholder="Name" required>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-6 mb-6">
-                                                <div class="default-form-group">
-                                                    <input name="email" type="email" placeholder="Email" required>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-6 mb-6">
-                                                <div class="default-form-group">
-                                                    <input name="phone" type="tel" placeholder="Phone" required>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-6 mb-6">
-                                                <div class="default-form-group">
-                                                    <input name="subject" type="text" placeholder="Subject" required>
-                                                </div>
-                                            </div>
-                                            <div class="col-xl-12 mb-6">
-                                                <div class="default-form-group">
-                                                    <textarea name="message" placeholder="Comment" required></textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 mb-6">
-                                                <div class="default-form-group tex-center">
-                                                    <button type="submit" class="btn btn-lg btn-outline-one">Submit Message</button>
-                                                </div>
-                                            </div>
-                                            <!-- <p class="form-messege"></p> -->
-                                        </div>
-                                    </form>
-                                </div>
-                                <!-- End Contact Form Box -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <footer class="footer-section section-bg  overflow-hidden pos-relative">
-            <div class="footer-inner-shape-top-left"></div>
-            <div class="footer-inner-shape-top-right"></div>
-            <div class="footer-section-top section-gap-t-165">
-           
-                <!-- <div class="footer-center section-gap-tb-165">
-                    <div class="container">
-                        <div class="row justify-content-between align-items-center mb-n5">
-                            <div class="col-auto mb-5">
-                                Start Single Footer Info
-                                <div class="footer-single-info">
-                                    <a href="tel:+0123456789" class="info-box">
-                                        <span class="icon"><i class="icofont-phone"></i></span>
-                                        <span class="text">(519)-933-9957</span>
-                                    </a>
-                                </div>
-                                Start Single Footer Info
-                            </div>
-                            <div class="col-auto mb-5">
-                                Start Single Footer Info 
-                                <div class="footer-single-info">
-                                    <a href="mailto:ysalim@uwo.ca" class="info-box">
-                                        <span class="icon"><i class="icofont-envelope-open"></i></span>
-                                        <span class="text">ysalim@uwo.ca</span>
-                                    </a>
-                                </div>
-                                Start Single Footer Info 
-                            </div>
-                            <div class="col-auto mb-5">
-                                Start Single Footer Info 
-                                <div class="footer-single-info">
-                                    <ul class="social-link">
-                                        <li><a href="https://dribbble.com" target="_blank"><i class="icofont-dribble"></i></a></li>
-                                        <li><a href="https://github.com/savvYazzy" target="_blank"><i class="icofont-github"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/in/yasminesalim/" target="_blank"><i class="icofont-linkedin"></i></a></li>
-                                    </ul>
-                                </div>
-                                Start Single Footer Info 
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-            <div class="footer-bottom">
-                <div class="container">
-                    <div class="row justify-content-center justify-content-md-between align-items-center flex-column-reverse flex-md-row">
-                        <div class="col-auto">
-                            <div class="footer-copyright">
-                                <p class="copyright-text">&copy; 2025 <a href="index.html">Yasmine Salim</a> Made with <i class="icofont-heart"></i><a href="https://preview.themeforest.net/item/lendex-personal-portfolio-bootstrap-5-template/full_screen_preview/31542002?_ga=2.35747048.957073941.1746196618-1145008755.1740219852&_gac=1.221173098.1746196618.Cj0KCQjw2tHABhCiARIsANZzDWpmUBsC3u0oCfVuthWTChrNL1jkjl3xS1DZg5v768PYufGRs_XFx-oaAmSIEALw_wcB" target="_blank"></a></p>
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <a href="index.html" class="footer-logo">
-                                <div class="logo">
-                                    <img src="assets/images/logo/footer-logo.png" alt="">
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </footer>
-        <!-- ...::: End Footer Section :::... -->
-
-        <!-- material-scrolltop button -->
-        <button class="material-scrolltop" type="button"></button>
-    </main>
-
-    <!-- Global Vendor, plugins JS -->
-
-    <!-- JS Files
-    ============================================ -->
-    <!-- Global Vendor, plugins JS -->
-
-    <!-- Vendor JS -->
-    <script src="assets/js/vendor/modernizr-3.11.2.min.js"></script>
-    <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
-    <script src="assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
-    <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
-    
-    <!--Plugins JS-->
-    <script src="assets/js/plugins/swiper-bundle.min.js"></script>
-    <script src="assets/js/plugins/jquery.appear.min.js"></script>
-    <script src="assets/js/plugins/venobox.min.js"></script>
-    <script src="assets/js/plugins/jquery.waypoints.js"></script>
-    <script src="assets/js/plugins/images-loaded.min.js"></script>
-    <script src="assets/js/plugins/isotope.pkgd.min.js"></script>
-    <script src="assets/js/plugins/counter.js"></script>
-    <script src="assets/js/plugins/ajax-mail.js"></script>
-    <script src="assets/js/plugins/jquery.validate.min.js"></script>
-    <script src="assets/js/plugins/material-scrolltop.js"></script>
-
-    <!-- Minify Version -->
-    <!-- <script src="assets/js/vendor.min.js"></script>
-    <script src="assets/js/plugins.min.js"></script> -->
-
-    <!--Main JS (Common Activation Codes)-->
-    <script src="assets/js/main.js"></script>
-
+  const cu=d.createElement('div');cu.className='cursor';cu.setAttribute('aria-hidden','true');d.body.append(cu);
+  let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const loop=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cu.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.2?requestAnimationFrame(loop):0};
+  addEventListener('pointermove',e=>{
+    if(!cu.classList.contains('on')){cx=tx=e.clientX;cy=ty=e.clientY}
+    tx=e.clientX;ty=e.clientY;cu.classList.add('on');
+    cu.classList.toggle('dk',!!e.target.closest('.pink'));
+    cu.classList.toggle('big',!!e.target.closest('a,button,.chips li,.stk,.pack,.flow li'));
+    if(!raf)raf=requestAnimationFrame(loop);
+  },{passive:true});
+  d.documentElement.addEventListener('pointerleave',()=>cu.classList.remove('on'));
+}
+}
+</script>
 </body>
-
 </html>
