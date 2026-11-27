@@ -7,3 +7,6 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/share/*
+  Access-Control-Allow-Origin: *
