@@ -304,7 +304,9 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 #contact .chip{justify-self:start;display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);color:var(--ink);padding:9px 16px;border-radius:999px;background-image:none;transition:transform .35s var(--spring),background .3s}
 #contact .chip:hover{transform:translateY(-2px);background:rgba(245,185,201,.16)}
 #contact .chip svg{width:18px;height:18px;fill:none;stroke:#f5b9c9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#contact .form{background:#2a2c39}
+#contact .form{background:rgba(255,255,255,.035);border:1px solid rgba(245,185,201,.14)}
+#contact input,#contact select,#contact textarea{background-color:rgba(20,20,30,.28);border-color:rgba(245,185,201,.14)}
+#contact input:focus,#contact select:focus,#contact textarea:focus{border-color:#f5b9c9;box-shadow:0 0 0 4px rgba(245,185,201,.12)}
 @media(max-width:620px){#contact .cpanel{border-radius:32px}#contact .spark{left:auto;right:28px}}
 @media(prefers-reduced-motion:reduce){#contact .spark{animation:none}}
 /* scroll reveal */
