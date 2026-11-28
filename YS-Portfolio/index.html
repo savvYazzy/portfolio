@@ -293,31 +293,18 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 .cur button{font:500 14px var(--sans);color:var(--text);background:none;border:0;border-radius:999px;padding:8px 18px;min-height:38px;cursor:pointer;transition:background .25s,color .25s}
 .cur button[aria-pressed="true"]{background:var(--blush);color:var(--dark)}
 .cur button:hover:not([aria-pressed="true"]){color:var(--ink)}
-#contact .cpanel{position:relative;overflow:hidden;background:#f6f1ec;border-radius:44px;padding:clamp(28px,5vw,64px);color:#4d4643;box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+#contact .cpanel{position:relative;overflow:hidden;background:#33313f;border:1px solid rgba(245,185,201,.18);border-radius:44px;padding:clamp(28px,5vw,64px);box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
 #contact .cb1,#contact .cb2{position:absolute;border-radius:50%;pointer-events:none}
-#contact .cb1{width:360px;height:360px;background:#ede5de;right:-120px;top:-150px}
-#contact .cb2{width:240px;height:240px;background:#fbf8f5;left:-90px;bottom:-110px}
-#contact .spark{position:absolute;width:26px;fill:#d9a3b5;left:min(44%,420px);top:clamp(30px,5vw,70px);animation:twinkle 3.2s ease-in-out infinite}
-@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(25deg);opacity:.6}}
+#contact .cb1{width:360px;height:360px;background:rgba(245,185,201,.08);right:-120px;top:-150px}
+#contact .cb2{width:240px;height:240px;background:rgba(189,184,242,.07);left:-90px;bottom:-110px}
+#contact .spark{position:absolute;width:24px;fill:#f5b9c9;opacity:.8;left:min(44%,420px);top:clamp(30px,5vw,70px);animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.8}50%{transform:scale(.7) rotate(25deg);opacity:.45}}
 #contact .contact{position:relative;z-index:1}
-#contact .eyebrow{display:inline-block;background:#fff;color:#9a6278;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:16px}
-#contact h2,#contact h3{color:#252734}
-#contact h2 em{color:#9a6278}
-#contact p{color:#4d4643}
-#contact .ways span{color:#8c8079}
-#contact .ways b{color:#252734}
-#contact .chip{justify-self:start;display:inline-flex;align-items:center;gap:9px;background:#fff;color:#252734;padding:9px 16px;border-radius:999px;background-image:none;transition:transform .35s var(--spring),box-shadow .3s}
-#contact .chip:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(60,40,30,.35)}
-#contact .chip svg{width:18px;height:18px;fill:none;stroke:#9a6278;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#contact .social a{background:rgba(255,255,255,.65);color:#252734}
-#contact .social a:hover{background:#252734;color:#fff}
-#contact .form{background:#fff;box-shadow:0 24px 40px -28px rgba(70,50,40,.35)}
-#contact .form label{color:#5f5650}
-#contact input,#contact select,#contact textarea{background-color:#faf7f4;border-color:#ebe3dc;color:#252734}
-#contact input:focus,#contact select:focus,#contact textarea:focus{border-color:#9a6278;box-shadow:0 0 0 4px rgba(154,98,120,.1)}
-#contact select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239a6278' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
-#contact .form .btn{background:#252734;color:#fff}
-#contact .status{color:#9a6278}
+#contact .eyebrow{display:inline-block;background:rgba(245,185,201,.12);color:#f5b9c9;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+#contact .chip{justify-self:start;display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);color:var(--ink);padding:9px 16px;border-radius:999px;background-image:none;transition:transform .35s var(--spring),background .3s}
+#contact .chip:hover{transform:translateY(-2px);background:rgba(245,185,201,.16)}
+#contact .chip svg{width:18px;height:18px;fill:none;stroke:#f5b9c9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#contact .form{background:#2a2c39}
 @media(max-width:620px){#contact .cpanel{border-radius:32px}#contact .spark{left:auto;right:28px}}
 @media(prefers-reduced-motion:reduce){#contact .spark{animation:none}}
 /* scroll reveal */
