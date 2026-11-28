@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Project Brief | Yasmine Salim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4f1,#1c1619);
+--card:light-dark(#ffffff,#271f23);
+--ink:light-dark(#2e2329,#f3e9ec);
+--soft:light-dark(#7b6870,#b9a6ad);
+--line:light-dark(#ecdcd6,#3b2f35);
+--blush:light-dark(#f4dcd5,#3a2a31);
+--rose:light-dark(#b8506f,#e28aa5);
+--rose-ink:light-dark(#ffffff,#1c1619);
+--bad:light-dark(#b3261e,#f2a49e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{display:block;color:var(--rose);line-height:0;transition:transform .3s}
+.logo:hover{transform:scale(1.05)}
+.logo:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:8px}
+.ys{display:block;height:52px;width:auto}
+.bname{font-size:15px;font-weight:400;color:var(--ink);padding-left:14px;border-left:1px solid var(--line);line-height:1.25}
+.btitle{display:block;font-size:13px;font-weight:300;color:var(--soft)}
+header{margin-bottom:28px}
+h1{font-weight:300;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--soft);margin:6px 0 0}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 10px}
+.steps li{flex:1 1 0}
+.steps button{all:unset;cursor:pointer;display:block;width:100%;text-align:center;font-size:13px;color:var(--soft);padding:8px 0 10px;border-bottom:3px solid var(--line);transition:color .3s,border-color .3s}
+.steps button:not(:disabled):hover{color:var(--rose);border-color:var(--rose)}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--rose);font-weight:400}
+.steps button.done{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
+.steps button:disabled{cursor:default;opacity:.7}
+.steps button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+@media(max-width:640px){.steps .lbl{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 40px -28px color-mix(in srgb,var(--rose) 50%,transparent)}
+.panel{display:none}.panel.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}*{transition:none!important}}
+h2{font-weight:400;font-size:26px;line-height:1.15;margin:0 0 4px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 22px}
+fieldset{border:0;padding:0;margin:0}
+fieldset[disabled]{display:none}
+.reveal fieldset:not([disabled]){animation:rise .45s ease both}
+.reveal{margin-top:8px}
+.reveal .svc,.reveal .svc.first{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.full-tile{grid-column:1/-1}
+.full-tile span{background:var(--blush)}
+.svc{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.svc.first{border-top:0;padding-top:0;margin-top:0}
+.svc legend{font-weight:400;font-size:19px;padding:0;margin-bottom:12px;color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f{margin-bottom:18px}
+label,.q{display:block;font-weight:400;font-size:15px;margin-bottom:6px}
+.req{color:var(--rose)}
+.small{font-size:13px;color:var(--soft);margin:5px 0 0}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;font:300 16px/1.4 "Jost",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 18%,transparent)}
+input[type=file]{font:300 15px "Jost",sans-serif;color:var(--soft);width:100%}
+input[type=file]::file-selector-button{font:400 14px "Jost",sans-serif;border:1px solid var(--line);background:var(--blush);color:var(--ink);border-radius:999px;padding:9px 16px;margin-right:10px;cursor:pointer}
+.bad{border-color:var(--bad)!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.bad span{border-color:var(--bad)}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg);transition:background .25s,border-color .25s,transform .2s}
+.chip:hover span{transform:translateY(-2px);border-color:var(--rose)}
+.chip input:checked+span{background:var(--rose);border-color:var(--rose);color:var(--rose-ink)}
+.chip input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{position:relative;display:block;margin:0}
+.tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tile span{display:block;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--bg);transition:border-color .25s,background .25s,transform .2s}
+.tile b{display:block;font-weight:400}
+.tile small{color:var(--soft);font-size:14px;font-weight:300}
+.tile:hover span{transform:translateY(-2px);border-color:var(--rose)}
+.tile input:checked+span{border-color:var(--rose);background:var(--blush)}
+.tile input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
+.note{background:var(--blush);border-radius:16px;padding:12px 16px;font-size:15px;margin:4px 0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:300}
+.check input{width:20px;height:20px;accent-color:var(--rose);margin-top:3px;flex:none}
+.empty{display:none}
+.review h3{font-weight:400;font-size:18px;color:var(--rose);margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.review section{border-top:1px solid var(--line);padding:16px 0}
+.review section:first-child{border-top:0;padding-top:0}
+.review dl{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 16px;font-size:15px}
+.review dt{color:var(--soft)}
+.review dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+@media(max-width:600px){.review dl{grid-template-columns:minmax(0,1fr)}.review dd{margin-bottom:8px}}
+.edit{font:400 14px "Jost",sans-serif;background:none;border:0;color:var(--rose);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font:400 16px "Jost",sans-serif;border-radius:999px;min-height:48px;padding:0 26px;cursor:pointer;border:1px solid var(--rose);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px var(--rose)}
+.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.primary{background:var(--rose);color:var(--rose-ink)}
+.ghost{background:var(--blush);color:var(--rose)}
+.ghost[hidden]{display:inline-block;visibility:hidden}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+.saved{font-size:13px;color:var(--soft)}
+.thanks{text-align:center;padding:20px 0}
+.thanks .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--rose)}
+.thanks ol{text-align:left;max-width:440px;margin:18px auto 0;padding-left:20px;color:var(--soft)}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
+</style>
+<noscript><style>.panel{display:block}.thanks,.review-panel,.steps,.nav{display:none}fieldset[disabled]{display:block}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="/" class="logo" aria-label="Yasmine Salim home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1.75 0.54 75.68 63.66" class="ys" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21.41 62.00C20.00 61.71 18.65 60.71 18.06 59.54C16.96 57.32 17.24 54.79 18.80 52.97C20.42 51.08 23.27 49.90 28.28 49.04C30.18 48.71 30.50 48.62 31.05 48.25C31.62 47.85 31.76 47.57 32.71 44.83C33.20 43.44 33.65 42.16 33.71 42.00C33.88 41.58 33.86 41.22 33.67 41.04C33.43 40.83 33.20 40.95 32.01 41.95C29.31 44.20 25.71 45.01 22.88 44.01C20.07 43.01 18.51 39.41 19.13 35.31C19.30 34.20 20.24 29.96 20.66 28.42C20.84 27.75 21.12 26.74 21.27 26.17C21.82 24.16 22.18 22.95 22.43 22.21C22.57 21.80 22.83 20.95 23.00 20.33C23.18 19.71 23.44 18.94 23.57 18.60C23.71 18.27 23.91 17.70 24.01 17.35C24.10 17.00 24.33 16.35 24.50 15.91C24.68 15.47 24.88 14.87 24.96 14.58C25.03 14.29 25.22 13.75 25.38 13.37C25.73 12.53 25.74 12.23 25.45 11.95C25.25 11.75 25.20 11.74 24.60 11.77C23.69 11.82 21.12 12.21 19.46 12.54C18.68 12.69 17.52 12.92 16.88 13.03C15.30 13.32 12.55 14.12 11.14 14.69C8.66 15.70 6.69 17.38 6.06 19.03C5.39 20.81 5.61 23.30 6.55 24.48C7.51 25.69 7.97 26.00 9.30 26.34C10.65 26.68 11.08 27.01 11.08 27.68C11.08 28.64 10.11 29.04 8.66 28.68C7.45 28.37 6.37 27.78 5.56 26.98C3.98 25.42 3.25 23.60 3.25 21.19C3.25 17.43 5.46 14.54 9.75 12.71C11.24 12.07 13.64 11.30 15.06 11.00C15.69 10.87 16.71 10.65 17.33 10.51C17.95 10.37 19.00 10.18 19.67 10.09C21.53 9.82 25.48 9.17 26.05 9.03C26.82 8.84 27.20 8.40 27.95 6.82C28.89 4.85 30.61 2.99 32.14 2.27C32.58 2.06 32.71 2.04 33.62 2.04C34.85 2.04 35.19 2.18 35.97 2.98C36.66 3.69 36.86 4.12 36.86 4.92C36.86 5.68 36.69 6.11 36.04 6.97C35.16 8.14 33.14 9.42 31.12 10.08C30.04 10.44 29.41 10.76 28.94 11.19C28.49 11.61 28.37 11.83 27.83 13.30C26.67 16.44 24.92 21.82 24.11 24.75C23.96 25.32 23.70 26.20 23.54 26.71C23.39 27.21 23.15 28.09 23.01 28.67C22.87 29.24 22.65 30.12 22.50 30.62C22.18 31.75 21.53 35.22 21.43 36.29C21.30 37.67 21.55 39.28 22.03 40.23C22.27 40.69 23.07 41.49 23.55 41.73C24.30 42.11 25.85 42.17 27.14 41.87C27.86 41.71 29.40 40.92 30.26 40.28C32.49 38.63 35.44 34.58 37.19 30.79C37.89 29.26 38.73 27.30 38.95 26.66C39.06 26.36 39.28 25.80 39.46 25.41C39.63 25.03 39.91 24.33 40.08 23.87C40.25 23.41 40.47 22.89 40.56 22.71C40.66 22.52 40.85 22.04 40.99 21.62C41.14 21.21 41.37 20.63 41.50 20.33C41.78 19.72 42.43 17.96 44.04 13.50C44.33 12.70 44.78 11.46 45.04 10.75C45.30 10.04 45.73 8.86 45.99 8.12C46.75 6.03 47.24 4.81 47.40 4.58C47.89 3.92 48.67 3.82 49.22 4.34C49.38 4.50 49.68 4.98 49.88 5.41C50.69 7.09 52.25 9.10 53.61 10.20C56.42 12.49 59.53 13.50 63.78 13.50C65.79 13.50 65.90 13.38 66.01 11.35C66.14 8.55 67.10 6.45 68.95 4.90C69.86 4.13 70.93 3.75 72.14 3.75C74.45 3.76 75.93 5.84 75.50 8.49C75.21 10.25 74.45 11.67 73.13 12.89C72.29 13.66 71.86 13.95 70.52 14.63C69.94 14.93 69.37 15.27 69.27 15.38C69.00 15.68 69.02 16.38 69.30 17.04C69.42 17.32 69.65 17.88 69.80 18.29C69.96 18.70 70.27 19.44 70.50 19.92C70.73 20.40 70.99 20.99 71.08 21.23C71.17 21.47 71.38 21.93 71.54 22.25C71.70 22.57 71.95 23.11 72.08 23.46C72.22 23.81 72.44 24.30 72.57 24.57C72.70 24.83 72.88 25.25 72.96 25.50C73.04 25.75 73.27 26.37 73.47 26.88C73.90 27.99 74.55 30.46 74.71 31.62C75.30 35.97 74.36 40.01 72.04 43.12C70.23 45.54 67.74 47.29 64.73 48.24C63.18 48.74 62.12 48.92 60.37 48.98C58.18 49.05 56.84 48.87 55.03 48.25C51.85 47.16 49.03 44.63 47.87 41.84C47.28 40.40 46.56 40.28 45.87 41.48C45.24 42.57 42.98 45.01 41.57 46.10C39.45 47.76 37.09 49.04 34.55 49.92C33.94 50.14 33.33 50.60 33.12 51.02C32.98 51.28 32.47 52.49 32.08 53.46C31.76 54.28 30.82 56.05 30.18 57.04C27.61 61.04 24.69 62.70 21.41 62.00ZM23.86 59.71C25.05 59.40 26.31 58.55 27.30 57.39C27.85 56.74 28.84 55.18 29.11 54.54C29.22 54.26 29.47 53.76 29.66 53.41C30.22 52.37 30.28 51.57 29.83 51.33C29.61 51.21 28.90 51.23 28.53 51.37C28.35 51.43 27.41 51.64 26.45 51.83C24.07 52.31 22.57 52.89 21.45 53.78C20.38 54.63 19.91 55.45 19.85 56.55C19.80 57.50 19.96 58.02 20.51 58.62C21.52 59.73 22.53 60.05 23.86 59.71ZM36.38 46.65C36.60 46.50 37.09 46.22 37.46 46.02C38.80 45.30 40.57 43.93 41.75 42.70C44.22 40.11 46.54 36.34 47.04 34.10C47.57 31.72 49.19 28.93 50.94 27.40C53.98 24.72 57.65 23.85 61.04 24.99C63.09 25.68 65.13 27.88 65.79 30.08C65.99 30.77 66.19 32.46 66.12 32.95C65.98 34.06 65.13 34.61 64.35 34.10C64.00 33.87 63.83 33.39 63.75 32.39C63.55 30.00 62.46 28.32 60.43 27.30C59.48 26.82 57.68 26.71 56.33 27.05C54.81 27.43 52.93 28.64 51.80 29.97C50.58 31.39 50.12 32.28 49.95 33.52C49.86 34.20 49.73 34.66 49.52 35.17C48.62 37.31 49.48 40.85 51.45 43.07C52.92 44.73 54.82 45.80 57.17 46.28C59.48 46.75 60.44 46.76 62.59 46.33C64.21 46.00 64.61 45.87 65.82 45.23C67.16 44.53 67.95 43.96 68.89 43.01C71.30 40.61 72.53 37.58 72.52 34.08C72.52 32.43 72.03 29.75 71.50 28.42C71.40 28.16 71.19 27.60 71.04 27.17C70.89 26.73 70.60 25.99 70.39 25.52C70.17 25.05 70.00 24.64 70.00 24.60C70.00 24.57 69.82 24.15 69.59 23.67C68.74 21.87 67.17 18.03 66.95 17.24C66.79 16.65 66.54 16.27 66.17 16.05C65.90 15.89 65.72 15.87 64.12 15.86C61.59 15.84 60.36 15.70 58.23 15.17C54.91 14.33 51.76 12.28 49.84 9.71C49.35 9.05 49.07 8.83 48.69 8.83C48.34 8.83 48.13 9.11 47.90 9.87C47.80 10.19 47.63 10.66 47.52 10.92C47.41 11.17 47.14 11.88 46.92 12.50C46.70 13.12 46.29 14.25 46.01 15.02C44.72 18.55 43.56 21.75 43.00 23.33C42.78 23.95 42.52 24.66 42.42 24.92C42.32 25.17 42.07 25.84 41.87 26.42C41.68 26.99 41.28 28.10 41.00 28.88C40.72 29.65 40.27 30.91 40.00 31.67C39.01 34.47 38.50 35.91 37.96 37.42C37.65 38.26 37.22 39.46 37.00 40.08C36.78 40.70 36.53 41.38 36.44 41.58C36.35 41.79 36.15 42.33 36.00 42.79C35.85 43.25 35.53 44.12 35.28 44.72C34.81 45.91 34.70 46.30 34.78 46.61C34.90 47.07 35.68 47.09 36.38 46.65ZM69.88 12.29C71.99 11.16 73.20 9.60 73.19 8.00C73.18 6.85 72.61 6.17 71.67 6.17C70.06 6.17 68.41 8.75 68.38 11.31C68.38 12.01 68.39 12.09 68.58 12.28C68.85 12.58 69.33 12.58 69.88 12.29ZM32.00 7.27C33.10 6.69 34.03 5.82 34.13 5.30C34.26 4.61 33.74 4.13 33.07 4.33C32.56 4.48 31.09 5.95 30.79 6.61C30.54 7.15 30.56 7.46 30.86 7.58C31.11 7.68 31.37 7.61 32.00 7.27Z"/></svg></a><span class="bname">Yasmine Salim<span class="btitle">Brand &amp; Web Designer</span></span></div>
+<header>
+<h1>Your project brief</h1>
+<p class="lede">Everything I need to get started, all in one place. Answer what applies to you and skip anything that doesn't, or that you're not sure about yet. We can fill in the gaps together. Only questions marked <span class="req">*</span> are required. It takes about 10–15 minutes, and your answers save on this device as you go, so you can come back and finish later.</p>
+</header>
+
+<ol class="steps" id="steps"></ol>
+
+<div class="card">
+<form id="brief" name="project-brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="form-name" value="project-brief">
+<input type="hidden" name="subject" value="New project brief">
+<p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+<section class="panel" data-title="About you">
+<h2>About you and your business</h2>
+<p class="hint">The basics, so I know who I'm working with.</p>
+<div class="grid">
+<div class="f"><label for="name">Your name <span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+<div class="f"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="f"><label for="phone">Phone or WhatsApp</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Include country code"></div>
+<div class="f"><span class="q">Best way to reach you</span>
+<div class="chips"><label class="chip"><input type="radio" name="contact_method" value="Email"><span>Email</span></label><label class="chip"><input type="radio" name="contact_method" value="Phone call"><span>Call</span></label><label class="chip"><input type="radio" name="contact_method" value="WhatsApp"><span>WhatsApp</span></label></div></div>
+<div class="f"><label for="biz">Business name <span class="req">*</span></label><input type="text" id="biz" name="business_name" required></div>
+<div class="f"><label for="site">Current website link <span class="req">*</span></label><input type="text" id="site" name="current_website" inputmode="url" required placeholder="www.yourbusiness.com"><p class="small">Don't have one yet? Just type N/A.</p></div>
+<div class="f"><label for="loc">Where is your business based? <span class="req">*</span></label>
+<select id="loc" name="location" required><option value="">Choose one</option><option>Canada</option><option>UAE</option><option>Other GCC country</option><option>United States</option><option>Somewhere else</option></select></div>
+<div class="f"><label for="stage">How long have you been in business?</label>
+<select id="stage" name="business_stage"><option value="">Choose one</option><option>Just starting out</option><option>Less than 2 years</option><option>2–5 years</option><option>More than 5 years</option></select></div>
+<div class="f full"><label for="industry">Industry</label><input type="text" id="industry" name="industry" placeholder="e.g. bakery, clinic, real estate, salon"></div>
+<div class="f full"><label for="about">Tell me about your business <span class="req">*</span></label><textarea id="about" name="about_business" required placeholder="What you do, what you offer, and what makes you different"></textarea></div>
+<div class="f full"><label for="audience">Who are your ideal customers?</label><textarea id="audience" name="target_audience" placeholder="Age, location, what they need from you"></textarea></div>
+<div class="f full"><label for="socials">Your social media links</label><input type="text" id="socials" name="social_links" placeholder="Instagram, TikTok, LinkedIn, or N/A"></div>
+</div>
+</section>
+
+<section class="panel" data-title="Services">
+<h2>What are we working on?</h2>
+<p class="hint">Pick everything that applies. The questions for each one open up right below.</p>
+<div class="tiles" id="services">
+<label class="tile"><input type="checkbox" name="services" value="Website" data-svc="web"><span><b>Website</b><small>New site, redesign or WordPress</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Online store" data-svc="store"><span><b>Online store</b><small>Sell products online</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Brand kit" data-svc="brand"><span><b>Brand kit</b><small>Logo, colours, fonts, or a rebrand</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Social media setup" data-svc="social"><span><b>Social media</b><small>Profiles, bios, branded graphics</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Google Ads" data-svc="ads"><span><b>Google Ads</b><small>Setup and monthly management</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="SEO" data-svc="seo"><span><b>SEO</b><small>Get found on Google</small></span></label>
+<label class="tile full-tile"><input type="checkbox" name="services" value="Full package" data-svc="all" id="allSvc"><span><b>The full package</b><small>All of the above, everything your business needs</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Not sure yet" data-svc="none"><span><b>Not sure yet</b><small>Help me figure out what I need</small></span></label>
+<label class="tile"><input type="checkbox" name="services" value="Something else" data-svc="other"><span><b>Something else</b><small>Tell me below</small></span></label>
+</div>
+<div class="reveal" id="reveal">
+<fieldset class="svc" data-for="brand" disabled>
+<legend>Branding</legend>
+<div class="f"><span class="q">Do you have a logo now?</span>
+<div class="chips"><label class="chip"><input type="radio" name="has_logo" value="Yes, keep it"><span>Yes, keep it</span></label><label class="chip"><input type="radio" name="has_logo" value="Yes, refresh it"><span>Yes, refresh it</span></label><label class="chip"><input type="radio" name="has_logo" value="No, need a new one"><span>No, need a new one</span></label></div></div>
+<div class="f"><span class="q">Logo style you're drawn to</span>
+<div class="chips"><label class="chip"><input type="checkbox" name="logo_style" value="Name only (wordmark)"><span>Name only</span></label><label class="chip"><input type="checkbox" name="logo_style" value="Icon with name"><span>Icon + name</span></label><label class="chip"><input type="checkbox" name="logo_style" value="Initials (monogram)"><span>Initials</span></label><label class="chip"><input type="checkbox" name="logo_style" value="Not sure"><span>Not sure</span></label></div></div>
+<div class="grid">
+<div class="f"><label for="words">3–5 words that describe your brand</label><input type="text" id="words" name="brand_words" placeholder="e.g. warm, modern, trustworthy"></div>
+<div class="f"><label for="tagline">Tagline or slogan, if you have one</label><input type="text" id="tagline" name="tagline"></div>
+<div class="f"><label for="colours">Colours you love</label><input type="text" id="colours" name="colours_love"></div>
+<div class="f"><label for="nocolours">Colours to avoid</label><input type="text" id="nocolours" name="colours_avoid"></div>
+</div>
+<div class="f"><label for="admire">Brands you admire, and why</label><textarea id="admire" name="brands_admired"></textarea></div>
+<div class="f"><span class="q">Anything else you need designed?</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="brand_extras" value="Business cards"><span>Business cards</span></label>
+<label class="chip"><input type="checkbox" name="brand_extras" value="Social media templates"><span>Social templates</span></label>
+<label class="chip"><input type="checkbox" name="brand_extras" value="Email signature"><span>Email signature</span></label>
+<label class="chip"><input type="checkbox" name="brand_extras" value="Packaging or labels"><span>Packaging / labels</span></label>
+<label class="chip"><input type="checkbox" name="brand_extras" value="Signage"><span>Signage</span></label>
+<label class="chip"><input type="checkbox" name="brand_extras" value="Brand guidelines"><span>Brand guidelines</span></label>
+</div></div>
+</fieldset>
+
+<fieldset class="svc" data-for="web" disabled>
+<legend>Website</legend>
+<div class="f"><label for="action">What should visitors do on your site?</label>
+<select id="action" name="main_action"><option value="">Choose one</option><option>Call or message me</option><option>Book an appointment</option><option>Buy products</option><option>Fill out an inquiry form</option><option>Visit my location</option><option>Learn about my work</option></select></div>
+<div class="f"><label for="pages">Which pages do you need?</label><input type="text" id="pages" name="pages_needed" placeholder="e.g. Home, About, Services, Gallery, Contact"></div>
+<div class="f"><span class="q">Features you'd like</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="features" value="Contact form"><span>Contact form</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Online booking"><span>Online booking</span></label>
+<label class="chip"><input type="checkbox" name="features" value="WhatsApp button"><span>WhatsApp button</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Blog"><span>Blog</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Newsletter signup"><span>Newsletter signup</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Gallery or portfolio"><span>Gallery</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Reviews section"><span>Reviews</span></label>
+<label class="chip"><input type="checkbox" name="features" value="FAQ"><span>FAQ</span></label>
+<label class="chip"><input type="checkbox" name="features" value="Google Maps"><span>Map</span></label>
+</div></div>
+<div class="f"><label for="current">If you have a site now, what's working and what isn't?</label><textarea id="current" name="current_site_feedback"></textarea></div>
+<div class="f"><label for="inspo">Websites you like (links), and what you like about them</label><textarea id="inspo" name="websites_liked"></textarea></div>
+<div class="grid">
+<div class="f"><label for="domain">Do you own a domain?</label><select id="domain" name="domain_status"><option value="">Choose one</option><option>Yes</option><option>No, I need one</option><option>Not sure</option></select></div>
+<div class="f"><label for="hosting">Do you have hosting?</label><select id="hosting" name="hosting_status"><option value="">Choose one</option><option>Yes</option><option>No, I need it</option><option>Not sure</option></select></div>
+<div class="f"><label for="copy">Who's writing the website text?</label><select id="copy" name="content_writer"><option value="">Choose one</option><option>I'll provide it</option><option>I'd like help writing it</option><option>A mix of both</option></select></div>
+<div class="f"><label for="imgs">Photos for the site</label><select id="imgs" name="site_photos"><option value="">Choose one</option><option>I have my own photos</option><option>Use stock photos</option><option>A mix of both</option></select></div>
+<div class="f full"><label for="after">After launch, who will update the site?</label><select id="after" name="after_launch"><option value="">Choose one</option><option>I'll update it myself</option><option>I'd like ongoing maintenance</option><option>Not sure yet</option></select></div>
+</div>
+</fieldset>
+
+<fieldset class="svc" data-for="store" disabled>
+<legend>Online store</legend>
+<div class="f"><label for="ptype">What are you selling?</label><input type="text" id="ptype" name="product_types"></div>
+<div class="grid">
+<div class="f"><label for="products">How many products to start?</label><input type="number" id="products" name="product_count" min="1" inputmode="numeric"></div>
+<div class="f"><label for="variants">Do products come in sizes or colours?</label><select id="variants" name="product_variants"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Some do</option></select></div>
+<div class="f"><label for="photos">Product photos ready?</label><select id="photos" name="product_photos"><option value="">Choose one</option><option>Yes, all of them</option><option>Some of them</option><option>Not yet</option></select></div>
+<div class="f"><label for="platform">Platform preference</label><select id="platform" name="store_platform"><option value="">No preference</option><option>Shopify</option><option>WooCommerce (WordPress)</option><option>Already on a platform</option></select></div>
+<div class="f"><label for="ship">Where do you ship?</label><input type="text" id="ship" name="shipping_regions" placeholder="e.g. Canada only, UAE and GCC"></div>
+<div class="f"><label for="pay">Payment methods you want</label><input type="text" id="pay" name="payment_methods" placeholder="e.g. cards, Apple Pay, cash on delivery"></div>
+</div>
+</fieldset>
+
+<fieldset class="svc" data-for="ads" disabled>
+<legend>Google Ads</legend>
+<div class="grid">
+<div class="f"><label for="adbudget">Monthly ad spend budget</label><input type="text" id="adbudget" name="ad_budget"><p class="small">Paid to Google, separate from my fee.</p></div>
+<div class="f"><label for="adacct">Existing Google Ads account?</label><select id="adacct" name="ads_account"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+<div class="f"><label for="adarea">Areas to target</label><input type="text" id="adarea" name="ad_locations" placeholder="Cities, provinces or emirates"></div>
+<div class="f"><label for="adgoal">Main goal</label><select id="adgoal" name="ad_goal"><option value="">Choose one</option><option>Phone calls</option><option>Bookings or form leads</option><option>Online sales</option><option>Foot traffic</option></select></div>
+<div class="f full"><label for="landing">Where should ads send people?</label><select id="landing" name="ad_landing"><option value="">Choose one</option><option>My current website</option><option>I need a landing page</option><option>Not sure</option></select></div>
+</div>
+<div class="f"><label for="adpast">Have you run ads before? What worked or didn't?</label><textarea id="adpast" name="ad_history"></textarea></div>
+</fieldset>
+
+<fieldset class="svc" data-for="seo" disabled>
+<legend>SEO</legend>
+<div class="f"><label for="kw">What would customers search to find you?</label><textarea id="kw" name="keywords" placeholder="e.g. lash studio Dubai Marina, custom cakes Toronto"></textarea></div>
+<div class="f"><label for="comp">Main competitors (names or links)</label><textarea id="comp" name="competitors"></textarea></div>
+<div class="grid">
+<div class="f"><label for="gbp">Do you have a Google Business Profile?</label><select id="gbp" name="google_business_profile"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+<div class="f"><label for="ga">Google Analytics or Search Console set up?</label><select id="ga" name="analytics_setup"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+</div>
+</fieldset>
+
+<fieldset class="svc" data-for="social" disabled>
+<legend>Social media</legend>
+<div class="f"><span class="q">Which platforms?</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
+<label class="chip"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
+<label class="chip"><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label>
+<label class="chip"><input type="checkbox" name="platforms" value="LinkedIn"><span>LinkedIn</span></label>
+<label class="chip"><input type="checkbox" name="platforms" value="Snapchat"><span>Snapchat</span></label>
+</div></div>
+<div class="f"><span class="q">What do you need?</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="social_needs" value="New profiles"><span>New profiles</span></label>
+<label class="chip"><input type="checkbox" name="social_needs" value="Bio writing"><span>Bio writing</span></label>
+<label class="chip"><input type="checkbox" name="social_needs" value="Profile and cover images"><span>Profile / cover images</span></label>
+<label class="chip"><input type="checkbox" name="social_needs" value="Highlight covers"><span>Highlight covers</span></label>
+<label class="chip"><input type="checkbox" name="social_needs" value="Post templates"><span>Post templates</span></label>
+</div></div>
+</fieldset>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="f full" id="otherWrap" hidden><label for="other">What else do you need?</label><input type="text" id="other" name="other_service"></div>
+<div class="f full"><label for="goal">What's the main thing you want this project to do for your business? <span class="req">*</span></label><textarea id="goal" name="main_goal" required placeholder="e.g. get more bookings, look more professional, start selling online"></textarea></div>
+</div>
+</section>
+
+
+<section class="panel" data-title="Files">
+<h2>Files and access</h2>
+<p class="hint">Send what you have now. Anything missing can come later.</p>
+<div class="f"><label for="f1">Logo</label><input type="file" id="f1" name="logo_file" accept="image/*,.pdf,.ai,.eps,.svg"></div>
+<div class="f"><label for="f2">Brand guide or other brand files</label><input type="file" id="f2" name="brand_file" accept="image/*,.pdf,.ai,.eps,.svg,.zip"></div>
+<div class="f"><label for="f3">Photos or anything else</label><input type="file" id="f3" name="extra_file" accept="image/*,.pdf,.doc,.docx,.zip"></div>
+<p class="small" style="margin-top:-8px">Up to 8 MB total. For bigger files or lots of photos, share a link below.</p>
+<div class="f" style="margin-top:14px"><label for="link">Google Drive or Dropbox link</label><input type="text" id="link" name="files_link" inputmode="url" placeholder="https://"></div>
+<div class="f"><span class="q">Accounts I may need access to</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="access" value="Domain provider"><span>Domain provider</span></label>
+<label class="chip"><input type="checkbox" name="access" value="Current website or hosting"><span>Website / hosting</span></label>
+<label class="chip"><input type="checkbox" name="access" value="Google Business Profile"><span>Google Business Profile</span></label>
+<label class="chip"><input type="checkbox" name="access" value="Google Ads or Analytics"><span>Google Ads / Analytics</span></label>
+<label class="chip"><input type="checkbox" name="access" value="Social media"><span>Social media</span></label>
+<label class="chip"><input type="checkbox" name="access" value="None of these"><span>None</span></label>
+</div></div>
+<p class="note">Please don't type any passwords here. I'll send you simple steps to add me as a user on each account.</p>
+</section>
+
+<section class="panel" data-title="Timeline">
+<h2>Timeline and budget</h2>
+<p class="hint">Almost done.</p>
+<div class="grid">
+<div class="f"><label for="launch">Ideal launch date</label><input type="date" id="launch" name="launch_date"></div>
+<div class="f"><label for="flex">How flexible is that date?</label><select id="flex" name="date_flexibility"><option value="">Choose one</option><option>Fixed, it can't move</option><option>Somewhat flexible</option><option>Very flexible</option></select></div>
+<div class="f full"><label for="why">Is there an event or reason behind the date?</label><input type="text" id="why" name="deadline_reason" placeholder="e.g. grand opening, a sale, or N/A"></div>
+<div class="f full"><label for="budget">Project budget <span class="req">*</span></label>
+<select id="budget" name="budget" required><option value="">Choose a range</option><option>Under $2,000 CAD / 5,000 AED</option><option>$2,000–3,500 CAD / 5,000–9,000 AED</option><option>$3,500–6,000 CAD / 9,000–15,500 AED</option><option>$6,000+ CAD / 15,500+ AED</option><option>Not sure yet</option></select></div>
+<div class="f"><label for="approver">Who else needs to approve the work?</label><input type="text" id="approver" name="approvers" placeholder="e.g. just me, my business partner"></div>
+<div class="f"><label for="heard">How did you hear about me?</label><select id="heard" name="referral"><option value="">Choose one</option><option>Instagram</option><option>Google</option><option>LinkedIn</option><option>A friend or client</option><option>Other</option></select></div>
+<div class="f full"><label for="else">Anything else I should know?</label><textarea id="else" name="anything_else"></textarea></div>
+</div>
+<div class="f"><label class="check"><input type="checkbox" id="consent" name="consent" value="Agreed" required><span>I agree that Yasmine Salim can use this information to plan and quote my project, as described in the <a href="/privacy.html">privacy policy</a>. <span class="req">*</span></span></label></div>
+</section>
+
+<section class="panel review-panel" data-title="Review">
+<h2>Review your answers</h2>
+<p class="hint">Check everything looks right. Tap Edit to change a section.</p>
+<div class="review" id="review"></div>
+</section>
+
+<section class="panel thanks" id="done">
+<div class="tick" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M10 21l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h2>Thank you, your brief is in!</h2>
+<p class="hint" style="margin:6px 0 0">Here's what happens next:</p>
+<ol>
+<li>I review everything within 2 business days.</li>
+<li>I send your proposal, timeline and quote.</li>
+<li>Once approved, we get started.</li>
+</ol>
+<p class="small" id="previewNote" hidden>Preview mode: nothing was sent. On your live site this goes to your Netlify Forms inbox.</p>
+</section>
+
+<p class="err" id="err" role="alert"></p>
+<div class="nav" id="nav">
+<button type="button" class="btn ghost" id="back">&larr; Previous</button>
+<span class="saved" id="saved"></span>
+<button type="button" class="btn primary" id="next">Next &rarr;</button>
+</div>
+<noscript><button type="submit" class="btn primary">Submit brief</button></noscript>
+</form>
+</div>
+<footer>Questions? Reply to the email this link came in.</footer>
+</div>
+
+<script>
+{
+const form = document.getElementById('brief');
+const panels = [...form.querySelectorAll('.panel')];
+const work = panels.filter(p => p.id !== 'done');
+const last = work.length - 1;
+const stepsEl = document.getElementById('steps');
+const back = document.getElementById('back');
+const next = document.getElementById('next');
+const err = document.getElementById('err');
+const savedEl = document.getElementById('saved');
+const reviewEl = document.getElementById('review');
+const KEY = 'ys-brief';
+const MAX_BYTES = 8 * 1024 * 1024;
+const preview = /claude|anthropic|usercontent/.test(location.hostname) || location.protocol === 'file:';
+let cur = 0, reached = preview ? last : 0;
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+stepsEl.innerHTML = work.map((p, i) =>
+  `<li><button type="button" data-i="${i}">${i + 1}<span class="lbl"> · ${esc(p.dataset.title)}</span></button></li>`
+).join('');
+const stepBtns = [...stepsEl.querySelectorAll('button')];
+
+const launch = document.getElementById('launch');
+launch.min = new Date().toISOString().slice(0, 10);
+
+function syncServices() {
+  const on = new Set([...form.querySelectorAll('[data-svc]:checked')].map(c => c.dataset.svc));
+  if (on.has('all')) ['brand', 'web', 'store', 'ads', 'seo', 'social'].forEach(s => on.add(s));
+  if (on.has('store')) on.add('web');
+  form.querySelectorAll('fieldset.svc').forEach(fs => { fs.disabled = !on.has(fs.dataset.for); });
+  const ow = document.getElementById('otherWrap');
+  ow.hidden = !on.has('other');
+  document.getElementById('other').required = on.has('other');
+}
+
+function labelFor(el) {
+  if (el.id) {
+    const l = form.querySelector(`label[for="${el.id}"]`);
+    if (l) return l.textContent.replace('*', '').trim();
+  }
+  const q = el.closest('.f')?.querySelector('.q');
+  if (q) return q.textContent.trim();
+  if (el.name === 'services') return 'Services';
+  if (el.name === 'consent') return 'Privacy policy';
+  return el.name;
+}
+
+function buildReview() {
+  reviewEl.innerHTML = work.slice(0, last).map((p, i) => {
+    const rows = new Map();
+    p.querySelectorAll('input,select,textarea').forEach(el => {
+      if (!el.name || el.type === 'hidden' || el.closest('fieldset[disabled]') || el.closest('[hidden]')) return;
+      let v = '';
+      if (el.type === 'checkbox' || el.type === 'radio') { if (!el.checked) return; v = el.value; }
+      else if (el.type === 'file') { if (!el.files.length) return; v = el.files[0].name; }
+      else v = el.value.trim();
+      if (!v) return;
+      const k = labelFor(el);
+      rows.set(k, rows.has(k) ? rows.get(k) + ', ' + v : v);
+    });
+    const body = rows.size
+      ? `<dl>${[...rows].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
+      : '<p class="small">Nothing filled in.</p>';
+    return `<section><h3>${esc(p.dataset.title)}<button type="button" class="edit" data-i="${i}">Edit</button></h3>${body}</section>`;
+  }).join('');
+}
+
+function show(i) {
+  cur = i;
+  reached = Math.max(reached, i);
+  if (i === last) buildReview();
+  panels.forEach(p => p.classList.toggle('on', p === work[i]));
+  stepBtns.forEach((b, n) => {
+    if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    b.classList.toggle('done', n < reached && n !== i);
+    b.disabled = n > reached;
+  });
+  back.hidden = i === 0;
+  next.innerHTML = i === last ? 'Submit brief' : i === last - 1 ? 'Review answers &rarr;' : 'Next &rarr;';
+  err.textContent = '';
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function fileBytes() {
+  return [...form.querySelectorAll('input[type=file]')].reduce((t, el) => t + (el.files[0]?.size || 0), 0);
+}
+
+function check(i) {
+  const p = work[i];
+  if (i === last) {
+    for (let n = 0; n < last; n++) if (!check(n)) { show(n); check(n); return false; }
+    return true;
+  }
+  if (preview) return true;
+  let ok = true;
+  p.querySelectorAll('input,select,textarea').forEach(el => {
+    if (el.closest('fieldset[disabled]') || el.closest('[hidden]')) return;
+    const good = el.checkValidity();
+    if (el.type !== 'checkbox' && el.type !== 'radio') el.classList.toggle('bad', !good);
+    if (!good) ok = false;
+  });
+  if (p.dataset.title === 'Services' && !form.querySelector('[data-svc]:checked')) {
+    document.getElementById('services').classList.add('bad');
+    err.textContent = 'Pick at least one option to continue.';
+    return false;
+  }
+  if (p.dataset.title === 'Files' && fileBytes() > MAX_BYTES) {
+    err.textContent = 'Your files are over 8 MB together. Remove one and share it with a Drive or Dropbox link instead.';
+    return false;
+  }
+  if (!ok) {
+    const bad = p.querySelector(':invalid');
+    err.textContent = bad && bad.type === 'checkbox' && bad.name === 'consent'
+      ? 'Please agree to the privacy policy to continue.'
+      : 'Please fill in the highlighted fields.';
+    bad?.focus();
+  }
+  return ok;
+}
+
+function save() {
+  const data = {};
+  form.querySelectorAll('input,select,textarea').forEach(el => {
+    if (!el.name || el.type === 'file' || el.type === 'hidden' || el.name === 'bot-field') return;
+    if (el.type === 'checkbox' || el.type === 'radio') {
+      if (el.checked) (data[el.name] ||= []).push(el.value);
+    } else data[el.name] = el.value;
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); savedEl.textContent = 'Saved on this device'; } catch (e) {}
+}
+
+function restore() {
+  let data;
+  try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!data) return;
+  form.querySelectorAll('input,select,textarea').forEach(el => {
+    if (!(el.name in data) || el.type === 'file' || el.type === 'hidden') return;
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(data[el.name]).includes(el.value);
+    else el.value = data[el.name];
+  });
+}
+
+function payload() {
+  const fd = new FormData(form);
+  const out = new FormData();
+  const seen = new Set();
+  for (const [k, v] of fd) {
+    if (v instanceof File) { if (v.size) out.append(k, v); continue; }
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.append(k, fd.getAll(k).join(', '));
+  }
+  return out;
+}
+
+async function submit() {
+  next.disabled = true;
+  next.textContent = 'Sending…';
+  try {
+    if (!preview) {
+      const res = await fetch('/', { method: 'POST', body: payload() });
+      if (!res.ok) throw new Error(res.status);
+    }
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    document.getElementById('previewNote').hidden = !preview;
+    document.getElementById('nav').hidden = true;
+    stepsEl.hidden = true;
+    panels.forEach(p => p.classList.toggle('on', p.id === 'done'));
+    err.textContent = '';
+    window.scrollTo({ top: 0 });
+  } catch (e) {
+    err.textContent = 'Something went wrong sending your brief. Please try again in a moment. Your answers are still saved.';
+    next.disabled = false;
+    next.textContent = 'Submit brief';
+  }
+}
+
+next.addEventListener('click', () => {
+  if (!check(cur)) return;
+  if (cur === last) return submit();
+  show(cur + 1);
+});
+back.addEventListener('click', () => show(Math.max(0, cur - 1)));
+stepsEl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const i = +b.dataset.i;
+  if (i > cur && !check(cur)) return;
+  show(i);
+});
+reviewEl.addEventListener('click', e => {
+  const b = e.target.closest('.edit');
+  if (b) show(+b.dataset.i);
+});
+form.addEventListener('submit', e => { e.preventDefault(); next.click(); });
+form.addEventListener('change', e => {
+  if (e.target.dataset.svc) {
+    const all = document.getElementById('allSvc');
+    const singles = [...form.querySelectorAll('[data-svc=web],[data-svc=store],[data-svc=brand],[data-svc=social],[data-svc=ads],[data-svc=seo]')];
+    if (e.target === all) singles.forEach(c => { c.checked = all.checked; });
+    else if (singles.includes(e.target)) all.checked = singles.every(c => c.checked);
+    syncServices(); document.getElementById('services').classList.remove('bad'); }
+  if (e.target.name === 'access' && e.target.checked) {
+    const none = e.target.value === 'None of these';
+    form.querySelectorAll('[name=access]').forEach(c => { if (c !== e.target && (none || c.value === 'None of these')) c.checked = false; });
+  }
+  e.target.classList.remove('bad');
+  save();
+});
+form.addEventListener('input', e => { e.target.classList.remove('bad'); });
+form.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+    e.preventDefault();
+    next.click();
+  }
+});
+
+restore();
+syncServices();
+show(0);
+}
+</script>
+</body>
+</html>
