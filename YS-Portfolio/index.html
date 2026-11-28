@@ -63,7 +63,17 @@ svg{display:block;max-width:100%}
 .nav a:not(.btn)::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:2px;border-radius:2px;background:var(--blush);transition:left .3s,right .3s}
 .nav a:not(.btn):hover{color:var(--ink)}
 .nav a:not(.btn):hover::after{left:0;right:0}
-.menu{display:none;margin-left:auto;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.menu{display:none;margin-left:auto;width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;position:relative;transition:border-color .3s,background .3s}
+.menu:hover,.menu[aria-expanded=true]{border-color:var(--blush)}
+.menu[aria-expanded=true]{background:rgba(245,185,201,.1)}
+.menu span{position:absolute;left:50%;width:18px;height:2px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:top .3s var(--spring),transform .3s var(--spring),opacity .2s}
+.menu span:nth-child(1){top:17px}
+.menu span:nth-child(2){top:22px}
+.menu span:nth-child(3){top:27px}
+.menu[aria-expanded=true] span:nth-child(1){top:22px;transform:translateX(-50%) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){top:22px;transform:translateX(-50%) rotate(-45deg)}
+.menu:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
 @media(max-width:880px){.menu{display:inline-flex;align-items:center}.nav{display:none;position:absolute;top:calc(100% + 4px);left:max(5vw,18px);right:max(5vw,18px);flex-direction:column;align-items:stretch;gap:2px;padding:14px;background:var(--card);border-radius:22px;box-shadow:0 24px 40px -20px #000a}.nav.open{display:flex}.nav a:not(.btn){padding:12px 10px}.nav a:not(.btn)::after{display:none}.nav .btn{margin-top:8px;justify-content:center}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--blush);color:var(--dark);font:600 15px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--spring),box-shadow .3s}
@@ -243,8 +253,8 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 /* footer */
 .foot{padding:40px max(5vw,18px);border-top:1px solid var(--line)}
 .foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px}
-.foot nav a{text-decoration:none;font-size:15px;transition:color .25s}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot nav a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-block;transition:color .25s}
 .foot nav a:hover{color:var(--blush)}
 .foot p{margin:0;font-size:14px;color:var(--muted)}
 .wk{background:var(--card);background:color-mix(in srgb,var(--c,#888) 11%,var(--card))}
@@ -275,10 +285,6 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 .dots li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
 .dots li:hover{transform:translateX(4px)}
 .pack .price+.more{margin-top:0}
-.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
-.acts .more{margin-top:0}
-.more.brief{color:var(--muted)}
-.more.brief:hover{color:var(--c,var(--blush))}
 .pack .pbody .price{margin-top:auto}
 .price{margin:auto 0 14px;padding-top:16px;color:var(--text);font-size:15px}
 .price b{font:400 24px/1.2 var(--serif);color:var(--ink)}
@@ -333,9 +339,9 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Yasmine Salim, home"><img class="mark" src="assets/images/logo/logo.svg" alt="Yasmine Salim" width="55" height="46"></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a>
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a>
       <a class="btn small" href="#contact">Let's talk</a>
     </nav>
   </div>
@@ -406,7 +412,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 
 <section class="band alt" id="services">
   <div class="wrap">
-    <div class="head reveal"><h2>Packages for <em>small businesses</em></h2><p>Pick a package or mix and match, whatever fits you best! Prices are starting points, and every project gets its own quote.</p><div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="cad" aria-pressed="true">CAD</button><button type="button" data-cur="aed" aria-pressed="false">AED</button></div></div>
+    <div class="head reveal"><h2>Packages for <em>small businesses</em></h2><p>Pick one package or combine a few. Prices show where each one starts.</p><div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="cad" aria-pressed="true">CAD</button><button type="button" data-cur="aed" aria-pressed="false">AED</button></div></div>
     <div class="pk">
       <article class="card pack reveal" style="--c:#f5b9c9">
         <div class="art"><svg viewBox="0 0 240 140" aria-hidden="true"><defs><filter id="psh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#252734" flood-opacity=".25"/></filter></defs><g filter="url(#psh)"><g transform="rotate(-10 150 62)"><rect x="110" y="24" width="98" height="62" rx="10" fill="#252734"/><path d="M181 41c1.4 6.8 4.2 9.6 11 11-6.8 1.4-9.6 4.2-11 11-1.4-6.8-4.2-9.6-11-11 6.8-1.4 9.6-4.2 11-11z" fill="#f5b9c9"/></g><g transform="rotate(6 104 84)"><rect x="50" y="50" width="112" height="68" rx="10" fill="#fff"/><circle cx="80" cy="84" r="16" fill="#f5b9c9"/><path d="M80 76c1.0 5.0 3.0 7.0 8 8-5.0 1.0-7.0 3.0-8 8-1.0-5.0-3.0-7.0-8-8 5.0-1.0 7.0-3.0 8-8z" fill="#fff"/><rect x="104" y="74" width="44" height="7" rx="3.5" fill="#252734"/><rect x="104" y="87" width="30" height="5" rx="2.5" fill="#c9c3cf"/><circle cx="66" cy="108" r="3.5" fill="#bdb8f2"/><circle cx="76" cy="108" r="3.5" fill="#a9cdf2"/><circle cx="86" cy="108" r="3.5" fill="#f8cba6"/></g></g><path d="M48 29c0.9 4.3 2.7 6.1 7 7-4.3 0.9-6.1 2.7-7 7-0.9-4.3-2.7-6.1-7-7 4.3-0.9 6.1-2.7 7-7z" fill="#fff"/><circle cx="206" cy="112" r="4.5" fill="#fff" opacity=".8"/></svg></div>
@@ -416,7 +422,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
           <p>A look people remember and fall in love with, ready to use everywhere.</p>
           <ul class="dots"><li>A logo in every version you need</li><li>Colour palette and fonts</li><li>A simple brand guide</li><li>Social media profile setup</li></ul>
           <p class="price"><span class="deal">Limited-time offer</span>From <b class="amt" data-cad="$500 CAD" data-aed="AED 1,350">$500 CAD</b> <s class="amt" data-cad="$750" data-aed="AED 2,000">$750</s></p>
-          <div class="acts"><a class="more" href="#contact" data-need="Brand kit" aria-label="Ask about the brand kit">Ask about this <span class="arr">→</span></a><a class="more brief" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a></div>
+          <a class="more" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a>
         </div>
       </article>
       <article class="card pack reveal" style="--c:#bdb8f2;--d:0.1s">
@@ -432,7 +438,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
           <p>A site that looks lovely, loads fast and shows up when people search for you.</p>
           <ul class="dots"><li>Built in WordPress or custom code</li><li>Pages for your services, your story and contact</li><li>Looks great on phones and tablets</li><li>SEO basics, plus privacy and terms pages</li></ul>
           <p class="price"><span class="deal">Limited-time offer</span>From <b class="amt" data-cad="$1,500 CAD" data-aed="AED 4,000">$1,500 CAD</b> <s class="amt" data-cad="$2,000" data-aed="AED 5,300">$2,000</s></p>
-          <div class="acts"><a class="more" href="#contact" data-need="Website" aria-label="Ask about a website">Ask about this <span class="arr">→</span></a><a class="more brief" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a></div>
+          <a class="more" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a>
         </div>
       </article>
       <article class="card pack reveal" style="--c:#a9cdf2;--d:0.2s">
@@ -447,7 +453,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
           <p>A shop that's fun to browse and easy to buy from.</p>
           <ul class="dots"><li>Built in WooCommerce or Shopify</li><li>Product pages and categories set up</li><li>Secure checkout and payments</li><li>Mobile-friendly, with SEO basics</li></ul>
           <p class="price"><span class="deal">Limited-time offer</span>From <b class="amt" data-cad="$2,500 CAD" data-aed="AED 6,600">$2,500 CAD</b> <s class="amt" data-cad="$3,500" data-aed="AED 9,300">$3,500</s></p>
-          <div class="acts"><a class="more" href="#contact" data-need="Online store" aria-label="Ask about an online store">Ask about this <span class="arr">→</span></a><a class="more brief" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a></div>
+          <a class="more" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a>
         </div>
       </article>
       <article class="card pack reveal" style="--c:#f3e1a1;--d:0.3s">
@@ -458,7 +464,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
           <p>I'll get your business in front of people searching for exactly what you offer, right when they're ready to call, book or buy.</p>
           <ul class="dots"><li>Keyword research and campaign setup</li><li>Ad copy written for your business</li><li>Conversion tracking, so you can see what's working</li><li>Ongoing tweaks to keep your budget working hard</li></ul>
           <p class="price"><span class="deal">Limited-time offer</span>From <b class="amt" data-cad="$600 CAD" data-aed="AED 1,600">$600 CAD</b> <s class="amt" data-cad="$800" data-aed="AED 2,100">$800</s> setup <span class="nw">+ <b class="amt" data-cad="$500" data-aed="AED 1,350">$500</b> <s class="amt" data-cad="$600" data-aed="AED 1,600">$600</s>/month</span><span class="pnote">Your ad budget is paid to Google separately</span></p>
-          <div class="acts"><a class="more" href="#contact" data-need="Google Ads" aria-label="Ask about Google Ads">Ask about this <span class="arr">→</span></a><a class="more brief" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a></div>
+          <a class="more" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a>
         </div>
       </article>
       <article class="card pack feat reveal" style="--c:#f8cba6;--d:0.4s">
@@ -471,7 +477,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
           <p>Everything you need to open your doors online, all in one happy bundle.</p>
           <ul class="dots"><li>Your brand kit and website, together</li><li>Keyword research and on-page SEO</li><li>Google Ads campaign setup</li><li>Social media setup and ad designs</li></ul>
           <p class="price"><span class="deal">Limited-time offer</span><b>Custom quote</b><span class="save">Save 15% when you bundle</span></p>
-          <div class="acts"><a class="more" href="#contact" data-need="Launch & grow" aria-label="Ask about launch and grow">Ask about this <span class="arr">→</span></a><a class="more brief" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a></div>
+          <a class="more" href="/brief/" target="_blank" rel="noopener">Get started <span class="arr">→</span></a>
         </div>
       </article>
     </div>
@@ -505,7 +511,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
       <p>I'm a brand and web designer, and I love helping small businesses feel confident and proud of how they look online.</p>
       <p>I studied people before I studied code, with a double major in Criminology and Sociology from Western University and an honours diploma in Enterprise Web and Mobile App Development from triOS College. That mix still shapes how I work: I start with your customers and design around them.</p>
       <p>Since 2019, I've worked with contractors, heating and cooling companies, a psychology practice, startups and more. I build in WordPress, Shopify and custom code, design in Figma and Adobe, and take care of the SEO and Google Ads that bring people in.</p>
-      <div class="ctas" style="margin-top:28px"><a class="btn" href="#contact">Start a project <span class="arr">→</span></a><a class="btn ghost" href="https://youtu.be/jAqP8e-6IfM" target="_blank" rel="noopener">Watch my intro</a></div>
+      <div class="ctas" style="margin-top:28px"><a class="btn" href="https://youtu.be/jAqP8e-6IfM" target="_blank" rel="noopener">Watch my intro <span class="arr">→</span></a><a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">View my résumé</a></div>
       <div class="side"><h3>My toolkit</h3>
         <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Figma</li><li>Adobe Creative Cloud</li><li>SEO</li><li>Google Ads</li></ul></div>
     </div>
@@ -548,7 +554,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
       <label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name">
       <label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email">
       <label for="f-need">What do you need?</label>
-      <select id="f-need" name="need"><option>Brand kit</option><option>Website</option><option>Online store</option><option>Launch &amp; grow</option><option>Google Ads</option><option>Something else</option></select>
+      <select id="f-need" name="need" required><option value="" selected disabled>Choose one</option><option>Brand kit</option><option>Website</option><option>Online store</option><option>Launch &amp; grow</option><option>Google Ads</option><option>SEO</option><option>Social media setup</option><option>Something else</option></select>
       <label for="f-msg">Tell me about your business</label><textarea id="f-msg" name="message" rows="5" required></textarea>
       <button class="btn" type="submit">Send message <span class="arr">→</span></button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -560,7 +566,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 <footer class="foot">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Back to top"><img class="mark" src="assets/images/logo/logo.svg" alt="Yasmine Salim" width="55" height="46"></a>
-    <nav aria-label="Footer"><a href="branding.html">Branding</a><a href="web-design.html">Web design</a><a href="google-ads.html">Google Ads</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="resume.pdf">Résumé</a><a href="/brief/" target="_blank" rel="noopener">Start a project</a></nav>
+    <nav aria-label="Footer"><a href="branding.html">Branding</a><a href="web-design.html">Web design</a><a href="google-ads.html">Google Ads</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="resume.pdf">Résumé</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a></nav>
     <p>© <span id="yr">2026</span> Yasmine Salim · Brand &amp; Web Designer</p>
   </div>
 </footer>
@@ -570,12 +576,12 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 const d=document;
 // projects
 const P=[
-  {t:'Luma Psychology',s:'Psychology practice, Calgary',d:'A calming brand built around a lamp-and-chair logo, and a custom WordPress site where clients can book online through Jane.',tags:['Brand identity','Logo','Custom WordPress'],cat:'brand web',k:'luma',c:'#efd5d8',u:'https://lumapsychology.ca',img:'assets/images/project/luma-psychology.webp',feat:1},
-  {t:'IntegriMark',s:'Home renovation contractor, Hamilton',d:'A new website and marketing refresh through the Canada Digital Adoption Program, with faster pages and stronger SEO.',note:'I also set up and ran their Google Ads, with strong results.',tags:['Website redesign','Google Ads','SEO'],cat:'web',k:'web',c:'#a9cdf2',u:'https://integrimark.ca',img:'assets/images/project/integrimark.webp'},
-  {t:"Dad's Home Comfort",s:'Heating and cooling company',d:'A WordPress website that\'s easy to use on any phone and built to be found on Google.',note:'I also ran their Facebook and Instagram ads for seasonal deals, and they performed well.',tags:['WordPress','SEO','Social ads'],cat:'web',k:'web',c:'#f8cba6',u:'https://dadshomecomfort.com',img:'assets/images/project/dads-home-comfort.webp'},
+  {t:'Luma Psychology',s:'Psychology practice, Calgary',d:"Designed the brand and logo, then built a custom WordPress site with online booking through Jane.",tags:['Brand identity','Logo','Custom WordPress'],cat:'brand web',k:'luma',c:'#efd5d8',u:'https://lumapsychology.ca',img:'assets/images/project/luma-psychology.webp',feat:1},
+  {t:'IntegriMark',s:'Home renovation contractor, Hamilton',d:"Redesigned their website through the Canada Digital Adoption Program, with faster pages and stronger SEO.",note:"I also set up and ran their Google Ads, with strong results.",tags:['Website redesign','Google Ads','SEO'],cat:'web',k:'web',c:'#a9cdf2',u:'https://integrimark.ca',img:'assets/images/project/integrimark.webp'},
+  {t:"Dad's Home Comfort",s:'Heating and cooling company',d:"Built a mobile-friendly WordPress website with clear service pages, set up to be found on Google.",note:"I also ran their Facebook and Instagram ads for seasonal deals, and they performed well.",tags:['WordPress','SEO','Social ads'],cat:'web',k:'web',c:'#f8cba6',u:'https://dadshomecomfort.com',img:'assets/images/project/dads-home-comfort.webp'},
   {t:'Social media branding',s:'Furniture maker and fruit tray delivery',d:'Logos and Instagram pages for LivEdge London and Veggie FruiTo Go, with matching profile designs, bios and story highlight covers.',tags:['Logo','Instagram','Highlight covers'],cat:'brand',k:'brand',c:'#f8cba6',img:'assets/images/project/social-media.webp'},
   {t:'Logo design',s:'Logos and brand marks',d:'Logos for Luma Psychology, Lumi Cosmetics, Intellectuals.co, Brick Brothers and LivEdge London, each made to feel like the business behind it.',tags:['Illustrator','Figma','Procreate'],cat:'brand',k:'brand',ini:'Aa',c:'#f9d3dd',img:'assets/images/project/logo-design.webp',img2:'assets/images/project/logo-design-lit.webp'},
-  {t:'Lumi Cosmetics',s:'Mobile web design',d:'A mobile shopping experience for a cosmetics brand, from the first product page to checkout, designed in Adobe XD.',tags:['UI/UX','Adobe XD','E-commerce'],cat:'design',k:'app',c:'#e9c8ee',img:'assets/images/project/lumi-app.webp'}
+  {t:'Lumi Cosmetics',s:'Mobile web design',d:'A mobile shopping experience for a cosmetics brand, from the first product page to checkout, designed in Adobe XD.',tags:['UI/UX','Adobe XD','E-commerce'],cat:'design',k:'app',c:'#e9c8ee',img:'assets/images/project/lumi-app.webp',feat:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const K='#252734',W='#fff',SERIF='Fraunces,Georgia,serif';

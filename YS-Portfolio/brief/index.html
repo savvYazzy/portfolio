@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Project Brief | Yasmine Salim</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Tell me about your business and what you need, so I can plan your project and send you a quote.">
+<meta name="theme-color" content="#fbf4f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Brief | Yasmine Salim">
+<meta property="og:description" content="Tell me about your business and what you need, so I can plan your project and send you a quote.">
+<meta property="og:url" content="https://www.yasminesalim.com/brief/">
+<meta property="og:image" content="https://www.yasminesalim.com/assets/images/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Jost";font-weight:300;font-display:swap;src:url(/assets/fonts/jost-300.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(/assets/fonts/jost-400.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(/assets/fonts/jost-500.woff2) format("woff2")}
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf4f1,#1c1619);
 --card:light-dark(#ffffff,#271f23);
@@ -121,7 +132,13 @@ input[type=file]::file-selector-button{font:400 14px "Jost",sans-serif;border:1p
 .thanks .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--rose)}
 .thanks ol{text-align:left;max-width:440px;margin:18px auto 0;padding-left:20px;color:var(--soft)}
 .hp{position:absolute;left:-9999px}
-footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:32px}
+footer p{margin:0 0 12px}
+footer .ways{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+footer .ways a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;transition:transform .25s,border-color .25s}
+footer .ways a:hover{transform:translateY(-2px);border-color:var(--rose)}
+footer .ways a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+footer .ways svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--rose);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <noscript><style>.panel{display:block}.thanks,.review-panel,.steps,.nav{display:none}fieldset[disabled]{display:block}</style></noscript>
 </head>
@@ -343,6 +360,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
 <li>I send your proposal, timeline and quote.</li>
 <li>Once approved, we get started.</li>
 </ol>
+<p class="small" style="margin-top:16px">Need anything in the meantime? Email <a href="mailto:ysalim@uwo.ca">ysalim@uwo.ca</a> or WhatsApp <a href="https://wa.me/15199339957" target="_blank" rel="noopener">+1 519 933 9957</a>.</p>
 <p class="small" id="previewNote" hidden>Preview mode: nothing was sent. On your live site this goes to your Netlify Forms inbox.</p>
 </section>
 
@@ -355,7 +373,14 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
 <noscript><button type="submit" class="btn primary">Submit brief</button></noscript>
 </form>
 </div>
-<footer>Questions? Reply to the email this link came in.</footer>
+<footer class="contact">
+<p>Questions while you fill this out? I'm happy to help.</p>
+<div class="ways">
+<a href="mailto:ysalim@uwo.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>ysalim@uwo.ca</a>
+<a href="https://wa.me/15199339957" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>+1 519 933 9957</a>
+</div>
+<p class="small">Based in Canada &amp; Dubai, UAE</p>
+</footer>
 </div>
 
 <script>
