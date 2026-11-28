@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Project Brief | Yasmine Salim</title>
 <meta name="description" content="Tell me about your business and what you need, so I can plan your project and send you a quote.">
-<meta name="theme-color" content="#fbf4f1">
+<meta name="theme-color" content="#252734">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Project Brief | Yasmine Salim">
 <meta property="og:description" content="Tell me about your business and what you need, so I can plan your project and send you a quote.">
@@ -15,28 +15,31 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Jost";font-weight:300;font-display:swap;src:url(/assets/fonts/jost-300.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(/assets/fonts/jost-400.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(/assets/fonts/jost-500.woff2) format("woff2")}
-:root{color-scheme:light dark;
---bg:light-dark(#fbf4f1,#1c1619);
---card:light-dark(#ffffff,#271f23);
---ink:light-dark(#2e2329,#f3e9ec);
---soft:light-dark(#7b6870,#b9a6ad);
---line:light-dark(#ecdcd6,#3b2f35);
---blush:light-dark(#f4dcd5,#3a2a31);
---rose:light-dark(#b8506f,#e28aa5);
---rose-ink:light-dark(#ffffff,#1c1619);
---bad:light-dark(#b3261e,#f2a49e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:'Quicksand';src:url(/assets/fonts/quicksand.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+:root{color-scheme:dark;
+--bg:#252734;
+--card:#2e303d;
+--ink:#ffffff;
+--text:#c9cad3;
+--soft:#a3a5b3;
+--line:#3b3d49;
+--blush:rgba(245,185,201,.12);
+--rose:#f5b9c9;
+--rose-ink:#252734;
+--bad:#ff9b9b;
+--serif:'Fraunces',Georgia,serif;
+--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--rose)}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.logo{display:block;color:var(--rose);line-height:0;transition:transform .3s}
+.logo{display:block;color:#fff;line-height:0;transition:transform .3s}
 .logo:hover{transform:scale(1.05)}
 .logo:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:8px}
 .ys{display:block;height:52px;width:auto}
@@ -45,10 +48,10 @@ a{color:var(--rose)}
 .home:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .bname{white-space:nowrap}
 @media(max-width:480px){.home{padding:0 16px}.home .lg{display:none}}
-.bname{font-size:15px;font-weight:400;color:var(--ink);padding-left:14px;border-left:1px solid var(--line);line-height:1.25}
+.bname{font-size:15px;font-weight:500;color:var(--ink);padding-left:14px;border-left:1px solid var(--line);line-height:1.25}
 .btitle{display:block;font-size:13px;font-weight:300;color:var(--soft)}
 header{margin-bottom:28px}
-h1{font-weight:300;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-family:var(--serif);color:var(--ink);font-weight:300;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance}
 .lede{color:var(--soft);margin:6px 0 0}
 .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 10px}
 .steps li{flex:1 1 0}
@@ -59,11 +62,11 @@ h1{font-weight:300;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;text
 .steps button:disabled{cursor:default;opacity:.7}
 .steps button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
 @media(max-width:640px){.steps .lbl{display:none}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 40px -28px color-mix(in srgb,var(--rose) 50%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 60px -40px #000}
 .panel{display:none}.panel.on{display:block;animation:rise .45s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.panel.on{animation:none}*{transition:none!important}}
-h2{font-weight:400;font-size:26px;line-height:1.15;margin:0 0 4px}
+h2{font-family:var(--serif);color:var(--ink);font-weight:400;font-size:26px;line-height:1.15;margin:0 0 4px}
 .hint{color:var(--soft);font-size:15px;margin:0 0 22px}
 fieldset{border:0;padding:0;margin:0}
 fieldset[disabled]{display:none}
@@ -74,19 +77,19 @@ fieldset[disabled]{display:none}
 .full-tile span{background:var(--blush)}
 .svc{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
 .svc.first{border-top:0;padding-top:0;margin-top:0}
-.svc legend{font-weight:400;font-size:19px;padding:0;margin-bottom:12px;color:var(--rose)}
+.svc legend{font-family:var(--serif);font-weight:400;font-size:21px;padding:0;margin-bottom:12px;color:var(--rose)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
 .full{grid-column:1/-1}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 .f{margin-bottom:18px}
-label,.q{display:block;font-weight:400;font-size:15px;margin-bottom:6px}
+label,.q{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:6px}
 .req{color:var(--rose)}
 .small{font-size:13px;color:var(--soft);margin:5px 0 0}
-input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;font:300 16px/1.4 "Jost",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 18%,transparent)}
-input[type=file]{font:300 15px "Jost",sans-serif;color:var(--soft);width:100%}
-input[type=file]::file-selector-button{font:400 14px "Jost",sans-serif;border:1px solid var(--line);background:var(--blush);color:var(--ink);border-radius:999px;padding:9px 16px;margin-right:10px;cursor:pointer}
+input[type=file]{font:400 15px var(--sans);color:var(--soft);width:100%}
+input[type=file]::file-selector-button{font:400 14px var(--sans);border:1px solid var(--line);background:var(--blush);color:var(--ink);border-radius:999px;padding:9px 16px;margin-right:10px;cursor:pointer}
 .bad{border-color:var(--bad)!important}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips.bad span{border-color:var(--bad)}
@@ -117,14 +120,15 @@ input[type=file]::file-selector-button{font:400 14px "Jost",sans-serif;border:1p
 .review dt{color:var(--soft)}
 .review dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 @media(max-width:600px){.review dl{grid-template-columns:minmax(0,1fr)}.review dd{margin-bottom:8px}}
-.edit{font:400 14px "Jost",sans-serif;background:none;border:0;color:var(--rose);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.edit{font:400 14px var(--sans);background:none;border:0;color:var(--rose);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
-.btn{font:400 16px "Jost",sans-serif;border-radius:999px;min-height:48px;padding:0 26px;cursor:pointer;border:1px solid var(--rose);transition:transform .2s,box-shadow .2s}
+.btn{font:600 15px var(--sans);border-radius:999px;min-height:50px;padding:0 26px;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px var(--rose)}
 .btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 .primary{background:var(--rose);color:var(--rose-ink)}
-.ghost{background:var(--blush);color:var(--rose)}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--rose)}
 .ghost[hidden]{display:inline-block;visibility:hidden}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
 .saved{font-size:13px;color:var(--soft)}
