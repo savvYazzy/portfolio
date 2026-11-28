@@ -248,22 +248,6 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 .side .chips li:hover{background:var(--card2);color:var(--ink)}
 .tl li:nth-child(5n+1) .yr{color:#f5b9c9}.tl li:nth-child(5n+2) .yr{color:#bdb8f2}.tl li:nth-child(5n+3) .yr{color:#a9cdf2}.tl li:nth-child(5n+4) .yr{color:#f8cba6}.tl li:nth-child(5n) .yr{color:#f3e1a1}
 .tl .org{margin-bottom:0}
-.pink{background:var(--blush);color:#4a3a44}
-.pink h2,.pink h3{color:var(--dark)}
-.pink p{color:#4a3a44}
-.pink .ways span{color:#5e4250}
-.pink .ways a,.pink .ways b{color:var(--dark)}
-.pink .ways a{background-image:linear-gradient(var(--dark),var(--dark))}
-.pink .social a{background:rgba(255,255,255,.55);color:var(--dark)}
-.pink .social a:hover{background:#fff;color:var(--dark)}
-.pink .form{background:#fff}
-.pink .form label{color:#4a3a44}
-.pink input,.pink select,.pink textarea{background-color:#fbf3f6;border-color:#efd9e1;color:var(--dark)}
-.pink input:focus,.pink select:focus,.pink textarea:focus{border-color:var(--dark);box-shadow:0 0 0 4px rgba(37,39,52,.08)}
-.pink .btn{background:var(--dark);color:#fff}
-.pink .btn:hover{box-shadow:0 12px 26px -10px rgba(37,39,52,.55)}
-.pink .status{color:var(--dark)}
-.pink :focus-visible{outline-color:var(--dark)}
 .cursor.dk{border-color:var(--dark)}
 .cursor.dk.big{background:rgba(37,39,52,.1)}
 .pack{padding:0;background:var(--card);box-shadow:none}
@@ -293,6 +277,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 .cur button{font:500 14px var(--sans);color:var(--text);background:none;border:0;border-radius:999px;padding:8px 18px;min-height:38px;cursor:pointer;transition:background .25s,color .25s}
 .cur button[aria-pressed="true"]{background:var(--blush);color:var(--dark)}
 .cur button:hover:not([aria-pressed="true"]){color:var(--ink)}
+/* contact panel */
 #contact .cpanel{position:relative;overflow:hidden;background:#33313f;border:1px solid rgba(245,185,201,.18);border-radius:44px;padding:clamp(28px,5vw,64px);box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
 #contact .cb1,#contact .cb2{position:absolute;border-radius:50%;pointer-events:none}
 #contact .cb1{width:360px;height:360px;background:rgba(245,185,201,.08);right:-120px;top:-150px}
@@ -464,13 +449,13 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
       </article>
     </div>
     <div class="steps reveal">
-      <h3>How we'll work <em>together</em></h3>
+      <h3>How it <em>works</em></h3>
       <ol class="flow">
-        <li><span class="bub" aria-hidden="true"></span><b>Chat</b><span class="txt">Tell me all about your business, your customers and your big ideas.</span></li>
-        <li><span class="bub" aria-hidden="true"></span><b>Your brief</b><span class="txt">I'll send you a simple doc listing what I need, like your photos, wording or goals. Once you send it back, I get started.</span></li>
-        <li><span class="bub" aria-hidden="true"></span><b>Design</b><span class="txt">You see the first ideas, and we fine-tune them together until you love them.</span></li>
-        <li><span class="bub" aria-hidden="true"></span><b>Create</b><span class="txt">I bring it all to life, from brand files and websites to ads and social pages, and check every detail.</span></li>
-        <li><span class="bub" aria-hidden="true"></span><b>Launch</b><span class="txt">Everything goes live! You get all your files, and I'll show you how to manage things yourself.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Chat</b><span class="txt">We talk through your business, goals and budget.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Brief</b><span class="txt">I send a short checklist of what I need from you.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Design</b><span class="txt">You review the first designs and share your feedback.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Create</b><span class="txt">I build everything and polish every detail.</span></li>
+        <li><span class="bub" aria-hidden="true"></span><b>Launch</b><span class="txt">Your project goes live and you receive all your files.</span></li>
       </ol>
     </div>
   </div>
@@ -554,7 +539,7 @@ select{appearance:none;cursor:pointer;padding-right:46px;background:var(--bg) ur
 <script>
 {
 const d=document;
-// Projects: add img:'path/to/screenshot.png' to show a real screenshot over the drawn thumbnail
+// projects
 const P=[
   {t:'Luma Psychology',s:'Psychology practice, Calgary',d:'A calming brand built around a lamp-and-chair logo, and a custom WordPress site where clients can book online through Jane.',tags:['Brand identity','Logo','Custom WordPress'],cat:'brand web',k:'luma',c:'#efd5d8',u:'https://lumapsychology.ca',img:'assets/images/project/luma-psychology.webp',feat:1},
   {t:'IntegriMark',s:'Home renovation contractor, Hamilton',d:'A new website and marketing refresh through the Canada Digital Adoption Program, with faster pages and stronger SEO.',note:'I also set up and ran their Google Ads, with strong results.',tags:['Website redesign','Google Ads','SEO'],cat:'web',k:'web',c:'#a9cdf2',u:'https://integrimark.ca',img:'assets/images/project/integrimark.webp'},
@@ -631,7 +616,7 @@ form.addEventListener('submit',async e=>{
 
 d.getElementById('yr').textContent=new Date().getFullYear();
 
-// hover and motion extras: only for a mouse, and never when reduced motion is on
+// hover effects (mouse only)
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(fine){
   const h1=d.querySelector('h1'),name=h1.textContent;
@@ -664,7 +649,6 @@ if(fine){
   addEventListener('pointermove',e=>{
     if(!cu.classList.contains('on')){cx=tx=e.clientX;cy=ty=e.clientY}
     tx=e.clientX;ty=e.clientY;cu.classList.add('on');
-    cu.classList.toggle('dk',!!e.target.closest('.pink'));
     cu.classList.toggle('big',!!e.target.closest('a,button,.chips li,.stk,.pack,.flow li'));
     if(!raf)raf=requestAnimationFrame(loop);
   },{passive:true});
