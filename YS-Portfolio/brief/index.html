@@ -607,6 +607,17 @@ form.addEventListener('keydown', e => {
 });
 
 restore();
+try {
+  const want = new URLSearchParams(location.search).get('service');
+  if (want) {
+    form.querySelectorAll('[name=services]').forEach(c => { c.checked = false; });
+    const pick = [...form.querySelectorAll('[name=services]')].find(c => c.value === want);
+    if (pick) {
+      pick.checked = true;
+      if (pick.id === 'allSvc') form.querySelectorAll('[data-svc=web],[data-svc=store],[data-svc=brand],[data-svc=social],[data-svc=ads],[data-svc=seo]').forEach(c => { c.checked = true; });
+    }
+  }
+} catch (e) {}
 syncServices();
 show(0);
 }
