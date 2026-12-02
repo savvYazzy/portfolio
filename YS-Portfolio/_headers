@@ -10,3 +10,11 @@
 
 /assets/images/share/*
   Access-Control-Allow-Origin: *
+
+/start.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/start
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

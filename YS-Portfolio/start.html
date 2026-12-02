@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Project kickoff | Yasmine Salim</title>
+<meta name="theme-color" content="#252734">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:'Quicksand';src:url(/assets/fonts/quicksand.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#252734;--card:#2e303d;--card2:#343646;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--mint:#9fdcb4;--serif:'Fraunces',Georgia,serif;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blush)}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top,.foot{padding:16px max(5vw,18px)}
+.top .wrap,.foot .wrap{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
+.mark{display:block;height:46px;width:auto}
+.foot{border-top:1px solid var(--line)}
+.foot p{margin:0;font-size:14px;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px) 72px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--ink);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.5vw,52px)}
+h1 em{font-style:italic;color:var(--blush)}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--ink);opacity:.9;margin:14px 0 26px;max-width:620px}
+.card{background:var(--card);border-radius:26px;padding:clamp(22px,3.4vw,38px)}
+
+/* access code */
+.gate{max-width:520px;margin:6vh auto 0;text-align:center}
+.gate .card{margin-top:26px;text-align:left}
+.gate label{display:block;color:var(--ink);margin-bottom:8px}
+.gate .row{display:flex;gap:10px;flex-wrap:wrap}
+.gate .row input{flex:1 1 200px;letter-spacing:.12em;text-transform:uppercase}
+.err{color:#f5a3a3;font-size:15px;margin:10px 0 0;min-height:1.4em}
+.small{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+
+/* fields */
+input,select,textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:rgba(20,20,30,.28);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;min-height:50px;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--blush);box-shadow:0 0 0 4px rgba(245,185,201,.13)}
+textarea{resize:vertical;min-height:96px}
+input[type=file]{padding:11px 14px;cursor:pointer}
+input[type=file]::file-selector-button{font:500 14px var(--sans);border:0;border-radius:99px;padding:7px 14px;margin-right:12px;background:var(--blush);color:#252734;cursor:pointer}
+input[type=date]{color-scheme:dark}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--blush);color:#252734;font:500 16px var(--sans);cursor:pointer;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+
+/* steps */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 14px;margin-bottom:6px}
+.bar-t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px;gap:12px}
+.bar-t b{color:var(--ink);font-weight:500}
+.track{height:8px;border-radius:99px;background:var(--card)}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blush),#bdb8f2);transition:width .4s ease}
+.sec,.step0{background:var(--card);border-radius:26px;padding:clamp(22px,3.4vw,38px)}
+.sec-h{display:flex;align-items:baseline;gap:12px}
+.num{font:500 14px var(--sans);color:#252734;background:var(--blush);border-radius:99px;padding:2px 10px;flex:none;transform:translateY(-4px)}
+.sec h2,.step0 h2{font-size:clamp(28px,3.4vw,34px)}
+.intro{margin:8px 0 22px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.f{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0}
+.f.w,.grid>.note,.grid>.sub,.grid>.scale{grid-column:1/-1}
+.f label,.f legend{color:var(--ink);font-size:15.5px;padding:0}
+.f legend{margin-bottom:6px}
+.f b{color:var(--blush);font-weight:500}
+.hint{font-size:14px;color:var(--muted);margin-top:-2px;line-height:1.5}
+.sub{font-size:22px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.note{margin:0;padding:14px 18px;border-radius:18px;background:rgba(169,205,242,.08);color:var(--text);font-size:15px;max-width:none}
+.note.key{background:rgba(159,220,180,.1);box-shadow:inset 0 0 0 1px rgba(159,220,180,.25)}
+.note b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input,.pick input,.dot input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:99px;background:rgba(20,20,30,.28);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;color:var(--text);transition:background .2s,box-shadow .2s,color .2s}
+.chip:hover span{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.chip input:checked+span{background:var(--blush);color:#252734;box-shadow:none}
+.chip input:focus-visible+span{outline:2px solid var(--blush);outline-offset:3px}
+.other{margin-top:8px}
+.scale{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:12px;font-size:15px}
+.scale>span:last-child{text-align:right}
+.dots{display:flex;justify-content:space-between;align-items:center;position:relative;padding:0 4px}
+.dots::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;background:var(--line)}
+.dot{position:relative;cursor:pointer;padding:6px}
+.dot span{display:block;width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--muted);transition:transform .2s,background .2s}
+.dot input:checked+span{background:var(--blush);box-shadow:none;transform:scale(1.2)}
+.dot input:focus-visible+span{outline:2px solid var(--blush);outline-offset:3px}
+
+/* service picker */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 8px}
+.pick{position:relative;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:64px;padding:12px 18px;border-radius:18px;background:rgba(20,20,30,.28);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,box-shadow .2s}
+.pick b{font-weight:500;color:var(--ink)}
+.pick input:checked+span{background:var(--c);box-shadow:none}
+.pick input:checked+span b{color:#252734}
+.pick input:focus-visible+span{outline:2px solid var(--c);outline-offset:3px}
+.bundle{display:inline-flex;margin-top:4px;background:none;border:0;color:var(--mint);font:500 15px var(--sans);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.tips{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
+.tips li{position:relative;padding-left:22px;font-size:15.5px}
+.tips li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--mint)}
+
+.nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:22px}
+.saved{font-size:14px;color:var(--muted);text-align:center}
+#next,#send{grid-column:3}
+@media(max-width:640px){.nav{grid-template-columns:auto auto}.saved{grid-column:1/-1;grid-row:1}#back{grid-row:2;justify-self:start}#next,#send{grid-column:2;grid-row:2;justify-self:end}}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin-top:4px;cursor:pointer}
+.consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--blush)}
+.status{margin:14px 0 0;font-size:15px}
+.status.bad{color:#f5a3a3}
+.done{text-align:center}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 18px}
+.done ol{text-align:left;max-width:520px;margin:20px auto 0;padding-left:1.2em}
+.done li{margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:72px 1fr 72px;gap:6px;font-size:14px}.dot span{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Yasmine Salim, home"><img class="mark" src="/assets/images/logo/logo.svg" alt="Yasmine Salim" width="55" height="46"></a></div></header>
+<main>
+
+<div class="gate" id="gate">
+  <h1>Welcome <em>aboard</em></h1>
+  <p class="lead" style="margin-left:auto;margin-right:auto">This is for clients who have booked a project. Enter the access code I sent you to begin.</p>
+  <form class="card" id="gate-form" autocomplete="off">
+    <label for="code">Access code</label>
+    <div class="row"><input id="code" autocapitalize="characters" spellcheck="false" required><button class="btn" type="submit">Open <span aria-hidden="true">→</span></button></div>
+    <p class="err" id="gate-err" role="alert"></p>
+    <p class="small">Don't have a code? <a href="/#contact">Send me a message</a> and I'll get you one.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="bar" id="bar"><div class="bar-t"><span id="bar-label"><b>Getting started</b></span><span id="bar-count"></span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+
+  <form id="onboard" name="onboarding" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="onboarding">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="services">
+
+    <section class="step0" data-for="all" id="s-start">
+      <h2>Let's get you <em style="font-style:italic;color:var(--blush)">started</em></h2>
+      <p class="intro">Pick what we're working on together. You'll only see questions for what you choose.</p>
+      <div class="picks" id="picks"><label class="pick" style="--c:#f5b9c9"><input type="checkbox" data-v="brand"><span><b>Brand kit</b></span></label><label class="pick" style="--c:#bdb8f2"><input type="checkbox" data-v="website"><span><b>Website</b></span></label><label class="pick" style="--c:#a9cdf2"><input type="checkbox" data-v="store"><span><b>Online store</b></span></label><label class="pick" style="--c:#f3e1a1"><input type="checkbox" data-v="ads"><span><b>Google Ads</b></span></label><label class="pick" style="--c:#f8cba6"><input type="checkbox" data-v="social"><span><b>Social media setup</b></span></label></div>
+      <button class="bundle" type="button" id="bundle">I booked Launch &amp; grow</button>
+      <p class="err" id="pick-err" role="alert"></p>
+      <ul class="tips">
+        <li>Already sent your project brief? You won't be asked any of that again. This is just the details I need to start.</li>
+        <li>Most answers are a quick tap. Skip anything you're not sure about, and we'll cover it together.</li>
+        <li>Your answers save on this device as you go, so you can finish later.</li>
+        <li>Never type passwords or card details. Where I need access to an account, you'll invite me instead.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s-about-you" data-for="all"><div class="sec-h"><span class="num"></span><h2>About you</h2></div><p class="intro">Just enough to match this with your project brief.</p><div class="grid"><div class="f"><label for="q1">Your full name <b>*</b></label><input id="q1" name="name" type="text" required autocomplete="name"></div><div class="f"><label for="q2">Email <b>*</b></label><input id="q2" name="email" type="email" required autocomplete="email"></div><div class="f w"><label for="q3">Business name, exactly as it should appear <b>*</b></label><span class="hint">Check spelling, capitals and spacing.</span><input id="q3" name="business-name" type="text" required></div><div class="f"><label for="q4">Package and quote we agreed on</label><input id="q4" name="package" type="text" placeholder="e.g. Website, $1,500 CAD"></div><div class="f"><label for="q5">Best days and times to reach you</label><input id="q5" name="contact-times" type="text" placeholder="e.g. weekdays after 2pm"></div><div class="f w"><label for="q6">Anyone else to keep in the loop?</label><span class="hint">Names and emails.</span><input id="q6" name="cc" type="text"></div></div></section><section class="sec" id="s-business-details" data-for="all"><div class="sec-h"><span class="num"></span><h2>Business details</h2></div><p class="intro">The practical details that go on your site, profiles and ads.</p><div class="grid"><div class="f"><label for="q7">Legal or registered name, if different</label><input id="q7" name="legal-name" type="text"></div><div class="f"><label for="q8">Business phone to show publicly</label><input id="q8" name="public-phone" type="tel"></div><div class="f"><label for="q9">Business email to show publicly</label><input id="q9" name="public-email" type="email"></div><div class="f"><label for="q10">Business address</label><span class="hint">Where customers visit, if they do.</span><input id="q10" name="address" type="text" autocomplete="street-address"></div><fieldset class="f w"><legend>Show your address publicly?</legend><div class="chips"><label class="chip"><input type="radio" name="address-public" value="Yes, full address"><span>Yes, full address</span></label><label class="chip"><input type="radio" name="address-public" value="City only"><span>City only</span></label><label class="chip"><input type="radio" name="address-public" value="No, I go to my customers"><span>No, I go to my customers</span></label><label class="chip"><input type="radio" name="address-public" value="Online only"><span>Online only</span></label></div></fieldset><div class="f w"><label for="q11">Areas you serve</label><input id="q11" name="service-areas" type="text" placeholder="Cities, regions, or Canada-wide / UAE-wide / worldwide"></div><div class="f w"><label for="q12">Business hours</label><textarea id="q12" name="hours" rows="2" placeholder="e.g. Mon–Fri 9–5, Sat 10–2, closed Sunday"></textarea></div><div class="f w"><label for="q13">Your products or services, with prices</label><span class="hint">Everything you offer, with starting prices. I use this for your website and ads.</span><textarea id="q13" name="services-list" rows="5"></textarea></div><div class="f w"><label for="q14">Which one matters most right now?</label><span class="hint">The one that brings in the most money or that you most want to grow.</span><input id="q14" name="top-service" type="text"></div><div class="f w"><label for="q15">Why do customers choose you over others?</label><textarea id="q15" name="why-you" rows="2"></textarea></div><div class="f w"><label for="q16">Trust builders</label><span class="hint">Years of experience, certifications, licences, awards, memberships, guarantees.</span><textarea id="q16" name="trust" rows="3"></textarea></div><div class="f w"><label for="q17">Reviews or testimonials</label><span class="hint">Paste a few, or link to your Google or Facebook reviews.</span><textarea id="q17" name="reviews" rows="3"></textarea></div><div class="f w"><label for="q18">Rules for your industry</label><span class="hint">Anything you must or must not say: licence numbers, disclaimers, regulated titles, health or money claims.</span><textarea id="q18" name="industry-rules" rows="2"></textarea></div><fieldset class="f w" data-group="languages"><legend>Languages your customers speak</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="English"><span>English</span></label><label class="chip"><input type="checkbox" data-v="Arabic"><span>Arabic</span></label><label class="chip"><input type="checkbox" data-v="French"><span>French</span></label></div><input type="hidden" name="languages"><input class="other" id="q19" name="languages-other" aria-label="Languages your customers speak: other" placeholder="Other (type here)"></fieldset><div class="f w"><label for="q20">How will we know this project worked?</label><input id="q20" name="success" type="text" placeholder="e.g. 10 new bookings a month"></div></div></section><section class="sec" id="s-brand-details" data-for="brand"><div class="sec-h"><span class="num"></span><h2>Brand details</h2></div><p class="intro">The finer points that shape your logo.</p><div class="grid"><div class="f w"><label for="q21">If you have a logo now, what should stay or go?</label><span class="hint">Colours or symbols people already know you by.</span><textarea id="q21" name="current-logo-thoughts" rows="2"></textarea></div><div class="f w"><label for="q22">Name exactly as it should appear in the logo</label><input id="q22" name="logo-name" type="text"></div><fieldset class="f w"><legend>Include your tagline in the logo?</legend><div class="chips"><label class="chip"><input type="radio" name="logo-tagline" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="logo-tagline" value="No"><span>No</span></label><label class="chip"><input type="radio" name="logo-tagline" value="Show me both"><span>Show me both</span></label></div></fieldset><fieldset class="f w"><legend>Do you need an Arabic version of your name?</legend><div class="chips"><label class="chip"><input type="radio" name="arabic-logo" value="No"><span>No</span></label><label class="chip"><input type="radio" name="arabic-logo" value="Yes, I have the Arabic spelling"><span>Yes, I have the Arabic spelling</span></label><label class="chip"><input type="radio" name="arabic-logo" value="Yes, please help with it"><span>Yes, please help with it</span></label></div></fieldset><div class="f w"><label for="q23">Arabic spelling of your business name</label><input id="q23" name="arabic-name" type="text"></div><h3 class="sub">Slide toward the side that fits you best</h3><div class="scale"><span>Modern</span><div class="dots"><label class="dot"><input type="radio" name="feel-modern-classic" value="1" aria-label="Modern to Classic: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-modern-classic" value="2" aria-label="Modern to Classic: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-modern-classic" value="3" aria-label="Modern to Classic: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-modern-classic" value="4" aria-label="Modern to Classic: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-modern-classic" value="5" aria-label="Modern to Classic: 5 of 5"><span></span></label></div><span>Classic</span></div><div class="scale"><span>Playful</span><div class="dots"><label class="dot"><input type="radio" name="feel-playful-serious" value="1" aria-label="Playful to Serious: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-playful-serious" value="2" aria-label="Playful to Serious: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-playful-serious" value="3" aria-label="Playful to Serious: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-playful-serious" value="4" aria-label="Playful to Serious: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-playful-serious" value="5" aria-label="Playful to Serious: 5 of 5"><span></span></label></div><span>Serious</span></div><div class="scale"><span>Soft</span><div class="dots"><label class="dot"><input type="radio" name="feel-soft-bold" value="1" aria-label="Soft to Bold: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-soft-bold" value="2" aria-label="Soft to Bold: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-soft-bold" value="3" aria-label="Soft to Bold: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-soft-bold" value="4" aria-label="Soft to Bold: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-soft-bold" value="5" aria-label="Soft to Bold: 5 of 5"><span></span></label></div><span>Bold</span></div><div class="scale"><span>Affordable</span><div class="dots"><label class="dot"><input type="radio" name="feel-affordable-luxury" value="1" aria-label="Affordable to Luxury: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-affordable-luxury" value="2" aria-label="Affordable to Luxury: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-affordable-luxury" value="3" aria-label="Affordable to Luxury: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-affordable-luxury" value="4" aria-label="Affordable to Luxury: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-affordable-luxury" value="5" aria-label="Affordable to Luxury: 5 of 5"><span></span></label></div><span>Luxury</span></div><div class="scale"><span>Simple</span><div class="dots"><label class="dot"><input type="radio" name="feel-simple-detailed" value="1" aria-label="Simple to Detailed: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-simple-detailed" value="2" aria-label="Simple to Detailed: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-simple-detailed" value="3" aria-label="Simple to Detailed: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-simple-detailed" value="4" aria-label="Simple to Detailed: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-simple-detailed" value="5" aria-label="Simple to Detailed: 5 of 5"><span></span></label></div><span>Detailed</span></div><div class="scale"><span>Calm</span><div class="dots"><label class="dot"><input type="radio" name="feel-calm-energetic" value="1" aria-label="Calm to Energetic: 1 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-calm-energetic" value="2" aria-label="Calm to Energetic: 2 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-calm-energetic" value="3" aria-label="Calm to Energetic: 3 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-calm-energetic" value="4" aria-label="Calm to Energetic: 4 of 5"><span></span></label><label class="dot"><input type="radio" name="feel-calm-energetic" value="5" aria-label="Calm to Energetic: 5 of 5"><span></span></label></div><span>Energetic</span></div><div class="f w"><label for="q24">Ideas or symbols to include</label><textarea id="q24" name="logo-include" rows="2"></textarea></div><div class="f w"><label for="q25">Anything to avoid</label><span class="hint">Symbols, styles, or anything that looks too close to a competitor.</span><textarea id="q25" name="logo-avoid" rows="2"></textarea></div><div class="f w"><label for="q26">Brand colours you must keep, if any</label><input id="q26" name="colours-keep" type="text" placeholder="Colour codes like #F5B9C9 if you have them"></div><fieldset class="f w" data-group="font-styles"><legend>Font styles you like</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="Elegant serif"><span>Elegant serif</span></label><label class="chip"><input type="checkbox" data-v="Clean and modern"><span>Clean and modern</span></label><label class="chip"><input type="checkbox" data-v="Rounded and friendly"><span>Rounded and friendly</span></label><label class="chip"><input type="checkbox" data-v="Handwritten or script"><span>Handwritten or script</span></label><label class="chip"><input type="checkbox" data-v="Bold and strong"><span>Bold and strong</span></label><label class="chip"><input type="checkbox" data-v="Not sure"><span>Not sure</span></label></div><input type="hidden" name="font-styles"></fieldset><div class="f w"><label for="q27">Brands or styles you don&#x27;t like</label><textarea id="q27" name="brands-dislike" rows="2"></textarea></div><fieldset class="f w" data-group="logo-uses"><legend>Where will your logo be used?</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="Website"><span>Website</span></label><label class="chip"><input type="checkbox" data-v="Social media"><span>Social media</span></label><label class="chip"><input type="checkbox" data-v="Signage or storefront"><span>Signage or storefront</span></label><label class="chip"><input type="checkbox" data-v="Business cards"><span>Business cards</span></label><label class="chip"><input type="checkbox" data-v="Packaging or labels"><span>Packaging or labels</span></label><label class="chip"><input type="checkbox" data-v="Uniforms or embroidery"><span>Uniforms or embroidery</span></label><label class="chip"><input type="checkbox" data-v="Vehicle"><span>Vehicle</span></label><label class="chip"><input type="checkbox" data-v="Flyers and print"><span>Flyers and print</span></label><label class="chip"><input type="checkbox" data-v="Merch"><span>Merch</span></label><label class="chip"><input type="checkbox" data-v="Menus or price lists"><span>Menus or price lists</span></label></div><input type="hidden" name="logo-uses"><input class="other" id="q28" name="logo-uses-other" aria-label="Where will your logo be used?: other" placeholder="Other (type here)"></fieldset><div class="f w"><label for="q29">Business card details</label><span class="hint">If you're getting cards: name, title, phone, email, website and address for each person.</span><textarea id="q29" name="card-details" rows="3"></textarea></div><fieldset class="f w"><legend>Have you checked your business name is free to use?</legend><span class="hint">I can't give legal advice, but it's worth checking with your trademark office before we design.</span><div class="chips"><label class="chip"><input type="radio" name="name-checked" value="Yes, it&#x27;s registered"><span>Yes, it&#x27;s registered</span></label><label class="chip"><input type="radio" name="name-checked" value="Not yet"><span>Not yet</span></label><label class="chip"><input type="radio" name="name-checked" value="Not sure"><span>Not sure</span></label></div></fieldset><div class="f w"><label for="q30">Cultural or religious things to keep in mind</label><textarea id="q30" name="cultural" rows="2"></textarea></div></div></section><section class="sec" id="s-website-details" data-for="website store"><div class="sec-h"><span class="num"></span><h2>Website details</h2></div><p class="intro">What I need to set up and build your site.</p><div class="grid"><p class="note key">Please <b>never type passwords or card details here</b>. For any account I need, invite <b>ysalim@uwo.ca</b> as a user or manager instead. I&rsquo;ll send you simple steps.</p><fieldset class="f w"><legend>Platform</legend><div class="chips"><label class="chip"><input type="radio" name="platform" value="WordPress"><span>WordPress</span></label><label class="chip"><input type="radio" name="platform" value="Shopify"><span>Shopify</span></label><label class="chip"><input type="radio" name="platform" value="Custom-coded"><span>Custom-coded</span></label><label class="chip"><input type="radio" name="platform" value="No preference, recommend one"><span>No preference, recommend one</span></label></div></fieldset><div class="f"><label for="q31">Your domain, or names you&#x27;d like</label><input id="q31" name="domain" type="text" placeholder="yourbusiness.com"></div><div class="f"><label for="q32">Where was your domain bought?</label><input id="q32" name="registrar" type="text" placeholder="GoDaddy, Namecheap, Squarespace, Wix…"></div><div class="f"><label for="q33">Hosting company, if you have one</label><input id="q33" name="hosting-provider" type="text"></div><fieldset class="f w"><legend>Business email</legend><div class="chips"><label class="chip"><input type="radio" name="business-email" value="Google Workspace"><span>Google Workspace</span></label><label class="chip"><input type="radio" name="business-email" value="Microsoft 365"><span>Microsoft 365</span></label><label class="chip"><input type="radio" name="business-email" value="Email from my host"><span>Email from my host</span></label><label class="chip"><input type="radio" name="business-email" value="Gmail or Hotmail for now"><span>Gmail or Hotmail for now</span></label><label class="chip"><input type="radio" name="business-email" value="Please set one up"><span>Please set one up</span></label></div></fieldset><div class="f"><label for="q34">Booking system you use, if any</label><input id="q34" name="booking-system" type="text" placeholder="Calendly, Jane, Square, Fresha, Acuity…"></div><div class="f"><label for="q35">Newsletter tool, if any</label><input id="q35" name="newsletter-tool" type="text" placeholder="Mailchimp, Klaviyo…"></div><div class="f"><label for="q36">Where should website messages go?</label><span class="hint">The email for contact form submissions.</span><input id="q36" name="form-email" type="email"></div><div class="f w"><label for="q37">Team members to feature</label><span class="hint">Names, roles and short bios. Put headshots in your shared folder.</span><textarea id="q37" name="team" rows="3"></textarea></div><div class="f w"><label for="q38">Logo, colours and fonts</label><span class="hint">If I'm not designing your brand: where are your logo files, and what are your colours and fonts?</span><textarea id="q38" name="brand-assets" rows="2"></textarea></div><div class="f w"><label for="q39">Websites or styles you don&#x27;t like</label><textarea id="q39" name="sites-dislike" rows="2"></textarea></div><div class="f w"><label for="q40">Pages on your current site that must keep working</label><span class="hint">Popular pages, or links printed on flyers, so nothing breaks.</span><textarea id="q40" name="keep-urls" rows="2"></textarea></div><fieldset class="f w"><legend>Privacy policy and terms</legend><div class="chips"><label class="chip"><input type="radio" name="legal-pages" value="I have them"><span>I have them</span></label><label class="chip"><input type="radio" name="legal-pages" value="Please add basic ones"><span>Please add basic ones</span></label><label class="chip"><input type="radio" name="legal-pages" value="Not sure"><span>Not sure</span></label></div></fieldset><div class="f w"><label for="q41">Accessibility needs</label><input id="q41" name="accessibility" type="text" placeholder="Anything your customers need, like large text"></div></div></section><section class="sec" id="s-store-details" data-for="store"><div class="sec-h"><span class="num"></span><h2>Store details</h2></div><p class="intro">Products, payments, shipping and policies.</p><div class="grid"><div class="f w"><label for="q42">Product categories</label><input id="q42" name="categories" type="text" placeholder="e.g. skincare, gift sets, accessories"></div><fieldset class="f w"><legend>Product details</legend><span class="hint">For each product: name, description, price, sizes or colours, SKU, weight and stock count.</span><div class="chips"><label class="chip"><input type="radio" name="product-data" value="I have a spreadsheet ready"><span>I have a spreadsheet ready</span></label><label class="chip"><input type="radio" name="product-data" value="Send me a template"><span>Send me a template</span></label><label class="chip"><input type="radio" name="product-data" value="Please help me put it together"><span>Please help me put it together</span></label></div></fieldset><fieldset class="f w" data-group="currencies"><legend>Currencies</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="CAD"><span>CAD</span></label><label class="chip"><input type="checkbox" data-v="AED"><span>AED</span></label><label class="chip"><input type="checkbox" data-v="USD"><span>USD</span></label></div><input type="hidden" name="currencies"><input class="other" id="q43" name="currencies-other" aria-label="Currencies: other" placeholder="Other (type here)"></fieldset><fieldset class="f w"><legend>Shipping prices</legend><div class="chips"><label class="chip"><input type="radio" name="shipping-rates" value="Flat rate"><span>Flat rate</span></label><label class="chip"><input type="radio" name="shipping-rates" value="Free over a set amount"><span>Free over a set amount</span></label><label class="chip"><input type="radio" name="shipping-rates" value="Calculated by the carrier"><span>Calculated by the carrier</span></label><label class="chip"><input type="radio" name="shipping-rates" value="Local delivery fee"><span>Local delivery fee</span></label><label class="chip"><input type="radio" name="shipping-rates" value="Pickup only"><span>Pickup only</span></label><label class="chip"><input type="radio" name="shipping-rates" value="Not sure"><span>Not sure</span></label></div></fieldset><div class="f w"><label for="q44">Shipping details</label><span class="hint">Carriers you use, delivery times, free-shipping amount, packaging.</span><textarea id="q44" name="shipping-details" rows="2"></textarea></div><fieldset class="f w"><legend>Payment account</legend><span class="hint">Accounts like Stripe, Shopify Payments or PayPal must be in your business name. You create it, I connect it.</span><div class="chips"><label class="chip"><input type="radio" name="payment-account" value="I have one set up"><span>I have one set up</span></label><label class="chip"><input type="radio" name="payment-account" value="I&#x27;ll create one"><span>I&#x27;ll create one</span></label><label class="chip"><input type="radio" name="payment-account" value="Not sure what I need"><span>Not sure what I need</span></label></div></fieldset><fieldset class="f w"><legend>Sales tax</legend><div class="chips"><label class="chip"><input type="radio" name="tax" value="Registered for GST/HST"><span>Registered for GST/HST</span></label><label class="chip"><input type="radio" name="tax" value="Registered for UAE VAT"><span>Registered for UAE VAT</span></label><label class="chip"><input type="radio" name="tax" value="Not registered"><span>Not registered</span></label><label class="chip"><input type="radio" name="tax" value="Not sure"><span>Not sure</span></label></div></fieldset><div class="f"><label for="q45">Tax registration number, if any</label><span class="hint">Shown on invoices and receipts.</span><input id="q45" name="tax-number" type="text"></div><div class="f w"><label for="q46">Returns, refunds and exchanges</label><span class="hint">How many days, what condition, who pays return shipping, any final-sale items.</span><textarea id="q46" name="returns" rows="3"></textarea></div><div class="f w"><label for="q47">Discount codes or offers for launch</label><textarea id="q47" name="launch-offers" rows="2"></textarea></div><fieldset class="f w" data-group="store-extras"><legend>Store extras</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="Customer accounts"><span>Customer accounts</span></label><label class="chip"><input type="checkbox" data-v="Product reviews"><span>Product reviews</span></label><label class="chip"><input type="checkbox" data-v="Wishlist"><span>Wishlist</span></label><label class="chip"><input type="checkbox" data-v="Abandoned cart emails"><span>Abandoned cart emails</span></label><label class="chip"><input type="checkbox" data-v="Gift cards"><span>Gift cards</span></label><label class="chip"><input type="checkbox" data-v="Stock alerts"><span>Stock alerts</span></label></div><input type="hidden" name="store-extras"><input class="other" id="q48" name="store-extras-other" aria-label="Store extras: other" placeholder="Other (type here)"></fieldset><div class="f"><label for="q49">Who packs and ships orders?</label><input id="q49" name="fulfilment" type="text"></div><div class="f"><label for="q50">Email for new order alerts</label><input id="q50" name="order-email" type="email"></div><div class="f w"><label for="q51">Do you also sell in person?</label><input id="q51" name="pos" type="text" placeholder="e.g. Square or Shopify POS, so stock stays in sync"></div><div class="f w"><label for="q52">Products with special rules</label><span class="hint">Age limits, restricted items, made-to-order, pre-orders.</span><textarea id="q52" name="product-rules" rows="2"></textarea></div></div></section><section class="sec" id="s-google-ads-details" data-for="ads"><div class="sec-h"><span class="num"></span><h2>Google Ads details</h2></div><p class="intro">What I need to set up tracking and campaigns.</p><div class="grid"><p class="note key">Please <b>never type passwords or card details here</b>. For any account I need, invite <b>ysalim@uwo.ca</b> as a user or manager instead. I&rsquo;ll send you simple steps.</p><div class="f"><label for="q53">Google Ads customer ID</label><span class="hint">Top right of your Google Ads screen. I'll send a manager request; please accept it.</span><input id="q53" name="ads-id" type="text" placeholder="123-456-7890"></div><p class="note"><b>Billing:</b> you add your own payment card directly in Google Ads, so Google bills you. Please don't send card details to me.</p><div class="f w"><label for="q54">What counts as a win?</label><input id="q54" name="conversion" type="text" placeholder="e.g. a booked appointment, a call over 1 minute, a purchase"></div><div class="f"><label for="q55">Average value of a new customer</label><input id="q55" name="customer-value" type="text" placeholder="e.g. $300 per job"></div><div class="f"><label for="q56">New customers you can handle per month</label><input id="q56" name="capacity" type="text"></div><div class="f"><label for="q57">Enquiries you get per month now (roughly)</label><input id="q57" name="current-leads" type="text"></div><div class="f w"><label for="q58">Services or products to advertise, most important first</label><textarea id="q58" name="ads-services" rows="3"></textarea></div><div class="f w"><label for="q59">Services you don&#x27;t want enquiries for</label><textarea id="q59" name="ads-exclude-services" rows="2"></textarea></div><fieldset class="f w" data-group="ads-languages"><legend>Ad languages</legend><div class="chips"><label class="chip"><input type="checkbox" data-v="English"><span>English</span></label><label class="chip"><input type="checkbox" data-v="Arabic"><span>Arabic</span></label><label class="chip"><input type="checkbox" data-v="French"><span>French</span></label></div><input type="hidden" name="ads-languages"><input class="other" id="q60" name="ads-languages-other" aria-label="Ad languages: other" placeholder="Other (type here)"></fieldset><fieldset class="f w"><legend>When should ads run?</legend><div class="chips"><label class="chip"><input type="radio" name="ads-schedule" value="Anytime"><span>Anytime</span></label><label class="chip"><input type="radio" name="ads-schedule" value="Only when we&#x27;re open"><span>Only when we&#x27;re open</span></label><label class="chip"><input type="radio" name="ads-schedule" value="Custom times"><span>Custom times</span></label></div></fieldset><div class="f"><label for="q61">Custom times, if any</label><input id="q61" name="ads-times" type="text"></div><div class="f"><label for="q62">Phone number for call ads</label><span class="hint">Make sure someone answers it while ads run.</span><input id="q62" name="ads-phone" type="tel"></div><div class="f w"><label for="q63">Searches you don&#x27;t want to show up for</label><textarea id="q63" name="ads-negatives" rows="2" placeholder="e.g. free, jobs, DIY, training, a service you don&#x27;t offer"></textarea></div><div class="f w"><label for="q64">Competitors you see advertising</label><textarea id="q64" name="ads-competitors" rows="2"></textarea></div><div class="f w"><label for="q65">Offers, promotions or busy seasons</label><textarea id="q65" name="ads-offers" rows="2"></textarea></div><div class="f w"><label for="q66">Exact page ads should send people to</label><input id="q66" name="landing-page" type="url" placeholder="https://"></div><fieldset class="f w"><legend>Can I edit that page and add tracking?</legend><div class="chips"><label class="chip"><input type="radio" name="landing-edit" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="landing-edit" value="No, someone else manages it"><span>No, someone else manages it</span></label><label class="chip"><input type="radio" name="landing-edit" value="I need a landing page"><span>I need a landing page</span></label></div></fieldset><div class="f w"><label for="q67">Is your business in a restricted category?</label><span class="hint">Healthcare, legal, financial, alcohol or similar. Google has extra rules and sometimes needs certification.</span><input id="q67" name="ads-restricted" type="text"></div><fieldset class="f w"><legend>Reports</legend><div class="chips"><label class="chip"><input type="radio" name="reporting" value="Weekly"><span>Weekly</span></label><label class="chip"><input type="radio" name="reporting" value="Every two weeks"><span>Every two weeks</span></label><label class="chip"><input type="radio" name="reporting" value="Monthly"><span>Monthly</span></label></div></fieldset><div class="f"><label for="q68">Who approves the ad wording before launch?</label><input id="q68" name="ads-approver" type="text"></div></div></section><section class="sec" id="s-social-media-details" data-for="social"><div class="sec-h"><span class="num"></span><h2>Social media details</h2></div><p class="intro">For setting up your profiles and designs.</p><div class="grid"><p class="note key">Please <b>never type passwords or card details here</b>. For any account I need, invite <b>ysalim@uwo.ca</b> as a user or manager instead. I&rsquo;ll send you simple steps.</p><div class="f w"><label for="q69">Your current handles, or the ones you want</label><textarea id="q69" name="handles" rows="2"></textarea></div><fieldset class="f w"><legend>How will you give me access?</legend><div class="chips"><label class="chip"><input type="radio" name="social-access" value="I&#x27;ll add you in Meta Business Suite"><span>I&#x27;ll add you in Meta Business Suite</span></label><label class="chip"><input type="radio" name="social-access" value="I&#x27;ll add you as a collaborator"><span>I&#x27;ll add you as a collaborator</span></label><label class="chip"><input type="radio" name="social-access" value="Accounts don&#x27;t exist yet"><span>Accounts don&#x27;t exist yet</span></label><label class="chip"><input type="radio" name="social-access" value="Not sure, show me"><span>Not sure, show me</span></label></div></fieldset><div class="f w"><label for="q70">What should your bio say?</label><span class="hint">Who you help, where, and the link or button people should tap.</span><textarea id="q70" name="bio" rows="2"></textarea></div><div class="f w"><label for="q71">Story highlight topics</label><input id="q71" name="highlights" type="text" placeholder="e.g. Services, Reviews, Pricing, About, FAQ"></div><div class="f w"><label for="q72">Ad or post designs needed</label><span class="hint">How many, which platforms, and the offer or message for each.</span><textarea id="q72" name="ad-designs" rows="2"></textarea></div><div class="f w"><label for="q73">Accounts you like the look of</label><textarea id="q73" name="social-like" rows="2"></textarea></div><fieldset class="f w"><legend>Who will post after setup?</legend><div class="chips"><label class="chip"><input type="radio" name="posting" value="Me"><span>Me</span></label><label class="chip"><input type="radio" name="posting" value="Someone on my team"><span>Someone on my team</span></label><label class="chip"><input type="radio" name="posting" value="I&#x27;d like help with posting"><span>I&#x27;d like help with posting</span></label></div></fieldset></div></section><section class="sec" id="s-files-and-final-details" data-for="all"><div class="sec-h"><span class="num"></span><h2>Files and final details</h2></div><p class="intro">Send what you have. Anything big can go in a shared folder.</p><div class="grid"><div class="f w"><label for="q74">Logo or brand file</label><span class="hint">One file. Images, PDF, SVG or AI.</span><input id="q74" name="file-logo" type="file" accept="image/*,.pdf,.svg,.ai,.eps,.psd,.doc,.docx,.xls,.xlsx,.csv,.zip"></div><div class="f w"><label for="q75">Any other file</label><span class="hint">A product list, photos or notes. Uploads together must be under 8 MB.</span><input id="q75" name="file-other" type="file" accept="image/*,.pdf,.svg,.ai,.eps,.psd,.doc,.docx,.xls,.xlsx,.csv,.zip"></div><div class="f w"><label for="q76">Link to a shared folder</label><span class="hint">Best for photos and anything large. Please share it with ysalim@uwo.ca.</span><input id="q76" name="shared-folder" type="url" placeholder="Google Drive, Dropbox or WeTransfer link"></div><div class="f w"><label for="q77">Anything else I should know?</label><textarea id="q77" name="anything-else" rows="3"></textarea></div><fieldset class="f w"><legend>How often would you like updates?</legend><div class="chips"><label class="chip"><input type="radio" name="updates-freq" value="Weekly"><span>Weekly</span></label><label class="chip"><input type="radio" name="updates-freq" value="At each milestone"><span>At each milestone</span></label><label class="chip"><input type="radio" name="updates-freq" value="Only when you need me"><span>Only when you need me</span></label></div></fieldset></div></section>
+
+    <section class="sec" data-for="all" id="s-send">
+      <div class="sec-h"><span class="num"></span><h2>Send it over</h2></div>
+      <p class="intro">Almost done. Please confirm these and press send.</p>
+      <label class="consent"><input type="checkbox" name="confirm-accurate" value="Yes" required><span>The details I've shared are correct, and I own or have permission to use the logos, photos and text I'm sending.</span></label>
+      <label class="consent"><input type="checkbox" name="confirm-no-passwords" value="Yes" required><span>I haven't included any passwords or card details. I'll invite ysalim@uwo.ca to the accounts needed.</span></label>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="nav">
+      <button class="btn ghost" type="button" id="back">← Back</button>
+      <span class="saved" id="saved" aria-live="polite"></span>
+      <button class="btn" type="button" id="next">Next <span aria-hidden="true">→</span></button>
+      <button class="btn" type="submit" id="send" hidden>Send to Yasmine <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#252734" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Thank <em>you</em>!</h1>
+    <p class="lead" style="margin-left:auto;margin-right:auto">I've got everything. Here's what happens next:</p>
+    <ol>
+      <li>I'll go through your answers within 2 business days.</li>
+      <li>If you mentioned any accounts, I'll send you quick steps for inviting me.</li>
+      <li>Then I'll get started and keep you updated along the way.</li>
+    </ol>
+    <p class="small">Questions in the meantime? Email <a href="mailto:ysalim@uwo.ca">ysalim@uwo.ca</a>.</p>
+  </div>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Yasmine Salim</p><p><a href="/privacy.html">Privacy policy</a></p></div></footer>
+
+<script>
+{
+const d=document,KEY='ys-onboarding',HASH='110741f26566444d668cc03ad94f31e3c1667bbe08540a75fa05bef1ba5d8767';
+const gate=d.getElementById('gate'),app=d.getElementById('app'),form=d.getElementById('onboard');
+let store;try{store=localStorage}catch(e){store=null}
+const ss=(()=>{try{return sessionStorage}catch(e){return null}})();
+
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const norm=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+function open(){gate.hidden=true;app.hidden=false;restore();build();go(0,true)}
+d.getElementById('gate-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=norm(d.getElementById('code').value),err=d.getElementById('gate-err');
+  if(v&&await sha(v)===HASH){try{ss&&ss.setItem(KEY+'-ok','1')}catch(_){}err.textContent='';open()}
+  else err.textContent="That code doesn't match. Check the email I sent you, or message me for a new one.";
+});
+
+// services and visible steps
+const picks=[...d.querySelectorAll('#picks input')];
+const chosen=()=>picks.filter(p=>p.checked).map(p=>p.dataset.v);
+let steps=[],cur=0;
+function build(){
+  const c=chosen();
+  steps=[...form.querySelectorAll('.step0,.sec')].filter(s=>{
+    const f=s.dataset.for.split(' ');
+    const on=f.includes('all')||f.some(x=>c.includes(x));
+    s.querySelectorAll('input,textarea,select').forEach(el=>{if(el.name!=='form-name')el.disabled=!on});
+    if(!on)s.hidden=true;
+    return on;
+  });
+  let k=0;steps.forEach(s=>{const n=s.querySelector('.num');if(n)n.textContent=++k});
+}
+function go(i,quiet){
+  cur=Math.max(0,Math.min(i,steps.length-1));
+  steps.forEach((s,k)=>s.hidden=k!==cur);
+  const last=cur===steps.length-1;
+  d.getElementById('back').style.visibility=cur?'visible':'hidden';
+  d.getElementById('next').hidden=last;d.getElementById('send').hidden=!last;
+  const h=steps[cur].querySelector('h2');
+  d.getElementById('bar-label').innerHTML='<b>'+(h?h.textContent:'')+'</b>';
+  d.getElementById('bar-count').textContent=cur?('Step '+cur+' of '+(steps.length-1)):'';
+  d.getElementById('fill').style.width=(cur/(steps.length-1)*100)+'%';
+  if(!quiet){window.scrollTo({top:0,behavior:'smooth'});const t=steps[cur].querySelector('h2');t&&t.setAttribute('tabindex','-1');t&&t.focus({preventScroll:true})}
+}
+function valid(s){
+  for(const el of s.querySelectorAll('input,textarea,select')){if(!el.disabled&&!el.checkValidity()){el.reportValidity();return false}}
+  return true;
+}
+d.getElementById('next').addEventListener('click',()=>{
+  if(cur===0){if(!chosen().length){d.getElementById('pick-err').textContent='Pick at least one to continue.';return}d.getElementById('pick-err').textContent='';build()}
+  if(!valid(steps[cur]))return;
+  go(cur+1);
+});
+d.getElementById('back').addEventListener('click',()=>go(cur-1));
+d.getElementById('bundle').addEventListener('click',()=>{picks.forEach(p=>p.checked=p.dataset.v!=='store');d.getElementById('pick-err').textContent='';save()});
+picks.forEach(p=>p.addEventListener('change',()=>d.getElementById('pick-err').textContent=''));
+
+// checkbox groups -> one field each
+function collect(){
+  form.querySelectorAll('[data-group]').forEach(g=>{
+    g.querySelector('input[type=hidden]').value=[...g.querySelectorAll('.chips input:checked')].map(x=>x.dataset.v).join(', ');
+  });
+  form.querySelector('input[name=services]').value=chosen().map(k=>({brand:'Brand kit',website:'Website',store:'Online store',ads:'Google Ads',social:'Social media setup'})[k]).join(', ');
+}
+
+// draft saving
+let t;
+function save(){
+  if(!store)return;
+  clearTimeout(t);t=setTimeout(()=>{
+    const data={_p:chosen(),_g:{}};
+    form.querySelectorAll('input[name],textarea[name]').forEach(el=>{
+      if(['file','hidden'].includes(el.type)||el.name==='bot-field')return;
+      if(el.type==='radio'){if(el.checked)data[el.name]=el.value}
+      else if(el.type==='checkbox')data[el.name]=el.checked;
+      else if(el.value)data[el.name]=el.value;
+    });
+    form.querySelectorAll('[data-group]').forEach(g=>data._g[g.dataset.group]=[...g.querySelectorAll('.chips input:checked')].map(x=>x.dataset.v));
+    try{store.setItem(KEY,JSON.stringify(data));d.getElementById('saved').textContent='Saved on this device'}catch(e){}
+  },400);
+}
+function restore(){
+  if(!store)return;let data;
+  try{data=JSON.parse(store.getItem(KEY)||'null')}catch(e){data=null}
+  if(!data)return;
+  picks.forEach(p=>p.checked=(data._p||[]).includes(p.dataset.v));
+  form.querySelectorAll('input[name],textarea[name]').forEach(el=>{
+    if(!(el.name in data)||['file','hidden'].includes(el.type))return;
+    if(el.type==='radio')el.checked=data[el.name]===el.value;
+    else if(el.type==='checkbox')el.checked=!!data[el.name];
+    else el.value=data[el.name];
+  });
+  Object.entries(data._g||{}).forEach(([k,v])=>{const g=form.querySelector('[data-group="'+k+'"]');g&&g.querySelectorAll('.chips input').forEach(x=>x.checked=v.includes(x.dataset.v))});
+  d.getElementById('saved').textContent='Welcome back. Your answers were saved.';
+}
+form.addEventListener('input',save);form.addEventListener('change',save);
+if(ss&&ss.getItem(KEY+'-ok')==='1')open();
+
+// send
+const status=d.getElementById('status');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!valid(steps[cur]))return;
+  let size=0;form.querySelectorAll('input[type=file]').forEach(f=>{if(!f.disabled&&f.files[0])size+=f.files[0].size});
+  if(size>8*1024*1024){status.className='status bad';status.textContent='Your files are over 8 MB together. Please remove one and share it in a Google Drive or Dropbox link instead.';return}
+  collect();
+  const btn=d.getElementById('send');btn.disabled=true;status.className='status';status.textContent='Sending…';
+  try{
+    const r=await fetch('/',{method:'POST',body:new FormData(form)});
+    if(!r.ok)throw new Error(r.status);
+    try{store&&store.removeItem(KEY)}catch(_){}
+    form.hidden=true;d.getElementById('bar').hidden=true;d.getElementById('done').hidden=false;window.scrollTo({top:0});
+  }catch(err){
+    btn.disabled=false;status.className='status bad';
+    status.innerHTML='Something went wrong sending this. Your answers are still saved here, so please try again in a minute, or email me at <a href="mailto:ysalim@uwo.ca">ysalim@uwo.ca</a>.';
+  }
+});
+}
+</script>
+</body>
+</html>
