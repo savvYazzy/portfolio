@@ -202,7 +202,7 @@ const ss=(()=>{try{return sessionStorage}catch(e){return null}})();
 
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const norm=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'');
-function open(){gate.hidden=true;app.hidden=false;restore();build();go(0,true)}
+function open(){gate.hidden=true;app.hidden=false;restore();handoff();build();go(0,true)}
 d.getElementById('gate-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const v=norm(d.getElementById('code').value),err=d.getElementById('gate-err');
@@ -288,6 +288,17 @@ function restore(){
   Object.entries(data._g||{}).forEach(([k,v])=>{const g=form.querySelector('[data-group="'+k+'"]');g&&g.querySelectorAll('.chips input').forEach(x=>x.checked=v.includes(x.dataset.v))});
   d.getElementById('saved').textContent='Welcome back. Your answers were saved.';
 }
+function handoff(){
+  if(!store||store.getItem(KEY))return;
+  let h;try{h=JSON.parse(store.getItem('ys-handoff')||'null')}catch(e){h=null}
+  if(!h)return;
+  const set=(n,v)=>{const el=form.querySelector('[name="'+n+'"]');if(el&&v&&!el.value)el.value=v};
+  set('name',h.name);set('email',h.email);set('business-name',h.business);
+  const map={'Website':['website'],'Online store':['store'],'Brand kit':['brand'],'Social media setup':['social'],'Google Ads':['ads'],'Full package':['brand','website','ads','social']};
+  const want=new Set((h.services||[]).flatMap(x=>map[x]||[]));
+  picks.forEach(p=>{if(want.has(p.dataset.v))p.checked=true});
+  if(h.name)d.getElementById('saved').textContent='Your details from the project brief are filled in.';
+}
 form.addEventListener('input',save);form.addEventListener('change',save);
 if(ss&&ss.getItem(KEY+'-ok')==='1')open();
 
@@ -303,7 +314,7 @@ form.addEventListener('submit',async e=>{
   try{
     const r=await fetch('/',{method:'POST',body:new FormData(form)});
     if(!r.ok)throw new Error(r.status);
-    try{store&&store.removeItem(KEY)}catch(_){}
+    try{store&&store.removeItem(KEY);store&&store.removeItem('ys-handoff')}catch(_){}
     form.hidden=true;d.getElementById('bar').hidden=true;d.getElementById('done').hidden=false;window.scrollTo({top:0});
   }catch(err){
     btn.disabled=false;status.className='status bad';
