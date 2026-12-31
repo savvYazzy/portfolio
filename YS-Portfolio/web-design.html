@@ -22,25 +22,23 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Website design", "description": "Custom WordPress and hand-coded websites for small businesses in Canada and the UAE: mobile-friendly, fast and built to be found on Google.", "url": "https://www.yasminesalim.com/web-design.html", "areaServed": ["Canada", "United Arab Emirates"], "provider": {"@type": "Person", "name": "Yasmine Salim", "url": "https://www.yasminesalim.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WordPress or custom code?", "acceptedAnswer": {"@type": "Answer", "text": "Choose WordPress if you want to edit the site yourself, or custom code if you want a fast, simple site with little upkeep."}}, {"@type": "Question", "name": "Will my site show up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Every site is built so Google can find it, with page titles, descriptions, a sitemap, fast loading and a mobile-friendly layout. Rankings take time and can't be guaranteed."}}, {"@type": "Question", "name": "Can you build an online store?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I build stores in WooCommerce or Shopify, with product pages, secure checkout and payments set up."}}]}</script>
 <style>
-@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
-@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:300 600;font-style:italic;font-display:swap}
 @font-face{font-family:'Quicksand';src:url(/assets/fonts/quicksand.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
-:root{color-scheme:dark;--bg:#252734;--card:#2e303d;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--serif:'Fraunces',Georgia,serif;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:dark;--bg:#252734;--card:#2e303d;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--blush)}
 :focus-visible{outline:2px solid var(--blush);outline-offset:3px;border-radius:6px}
 .top,.foot{padding:16px max(5vw,18px)}
 .top .wrap,.foot .wrap{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
-.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:300 24px var(--serif)}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:300 24px var(--sans)}
 .mark{display:block;height:46px;width:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .logo:hover .mark{transform:rotate(-10deg) scale(1.07)}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px}
 .back:hover{background:var(--blush);color:#252734}
 main{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,18px) 72px}
-h1,h2{font-family:var(--serif);font-weight:300;color:var(--ink);line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,58px)}
-h2{font-size:28px;margin:40px 0 10px}
+h1,h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,50px)}
+h2{font-size:25px;margin:40px 0 10px}
 .date{color:var(--muted);font-size:15px;margin:12px 0 32px}
 ul{padding-left:1.2em}
 li{margin-bottom:6px}
@@ -53,7 +51,7 @@ li{margin-bottom:6px}
 .top .wrap,.foot .wrap{max-width:860px}
 main{max-width:860px}
 .eyebrow{display:inline-block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--blush));margin-bottom:14px}
-h1 em,h2 em{font-style:italic;color:var(--c,var(--blush))}
+h1 em,h2 em{font-style:normal;color:var(--c,var(--blush))}
 .lead{font-size:clamp(18px,2vw,20px);color:var(--ink);opacity:.9;margin:18px 0 30px;max-width:640px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--c,var(--blush));color:#252734;text-decoration:none;font-weight:500;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .btn:hover{transform:translateY(-3px)}
@@ -88,12 +86,12 @@ ol.steps li{margin-bottom:10px}ol.steps b{color:var(--ink);font-weight:500}
   <section class="box"><h2>What's included</h2><ul class="ticks"><li>Built in WordPress or custom code</li><li>Services, about and contact pages</li><li>Mobile-friendly and fast</li><li>SEO basics built in</li><li>Privacy and terms pages</li><li>Contact or booking forms</li></ul></section>
   <h2>Who it's for</h2><p>Service businesses, such as clinics, contractors and salons, that want more enquiries.</p>
   <h2>How it works</h2>
-  <ol class="steps"><li><b>Chat.</b> Tell me about your business, your customers and what you need.</li><li><b>Your brief.</b> You fill out a short project brief, and I get started.</li><li><b>Design and build.</b> You review progress and share your feedback.</li><li><b>Launch.</b> Your site goes live, and I show you how to use it.</li></ol>
+  <ol class="steps"><li><b>Chat.</b> Tell me about your business, your customers and what you need.</li><li><b>Your brief.</b> You fill out a short project brief, or we go over it on a call.</li><li><b>Design and build.</b> You review progress and share your feedback.</li><li><b>Launch.</b> Your site goes live, and I show you how to use it.</li></ol>
   <h2>Recent work</h2><p>Recent websites include Luma Psychology, IntegriMark and Dad&#x27;s Home Comfort. I also build online stores in WooCommerce or Shopify. <a href="/#work">See my work</a>.</p>
   <section class="faq"><h2>Questions</h2><details><summary>WordPress or custom code?</summary><p>Choose WordPress if you want to edit the site yourself, or custom code if you want a fast, simple site with little upkeep.</p></details><details><summary>Will my site show up on Google?</summary><p>Every site is built so Google can find it, with page titles, descriptions, a sitemap, fast loading and a mobile-friendly layout. Rankings take time and can't be guaranteed.</p></details><details><summary>Can you build an online store?</summary><p>Yes. I build stores in WooCommerce or Shopify, with product pages, secure checkout and payments set up.</p></details></section>
   <div class="cta"><h2>Ready to get <em>started</em>?</h2><a class="btn" href="/?need=Website#contact">Get a quote <span aria-hidden="true">→</span></a><p class="brief">Know what you need? <a href="/brief/" target="_blank" rel="noopener">Fill out your project brief</a> instead.</p>
-  <div class="more-links" style="justify-content:center"><a href="/branding.html">Logo & brand design</a><a href="/google-ads.html">Google Ads</a></div></div>
+  <div class="more-links" style="justify-content:center"><a href="/branding.html">Logo &amp; brand design</a><a href="/google-ads.html">Google Ads</a><a href="/seo.html">SEO &amp; AI search</a></div></div>
 </main>
-<footer class="foot"><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/branding.html">Branding</a><a href="/web-design.html">Web design</a><a href="/google-ads.html">Google Ads</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a></nav><p>© 2026 Yasmine Salim</p></div></footer>
+<footer class="foot"><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/branding.html">Branding</a><a href="/web-design.html">Web design</a><a href="/google-ads.html">Google Ads</a><a href="/seo.html">SEO &amp; AI search</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a></nav><p>© 2027 Yasmine Salim</p></div></footer>
 </body>
 </html>

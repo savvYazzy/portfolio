@@ -22,25 +22,23 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Logo & brand design", "description": "Logo design and brand kits for small businesses in Canada and the UAE: logos in every version, colours, fonts and a simple brand guide.", "url": "https://www.yasminesalim.com/branding.html", "areaServed": ["Canada", "United Arab Emirates"], "provider": {"@type": "Person", "name": "Yasmine Salim", "url": "https://www.yasminesalim.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What files will I get?", "acceptedAnswer": {"@type": "Answer", "text": "Your logo as SVG, PNG and PDF, in colour, white and dark versions, plus your brand guide."}}, {"@type": "Question", "name": "Can you refresh my current logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I can modernize your logo while keeping what people already recognize."}}, {"@type": "Question", "name": "Do you work with businesses outside Canada?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I work with clients in Canada and the UAE, and everything can be done online."}}]}</script>
 <style>
-@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
-@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:300 600;font-style:italic;font-display:swap}
 @font-face{font-family:'Quicksand';src:url(/assets/fonts/quicksand.woff2) format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
-:root{color-scheme:dark;--bg:#252734;--card:#2e303d;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--serif:'Fraunces',Georgia,serif;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:dark;--bg:#252734;--card:#2e303d;--line:#3b3d49;--ink:#fff;--text:#c9cad3;--muted:#a3a5b3;--blush:#f5b9c9;--sans:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--blush)}
 :focus-visible{outline:2px solid var(--blush);outline-offset:3px;border-radius:6px}
 .top,.foot{padding:16px max(5vw,18px)}
 .top .wrap,.foot .wrap{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
-.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:300 24px var(--serif)}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:300 24px var(--sans)}
 .mark{display:block;height:46px;width:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .logo:hover .mark{transform:rotate(-10deg) scale(1.07)}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px}
 .back:hover{background:var(--blush);color:#252734}
 main{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,18px) 72px}
-h1,h2{font-family:var(--serif);font-weight:300;color:var(--ink);line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,58px)}
-h2{font-size:28px;margin:40px 0 10px}
+h1,h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,50px)}
+h2{font-size:25px;margin:40px 0 10px}
 .date{color:var(--muted);font-size:15px;margin:12px 0 32px}
 ul{padding-left:1.2em}
 li{margin-bottom:6px}
@@ -53,7 +51,7 @@ li{margin-bottom:6px}
 .top .wrap,.foot .wrap{max-width:860px}
 main{max-width:860px}
 .eyebrow{display:inline-block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--blush));margin-bottom:14px}
-h1 em,h2 em{font-style:italic;color:var(--c,var(--blush))}
+h1 em,h2 em{font-style:normal;color:var(--c,var(--blush))}
 .lead{font-size:clamp(18px,2vw,20px);color:var(--ink);opacity:.9;margin:18px 0 30px;max-width:640px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--c,var(--blush));color:#252734;text-decoration:none;font-weight:500;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .btn:hover{transform:translateY(-3px)}
@@ -88,12 +86,12 @@ ol.steps li{margin-bottom:10px}ol.steps b{color:var(--ink);font-weight:500}
   <section class="box"><h2>What's included</h2><ul class="ticks"><li>A logo in every version you need</li><li>Colour palette and fonts</li><li>A simple brand guide</li><li>Social media profile setup</li><li>Files for print and web</li><li>Light and dark versions</li></ul></section>
   <h2>Who it's for</h2><p>New businesses preparing to launch, and established ones that have outgrown their logo.</p>
   <h2>How it works</h2>
-  <ol class="steps"><li><b>Chat.</b> Tell me about your business, your customers and what you need.</li><li><b>Your brief.</b> You fill out a short project brief, and I get started.</li><li><b>Design.</b> You review the designs and share your feedback.</li><li><b>Delivery.</b> You receive your final files and brand guide.</li></ol>
+  <ol class="steps"><li><b>Chat.</b> Tell me about your business, your customers and what you need.</li><li><b>Your brief.</b> You fill out a short project brief, or we go over it on a call.</li><li><b>Design.</b> You review the designs and share your feedback.</li><li><b>Delivery.</b> You receive your final files and brand guide.</li></ol>
   <h2>Recent work</h2><p>Recent logos include Luma Psychology, Lumi Cosmetics, Intellectuals.co and Brick Brothers. <a href="/#work">See my work</a>.</p>
   <section class="faq"><h2>Questions</h2><details><summary>What files will I get?</summary><p>Your logo as SVG, PNG and PDF, in colour, white and dark versions, plus your brand guide.</p></details><details><summary>Can you refresh my current logo?</summary><p>Yes. I can modernize your logo while keeping what people already recognize.</p></details><details><summary>Do you work with businesses outside Canada?</summary><p>Yes. I work with clients in Canada and the UAE, and everything can be done online.</p></details></section>
   <div class="cta"><h2>Ready to get <em>started</em>?</h2><a class="btn" href="/?need=Brand+kit#contact">Get a quote <span aria-hidden="true">→</span></a><p class="brief">Know what you need? <a href="/brief/" target="_blank" rel="noopener">Fill out your project brief</a> instead.</p>
-  <div class="more-links" style="justify-content:center"><a href="/web-design.html">Website design</a><a href="/google-ads.html">Google Ads</a></div></div>
+  <div class="more-links" style="justify-content:center"><a href="/web-design.html">Website design</a><a href="/google-ads.html">Google Ads</a><a href="/seo.html">SEO &amp; AI search</a></div></div>
 </main>
-<footer class="foot"><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/branding.html">Branding</a><a href="/web-design.html">Web design</a><a href="/google-ads.html">Google Ads</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a></nav><p>© 2026 Yasmine Salim</p></div></footer>
+<footer class="foot"><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/branding.html">Branding</a><a href="/web-design.html">Web design</a><a href="/google-ads.html">Google Ads</a><a href="/seo.html">SEO &amp; AI search</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/brief/" target="_blank" rel="noopener">Project brief</a></nav><p>© 2027 Yasmine Salim</p></div></footer>
 </body>
 </html>
