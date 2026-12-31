@@ -179,6 +179,8 @@ html{overflow-x:clip}
 .lede b{color:var(--ink);font-weight:600}
 @media(max-width:480px){.btitle{white-space:normal;max-width:17ch}}
 .tip{margin:-4px 0 10px}
+h1{font-size:clamp(34px,5.2vw,50px)}
+body{line-height:1.7}
 </style>
 <noscript><style>.panel{display:block}.thanks,.review-panel,.steps,.nav{display:none}fieldset[disabled],.more[hidden]{display:block}</style></noscript>
 </head>
@@ -232,7 +234,7 @@ html{overflow-x:clip}
 <label style="--c:#f5b9c9" class="tile"><input type="checkbox" name="services" value="Brand kit" data-svc="brand"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/></svg></i><b>Brand kit</b><small>Logo, colours, fonts, or a rebrand</small></span></label>
 <label style="--c:#bdb8f2" class="tile"><input type="checkbox" name="services" value="Social media setup" data-svc="social"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".8"/></svg></i><b>Social media</b><small>Profiles, bios, branded graphics</small></span></label>
 <label style="--c:#f3e1a1" class="tile"><input type="checkbox" name="services" value="Google Ads" data-svc="ads"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13V9l11-5v16L4 15z"/><path d="M7 15l1.5 5"/></svg></i><b>Google Ads</b><small>Setup and monthly management</small></span></label>
-<label style="--c:#a9cdf2" class="tile"><input type="checkbox" name="services" value="SEO and AI search" data-svc="seo"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><b>SEO &amp; AI search</b><small>Get found on Google and in AI answers</small></span></label>
+<label style="--c:#a9cdf2" class="tile"><input type="checkbox" name="services" value="SEO and AI search visibility" data-svc="seo"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><b>SEO &amp; AI Search Visibility</b><small>Get found on Google and in AI answers</small></span></label>
 <label style="--c:#f5b9c9" class="tile full-tile"><input type="checkbox" name="services" value="Launch &amp; grow" data-svc="all" id="allSvc"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i><b>Launch &amp; grow</b><small>Brand kit, website, SEO, Google Ads and social media, all in one</small></span></label>
 <label style="--c:#c9cad3" class="tile wide"><input type="checkbox" name="services" value="Something else" data-svc="other"><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><b>Something else</b><small>Tell me below</small></span></label>
 <label style="--c:#9fdcb4" class="tile decide"><input type="checkbox" name="services" value="You decide" data-svc="decide" data-solo><span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/></svg></i><b>You decide for me</b><small>Skip the choices, I'll recommend what fits</small></span></label>
@@ -343,7 +345,7 @@ html{overflow-x:clip}
 </fieldset>
 
 <fieldset class="svc" data-for="seo" style="--c:#bdb8f2" disabled>
-<legend>SEO &amp; AI search</legend>
+<legend>SEO &amp; AI Search Visibility</legend>
 <div class="f"><span class="q">Where do you want customers to find you?</span>
 <div class="chips">
 <label class="chip"><input type="checkbox" name="search_places" value="Google search"><span>Google search</span></label>
@@ -692,7 +694,7 @@ restore();
 try {
   let want = new URLSearchParams(location.search).get('service');
   if (want === 'Full package') want = 'Launch & grow';
-  if (want === 'SEO') want = 'SEO and AI search';
+  if (/^SEO/.test(want || '')) want = 'SEO and AI search visibility';
   if (want) {
     form.querySelectorAll('[name=services]').forEach(c => { c.checked = false; });
     const pick = [...form.querySelectorAll('[name=services]')].find(c => c.value === want);
